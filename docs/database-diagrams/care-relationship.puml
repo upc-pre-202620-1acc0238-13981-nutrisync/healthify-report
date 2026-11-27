@@ -37,9 +37,9 @@ TABLE(care_links, "care_links") {
   last_acknowledged_version : INT
   consent_granted : TINYINT(1) NOT NULL
   consent_scope : VARCHAR(200)
-  consent_granted_at : DATETIME
-  consent_withdrawn_at : DATETIME
-  consent_ai_decided_at : DATETIME
+  consent_granted_at : DATETIME(6)
+  consent_withdrawn_at : DATETIME(6)
+  consent_ai_decided_at : DATETIME(6)
   consent_ai_processing : TINYINT(1) NOT NULL
   last_acknowledged_at : DATETIME
   revocation_reason : VARCHAR(30)
