@@ -142,7 +142,7 @@ workspace "Healthify" "C4 model of Healthify: two Android apps (Kotlin and Flutt
                 group "Shared" {
                     shHttp = component "Shared Interfaces" "ProblemDetailsFactory and error codes, RateLimitingPolicies, KebabCaseRouteNamingConvention and controller extensions." "ASP.NET Core" "Shared"
                     shDom = component "Shared Domain" "IBaseRepository, IUnitOfWork, DomainEventBase, IAuditableEntity and the IMailSender port." "C#" "Shared"
-                    shAi = component "AI Generation Pipeline" "AiGenerationPipeline: consent check, input pseudonymization, prompt catalog, JSON-schema validation of the output and generation log. Knows no bounded context." "C#" "Shared"
+                    shAi = component "AI Generation Pipeline" "AiGenerationPipeline: consent check, input pseudonymization, prompt catalog, JSON-schema validation of the output and generation log, purged by AiGenerationPurgeHostedService. Knows no bounded context." "C#" "Shared"
                     shGemini = component "Gemini Client" "GeminiLanguageModelClient and GoogleAccessTokenProvider, behind ILanguageModelClient. FakeLanguageModelClient when AI is off." "HttpClient, Google.Apis.Auth" "Shared"
                     shMail = component "Mail Sender" "SmtpMailSender, implementation of IMailSender over the Smtp section (Host, Port 587, From, UseSsl)." "MailKit" "Shared"
                     shPersist = component "Shared Persistence" "AppDbContext, BaseRepository, UnitOfWork, auditing and UTC interceptors, migrations." "Entity Framework Core 10, MySql.EntityFrameworkCore" "Shared"
@@ -208,7 +208,7 @@ workspace "Healthify" "C4 model of Healthify: two Android apps (Kotlin and Flutt
                     moAcl = component "MonitoringContextFacade" "IMonitoringContextFacade: deviations, consistency and follow-ups for the other contexts." "C# ACL (Open Host Service)" "ACL,Monitoring"
                     moApp = component "Monitoring Application" "EvaluationWindow, Deviation, ConsistencyIndex, ReferralAndFollowUp, FollowUpReminder and MonitoringAi command services, query services and event handlers." "C# Application Services (CQRS)" "Layer,Monitoring"
                     moDom = component "Monitoring Domain" "Aggregates EvaluationWindow, Deviation, ConsistencyIndex, WeeklySummary, ScheduledFollowUp, PreVisitCheckIn and Referral; FollowUpReminderPlanner. Never writes to Nutritional Care." "C#" "Layer,Monitoring"
-                    moInf = component "Monitoring Infrastructure" "EF Core repositories, SmtpFollowUpReminderNotifier and hosted services (FollowUpReminder, LoggingGapDetection, WeeklySummary, ConsistencyEscalation, MissedFollowUp)." "EF Core" "Layer,Monitoring"
+                    moInf = component "Monitoring Infrastructure" "EF Core repositories, SmtpFollowUpReminderNotifier and hosted services (FollowUpReminder, LoggingGapDetection, WeeklySummary, ConsistencyEscalation, MissedFollowUp, ClinicalDayRepair)." "EF Core" "Layer,Monitoring"
                 }
 
                 group "Food Catalog" {
@@ -855,6 +855,9 @@ workspace "Healthify" "C4 model of Healthify: two Android apps (Kotlin and Flutt
             }
             element "Infrastructure Node" {
                 background #cccccc
+                color #000000
+            }
+            element "Deployment Node" {
                 color #000000
             }
             relationship "Relationship" {
