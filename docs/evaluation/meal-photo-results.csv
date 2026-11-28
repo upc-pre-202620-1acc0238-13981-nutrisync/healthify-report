@@ -1,0 +1,15 @@
+foto,captura_resultado,alimento_real,plato_propuesto,identificacion,g_ref,g_propuesto,confianza_pct,kcal_mostradas,fuente_g_ref
+plato_01.jpg,Screenshot_20261127_122614,"melón, almendras, uvas, salchicha de pollo",Almendras y frutas,parcial,276,150,75,,Nutrition5k
+plato_02.jpg,Screenshot_20261127_122640,aceitunas,Aceitunas negras,correcta,55,40,70,,Nutrition5k
+plato_03.jpg,Screenshot_20261127_122656,manzana,"APPLE MANZANA SODA, APPLE MANZANA",parcial (catálogo de una bebida),180,180,95,,Nutrition5k
+plato_04.jpg,Screenshot_20261127_122747,tocino cocido,"Canadian bacon, cooked, pan-fried",correcta,25,25,85,,Nutrition5k
+plato_05.jpg,Screenshot_20261127_122815,frambuesas,"Laffy Taffy (caramelo) / alternativa: ciruelas",incorrecta,20,90,85,,Nutrition5k
+plato_06.jpg,Screenshot_20261127_122836,"coles de Bruselas, apio, aceitunas",Ensalada de verduras con mayonesa,parcial,175,120,85,,Nutrition5k
+plato_07.jpg,Screenshot_20261127_122856,tocino cocido,Tocino frito,correcta,30,35,90,,Nutrition5k
+plato_08.jpg,Screenshot_20261127_122915,"manzana, almendras, uvas, salchicha, espinaca",Plato de frutas y frutos secos,parcial,396,300,85,,Nutrition5k
+plato_09.jpg,Screenshot_20261127_122940,salchicha de pollo,Salchicha frita,correcta,150,150,85,450,Nutrition5k
+plato_10.jpg,Screenshot_20261127_123001,melón verde,"Manzana verde trozada / alternativa: melón verde picado",incorrecta (correcta en alternativas),170,150,85,,Nutrition5k
+plato_15.jpg,Screenshot_20261127_123153,almendras,Almendras,correcta,55,100,95,310,Nutrition5k
+plato_14.jpg,Screenshot_20261127_123317,pepino,Pepino verde picado,correcta,60,80,85,,Nutrition5k
+plato_20.jpg,Screenshot_20261127_123442,sandía,Sandía,correcta,140,150,92,,Nutrition5k
+images (2).jpg,Screenshot_20261127_123623,arroz chaufa,Arroz chaufa de pollo,correcta,380,400,90,680,peso informado por el equipo

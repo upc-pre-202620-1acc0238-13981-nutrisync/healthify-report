@@ -3967,24 +3967,48 @@ Desde el Sprint 3 (sección 4.2.3), la pestaña Seguimiento muestra arriba los i
 
 ![Solución 10](../assets/img/chapter4/heuristics/solucion10.png)
 
-**PROBLEMA #11: No se explica al nutricionista por qué no puede ver la foto del plato**
+### 4.3.4. Evaluación del reconocimiento de alimentos
 
-Severidad: 1
+El equipo midió qué tan bien reconoce la app un plato y estima su porción a partir de una foto. La prueba se hizo el 27/11/2026 con la app Android nativa 2.2.0 conectada al backend en producción, con Gemini activo. Se fotografiaron en pantalla 14 imágenes: 13 de Nutrition5k (Thames et al., 2021), un dataset de platos de cafetería pesados en balanza que publica la masa y las calorías de cada plato, y una foto de arroz chaufa de la web, de 380 g. De cada resultado se anotó el plato propuesto, los gramos estimados y la confianza que muestra la app. El archivo con los datos está en `docs/evaluation/meal-photo-results.csv` y las métricas se calculan con `tools/eval_photos.py`.
 
-Heurística violada: Usability - Ayuda y documentación
+Antes de la prueba se fijó el umbral de aceptación: la estimación es aceptable si el error en gramos es de 25 % o menos en al menos el 70 % de las fotos. Se mide en gramos porque la app muestra la porción en todos los casos, pero las kilocalorías solo cuando marca la comida como fuera del plan.
 
-Problema:
+<p class="caption"><strong>Tabla 312</strong><br><em>Resultado del reconocimiento por foto en cada imagen evaluada</em></p>
 
-La nutricionista quiso ver la foto de una comida para validar la estimación de la porción. Por diseño, las fotos se procesan en el teléfono del paciente y no se envían, pero la pestaña Seguimiento no lo explica, por lo que puede parecer una función faltante.
+| # | Alimento real | Propuesta de la app | Identificación | Referencia (g) | App (g) | Error (g) | Error (%) | Confianza |
+| :---: | --- | --- | --- | :---: | :---: | :---: | :---: | :---: |
+| 1 | Melón, almendras, uvas, salchicha de pollo | Almendras y frutas | Parcial | 276 | 150 | -126 | 46 % | 75 % |
+| 2 | Aceitunas | Aceitunas negras | Correcta | 55 | 40 | -15 | 27 % | 70 % |
+| 3 | Manzana | APPLE MANZANA SODA, APPLE MANZANA | Parcial | 180 | 180 | +0 | 0 % | 95 % |
+| 4 | Tocino cocido | Canadian bacon, cooked, pan-fried | Correcta | 25 | 25 | +0 | 0 % | 85 % |
+| 5 | Frambuesas | Laffy Taffy (caramelo) / alternativa: ciruelas | Incorrecta | 20 | 90 | +70 | 350 % | 85 % |
+| 6 | Coles de Bruselas, apio, aceitunas | Ensalada de verduras con mayonesa | Parcial | 175 | 120 | -55 | 31 % | 85 % |
+| 7 | Tocino cocido | Tocino frito | Correcta | 30 | 35 | +5 | 17 % | 90 % |
+| 8 | Manzana, almendras, uvas, salchicha, espinaca | Plato de frutas y frutos secos | Parcial | 396 | 300 | -96 | 24 % | 85 % |
+| 9 | Salchicha de pollo | Salchicha frita | Correcta | 150 | 150 | +0 | 0 % | 85 % |
+| 10 | Melón verde | Manzana verde trozada / alternativa: melón verde picado | Incorrecta (correcta entre las alternativas) | 170 | 150 | -20 | 12 % | 85 % |
+| 11 | Almendras | Almendras | Correcta | 55 | 100 | +45 | 82 % | 95 % |
+| 12 | Pepino | Pepino verde picado | Correcta | 60 | 80 | +20 | 33 % | 85 % |
+| 13 | Sandía | Sandía | Correcta | 140 | 150 | +10 | 7 % | 92 % |
+| 14 | Arroz chaufa (foto de la web) | Arroz chaufa de pollo | Correcta | 380 | 400 | +20 | 5 % | 90 % |
 
-<p class="caption"><strong>Figura 240</strong><br><em>Problema #11: comida registrada por foto sin explicación sobre la imagen</em></p>
+<p class="caption"><strong>Tabla 313</strong><br><em>Resumen de la evaluación del reconocimiento por foto</em></p>
 
-![Problema 11](../assets/img/chapter4/heuristics/problema11.png)
+| Indicador | Resultado |
+| --- | --- |
+| Identificación del alimento | 8 correctas, 4 parciales y 2 incorrectas, de 14 |
+| Error absoluto en gramos | Media de 34,4 g y mediana de 20 g |
+| Error porcentual | Mediana de 20,5 % y media de 45,3 % |
+| Fotos con error de 25 % o menos | 8 de 14 (57 %), por debajo de la meta del 70 % |
+| Confianza media mostrada | 86 % en las correctas, 85 % en las parciales y 85 % en las incorrectas |
 
-Recomendación:
+<p class="caption"><strong>Figura 244</strong><br><em>Resultados de la app para seis de las fotos evaluadas, con la masa de referencia de cada plato</em></p>
 
-Agregar una nota breve en las comidas registradas por foto, por ejemplo "Por privacidad, la foto se queda en el teléfono del paciente", con un enlace al alcance del consentimiento.
+![Capturas de la evaluación del reconocimiento por foto](../assets/img/chapter4/validation-interviews/photo-evaluation-mosaic.png)
 
-Solución:
+La app acierta cuando el plato tiene un solo alimento de tamaño medio: la salchicha, el tocino, la manzana y el chaufa quedaron a 20 g o menos de la referencia. Los errores siguen dos patrones. En los platos mixtos subestima la porción (plato 1: −126 g; plato 8: −96 g) y nombra solo una parte de lo que hay, como «Almendras y frutas» en un plato que también tiene salchicha. En las porciones pequeñas sobreestima: 100 g en lugar de 55 g de almendras y 80 g en lugar de 60 g de pepino.
 
-En las comidas registradas por foto se agrega una nota breve: "Por privacidad, la foto se queda en el teléfono del paciente". La nota incluye un enlace al alcance del consentimiento, para que la nutricionista entienda que se trata de una decisión de diseño y no de una función faltante.
+En las dos identificaciones incorrectas el error vino de pasos distintos. En el melón, la primera propuesta fue «Manzana verde trozada», pero «Melón verde picado» aparecía en la lista de alternativas, así que el paciente lo corrige con un toque. En las frambuesas, el catálogo resolvió el plato como un caramelo con sabor a fruta, y en la manzana entera devolvió un registro de bebida con el nombre «Apple manzana soda». En los dos casos el problema está en el paso que busca el plato reconocido en el catálogo de alimentos, no en la foto.
+
+La confianza que muestra la app no separa los aciertos de los errores: las propuestas incorrectas tuvieron la misma confianza promedio (85 %) que las correctas (86 %). Por eso el paciente no puede usarla para saber cuándo revisar, y la confirmación o el ajuste de gramos sigue siendo necesaria en cada registro.
+
