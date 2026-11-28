@@ -10,9 +10,13 @@ Brandolini, A. (2021). *Introducing EventStorming: An act of deliberate collecti
 
 Brown, S. (s.f.). *The C4 model for visualising software architecture*. https://c4model.com
 
+Congreso de la República del Perú. (2011). *Ley N.° 29733, Ley de Protección de Datos Personales*. Diario Oficial El Peruano. https://www.congreso.gob.pe/Docs/DGP/DIDP/files/ley_29733.pdf
+
 Evans, E. (2004). *Domain-driven design: Tackling complexity in the heart of software*. Addison-Wesley.
 
 Fowler, M. (2003). *Patterns of enterprise application architecture*. Addison-Wesley.
+
+Google. (s.f.). *Material Design 3*. https://m3.material.io
 
 Gothelf, J., & Seiden, J. (2021). *Lean UX: Designing great products with agile teams* (3rd ed.). O'Reilly Media.
 
@@ -33,5 +37,7 @@ Olaniyi, B. Y., Fernández del Río, A., Periáñez, Á., & Bellhouse, L. (2022)
 Quispe, E. A., Palomino, V., Sulca, A., & Bernabé, A. (2026). Efecto de una intervención de alta intensidad en estilos de vida para reducir marcadores cardiometabólicos: Un estudio cuasiexperimental. *Acta Médica Peruana, 43*(1), 6-14. https://doi.org/10.35663/amp.2026.431.4091
 
 Skeet, J. (2019). *C# in depth* (4th ed.). Manning Publications.
+
+Thames, Q., Karpur, A., Norris, W., Xia, F., Panait, L., Weyand, T., & Sim, J. (2021). Nutrition5k: Towards automatic nutritional understanding of generic food. *Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)*, 8903-8911. https://github.com/google-research-datasets/Nutrition5k
 
 Vernon, V. (2013). *Implementing domain-driven design*. Addison-Wesley.

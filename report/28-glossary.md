@@ -4,7 +4,7 @@ En esta sección se definen los términos clave utilizados a lo largo del docume
 
 ## Metodologías de descubrimiento y diseño centrado en el usuario
 
-<p class="caption"><strong>Tabla 314</strong><br><em>Glosario: Metodologías de descubrimiento y diseño centrado en el usuario</em></p>
+<p class="caption"><strong>Tabla 320</strong><br><em>Glosario: Metodologías de descubrimiento y diseño centrado en el usuario</em></p>
 
 | Término | Definición |
 |---|---|
@@ -25,7 +25,7 @@ En esta sección se definen los términos clave utilizados a lo largo del docume
 
 ## Gestión ágil y especificación de requisitos
 
-<p class="caption"><strong>Tabla 315</strong><br><em>Glosario: Gestión ágil y especificación de requisitos</em></p>
+<p class="caption"><strong>Tabla 321</strong><br><em>Glosario: Gestión ágil y especificación de requisitos</em></p>
 
 | Término | Definición |
 |---|---|
@@ -43,7 +43,7 @@ En esta sección se definen los términos clave utilizados a lo largo del docume
 
 ## Domain-Driven Design estratégico
 
-<p class="caption"><strong>Tabla 316</strong><br><em>Glosario: Domain-Driven Design estratégico</em></p>
+<p class="caption"><strong>Tabla 322</strong><br><em>Glosario: Domain-Driven Design estratégico</em></p>
 
 | Término | Definición |
 |---|---|
@@ -76,7 +76,7 @@ En esta sección se definen los términos clave utilizados a lo largo del docume
 
 ## Domain-Driven Design táctico y patrones de diseño
 
-<p class="caption"><strong>Tabla 317</strong><br><em>Glosario: Domain-Driven Design táctico y patrones de diseño</em></p>
+<p class="caption"><strong>Tabla 323</strong><br><em>Glosario: Domain-Driven Design táctico y patrones de diseño</em></p>
 
 | Término | Definición |
 |---|---|
@@ -106,7 +106,7 @@ En esta sección se definen los términos clave utilizados a lo largo del docume
 
 ## Arquitectura de software y diagramas
 
-<p class="caption"><strong>Tabla 318</strong><br><em>Glosario: Arquitectura de software y diagramas</em></p>
+<p class="caption"><strong>Tabla 324</strong><br><em>Glosario: Arquitectura de software y diagramas</em></p>
 
 | Término | Definición |
 |---|---|
@@ -126,13 +126,14 @@ En esta sección se definen los términos clave utilizados a lo largo del docume
 | **Inyección de dependencias (DI)** | Técnica en la que un objeto recibe sus dependencias desde el exterior en lugar de crearlas, favoreciendo el desacoplamiento y las pruebas. |
 | **Microservicio** | Estilo arquitectónico en el que el sistema se compone de servicios pequeños, autónomos y desplegables de forma independiente. |
 | **Monolito modular** | Aplicación desplegada como una sola unidad, pero organizada internamente en módulos con fronteras claras, como los bounded contexts de Healthify. |
-| **PlantUML** | Herramienta que genera diagramas UML y C4 a partir de descripciones en texto; se utiliza para los canvases, diagramas de clases, de componentes y de base de datos del informe. |
+| **PlantUML** | Herramienta que genera diagramas UML y C4 a partir de descripciones en texto; se utiliza para los Bounded Context Canvas y los diagramas de clases y de base de datos del informe. |
 | **Read model compuesto** | Vista de consulta que combina datos de varios bounded contexts leyendo sus fachadas ACL; en Healthify se arma en el módulo `ReadModels` de la API (por ejemplo, Patient Record). |
+| **Structurizr** | Herramienta que genera los diagramas del modelo C4 (contexto, contenedores, componentes y despliegue) a partir de un único modelo escrito en Structurizr DSL. |
 | **UML** | Lenguaje Unificado de Modelado, estándar para visualizar y documentar el diseño de sistemas de software. |
 
 ## Tecnologías, backend y seguridad
 
-<p class="caption"><strong>Tabla 319</strong><br><em>Glosario: Tecnologías, backend y seguridad</em></p>
+<p class="caption"><strong>Tabla 325</strong><br><em>Glosario: Tecnologías, backend y seguridad</em></p>
 
 | Término | Definición |
 |---|---|
@@ -164,7 +165,7 @@ En esta sección se definen los términos clave utilizados a lo largo del docume
 
 ## Diseño de producto e interfaces (UI/UX)
 
-<p class="caption"><strong>Tabla 320</strong><br><em>Glosario: Diseño de producto e interfaces (UI/UX)</em></p>
+<p class="caption"><strong>Tabla 326</strong><br><em>Glosario: Diseño de producto e interfaces (UI/UX)</em></p>
 
 | Término | Definición |
 |---|---|
@@ -189,7 +190,7 @@ En esta sección se definen los términos clave utilizados a lo largo del docume
 
 ## Términos del dominio de Healthify
 
-<p class="caption"><strong>Tabla 321</strong><br><em>Glosario: Términos del dominio de Healthify</em></p>
+<p class="caption"><strong>Tabla 327</strong><br><em>Glosario: Términos del dominio de Healthify</em></p>
 
 | Término | Definición |
 |---|---|
@@ -200,7 +201,7 @@ En esta sección se definen los términos clave utilizados a lo largo del docume
 | **Consistency Index (Índice de consistencia)** | Contraste entre la tendencia de peso y la ingesta registrada, utilizado como señal de calidad del dato. |
 | **Daily Compliance (Cumplimiento diario)** | Resultado de comparar lo registrado en un día contra las metas vigentes de ese día. |
 | **Deviation (Desviación)** | Diferencia sostenida entre lo prescrito y lo realmente registrado durante una ventana de evaluación. |
-| **Diary Entry (Entrada de diario)** | Registro de un evento de consumo realizado por el paciente, por fotografía, de forma manual o como comida fuera del plan. |
+| **Diary Entry (Entrada de diario)** | Registro de un evento de consumo realizado por el paciente, por fotografía o de forma manual; las entradas antiguas pueden figurar como comida fuera del plan. |
 | **Evaluation Window (Ventana de evaluación)** | Periodo mínimo de siete días sobre el cual se evalúa el tratamiento. |
 | **Kcal (kilocaloría)** | Unidad de energía utilizada para expresar el aporte energético de los alimentos y las metas diarias. |
 | **Logging Gap (Vacío de registro)** | Días sin ninguna entrada de diario; no constituye desviación ni incumplimiento. |
@@ -209,7 +210,7 @@ En esta sección se definen los términos clave utilizados a lo largo del docume
 | **Off Plan Entry (Comida fuera del plan)** | Declaración del paciente de haber comido fuera de lo prescrito, sin detalle exigido y sin penalización. |
 | **Patient (Paciente)** | Persona en tratamiento nutricional activo vinculada a un profesional mediante consentimiento vigente. |
 | **Practitioner (Nutricionista)** | Profesional de la nutrición responsable del acto clínico: evaluación, diagnóstico y prescripción. |
-| **Provenance (Procedencia)** | Origen de una entrada de diario: fotografía, registro manual o declaración fuera del plan. |
+| **Provenance (Procedencia)** | Origen de una entrada de diario: fotografía o registro manual; las entradas antiguas pueden figurar como declaración fuera del plan. |
 | **Review Item (Ítem de revisión)** | Señal de seguimiento que llega a la bandeja del profesional y espera una decisión humana. |
 | **Self Weigh In (Autopesaje)** | Pesaje realizado por el paciente en casa con protocolo declarado; no tiene autoridad clínica por sí solo. |
 | **Treatment Adherence (Adherencia al tratamiento)** | Lectura del seguimiento del plan a escala de la ventana de evaluación o del tratamiento, construida a partir de los cumplimientos diarios; la interpreta el profesional y nunca se deduce de un solo día. |
@@ -217,7 +218,7 @@ En esta sección se definen los términos clave utilizados a lo largo del docume
 
 ## Abreviaturas y acrónimos
 
-<p class="caption"><strong>Tabla 322</strong><br><em>Glosario: Abreviaturas y acrónimos</em></p>
+<p class="caption"><strong>Tabla 328</strong><br><em>Glosario: Abreviaturas y acrónimos</em></p>
 
 | Sigla | Significado | Descripción breve |
 |---|---|---|
