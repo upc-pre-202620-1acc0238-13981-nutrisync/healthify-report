@@ -3436,6 +3436,10 @@ El Deployment Diagram (diagrama suplementario del modelo C4) muestra la distribu
 
 ## 2.6. Tactical-Level Domain-Driven Design
 
+Cada bounded context se organiza en las capas Domain, Application, Infrastructure e Interfaces con los patrones tácticos de DDD (Evans, 2004; Millett y Tune, 2015), y la persistencia usa los patrones Repository y Unit of Work (Fowler, 2003).
+
+Los diagramas de clases de cada bounded context son vistas reducidas que genera `tools/render_diagrams.py` a partir de los modelos completos de `docs/class-diagrams/backend/`. Muestran las clases de cada capa, sus relaciones y los métodos públicos con la firma acortada. No incluyen los atributos privados, los tipos de otras capas ni los comandos, consultas, eventos, errores, recursos y ensambladores, que se listan en las tablas de cada capa. Los diagramas más anchos que altos aparecen girados 90 grados para que el texto se pueda leer. El diagrama de componentes de cada contexto es la vista del backend en Structurizr, la misma de la sección 2.5.3.3.
+
 ### 2.6.1. Bounded Context: Intake & Body Response
 
 #### 2.6.1.1. Domain Layer
@@ -3560,6 +3564,8 @@ El método `FollowsProtocolUnder(SelfWeighInProtocol)` evalúa la lectura contra
 El filtrado vive dentro del agregado, que recibe todas las lecturas y devuelve las que excluyó; el servicio de aplicación nunca decide qué cuenta.
 
 `MealPhotoAnalysis` guarda por un tiempo limitado el resultado del análisis de una foto de comida: `ReferenceFoodId` del plato reconocido, `EstimatedGrams`, `Confidence`, hasta `MaximumAlternatives = 3` alternativas (`MealPhotoAlternative`), `AiGenerationId` y `ExpiresAt`. Su identidad es un `Guid`. Expone `BelongsTo(int)`, `IsExpiredAt(DateTimeOffset)` y `ToProposal(DateTimeOffset)`, que convierte el análisis en un `ProposedEstimate`. La foto no se almacena, y un análisis vencido no sirve para registrar una comida.
+
+**Ciclo de vida de la foto.** La foto pasa por tres momentos. En la *transmisión*, la aplicación Android la vuelve a codificar en JPEG sin metadatos (EXIF, XMP e ICC) y la envía por HTTPS a `POST /api/v1/patients/{patientId}/meal-photo-analyses`; el backend solo acepta JPEG o WebP de hasta 2 MB, quita en memoria cualquier metadato que quede y la reenvía a Google Gemini. En el *procesamiento temporal*, los bytes existen en el servidor solo en memoria y en la solicitud a Gemini; en el teléfono, la foto queda en la caché de la aplicación (`cacheDir/meal_photos`) hasta que termina el análisis o el paciente la descarta, y si no hay conexión espera ahí hasta poder enviarse. En la *conservación*, el servidor no guarda la imagen: guarda el `MealPhotoAnalysis` durante 24 horas para que el paciente lo confirme y, en la auditoría de IA, solo el hash SHA-256 de la foto. Nada de esto ocurre sin el consentimiento `MealPhotoRecognition`, que viene apagado.
 
 **Value Objects**
 
@@ -3792,6 +3798,8 @@ Cada configuración declara `Ignore(...)` sobre las propiedades calculadas, como
 
 Todos heredan de `BaseRepository<T>`; `DiaryEntryRepository`, `MealPhotoAnalysisRepository` y `SelfWeighInRepository` reimplementan de forma explícita `IBaseRepository<T>.FindByIdAsync` para que las llamadas hechas por la interfaz lleguen a la búsqueda por identidad tipada. La base de datos es MySQL 8.4 con convención `snake_case`; `AuditableEntityInterceptor` llena `created_at` y `updated_at`, y `UtcDateTimeInterceptor` normaliza las fechas a UTC salvo `local_timestamp`.
 
+<div class="hoja-horizontal">
+
 **Servicios externos e infraestructura de IA**
 
 El único servicio externo de este contexto es el modelo de lenguaje Gemini, al que se llega por el módulo de IA de `Shared` (`IAiGenerationPipeline` sobre `GeminiLanguageModelClient`). El servidor recibe la foto, la analiza en memoria sin guardarla y persiste solo la propuesta con su confianza, junto con el identificador de la generación registrada en `ai_generations`.
@@ -3801,15 +3809,19 @@ El único servicio externo de este contexto es el modelo de lenguaje Gemini, al 
 - **Protocolo de pesaje:** `ConfiguredSelfWeighInProtocolProvider` lee `Intake:SelfWeighInProtocol` y, si no hay configuración válida, usa `SelfWeighInProtocol.Default`.
 - **Procesos en segundo plano:** `MealPhotoAnalysisPurgeHostedService`, un `BackgroundService`, borra los análisis vencidos cada 60 minutos por defecto (`Scheduling:MealPhotoAnalysisPurgeIntervalMinutes`). `WeightTrendRecalculationJob` recalcula todas las tendencias y devuelve un `WeightTrendRecalculationReport`; se ejecuta a mano con `dotnet Healthify.Platform.dll recalculate-weight-trends`.
 
+
 #### 2.6.1.5. Bounded Context Software Architecture Component Level Diagrams
 
 **Intake & Body Response**
 
 Component:
 
+
 <p class="caption"><strong>Figura 75</strong><br><em>Diagrama de componentes del bounded context Intake &amp; Body Response</em></p>
 
-![Intake & Body Response Component](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/c4-diagrams/intake-body-response.puml)
+![Intake & Body Response Component](../assets/img/artifacts/healthify-IntakeBackendDiagram.png)
+
+</div>
 
 #### 2.6.1.6. Bounded Context Software Architecture Code Level Diagrams
 
@@ -3821,25 +3833,32 @@ Domain:
 
 <p class="caption"><strong>Figura 76</strong><br><em>Diagrama de clases de la capa Domain del bounded context Intake &amp; Body Response</em></p>
 
-![Intake & Body Response Domain](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/class-diagrams/backend/intake-body-response/domain.puml)
+![Intake & Body Response Domain](../assets/img/artifacts/class/intake-body-response-domain.png)
 
 Infrastructure:
 
 <p class="caption"><strong>Figura 77</strong><br><em>Diagrama de clases de la capa Infrastructure del bounded context Intake &amp; Body Response</em></p>
 
-![Intake & Body Response Infrastructure](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/class-diagrams/backend/intake-body-response/infrastructure.puml)
+![Intake & Body Response Infrastructure](../assets/img/artifacts/class/intake-body-response-infrastructure.png)
 
 Application:
 
 <p class="caption"><strong>Figura 78</strong><br><em>Diagrama de clases de la capa Application del bounded context Intake &amp; Body Response</em></p>
 
-![Intake & Body Response Application](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/class-diagrams/backend/intake-body-response/application.puml)
+![Intake & Body Response Application](../assets/img/artifacts/class/intake-body-response-application.png)
+
+<div class="hoja-horizontal">
 
 Interfaces:
 
+
 <p class="caption"><strong>Figura 79</strong><br><em>Diagrama de clases de la capa Interfaces del bounded context Intake &amp; Body Response</em></p>
 
-![Intake & Body Response Interfaces](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/class-diagrams/backend/intake-body-response/interfaces.puml)
+![Intake & Body Response Interfaces](../assets/img/artifacts/class/intake-body-response-interfaces.png)
+
+</div>
+
+<div class="hoja-horizontal">
 
 ##### 2.6.1.6.2. Bounded Context Database Design Diagram
 
@@ -3847,9 +3866,12 @@ Interfaces:
 
 Database:
 
+
 <p class="caption"><strong>Figura 80</strong><br><em>Diagrama de base de datos del bounded context Intake &amp; Body Response</em></p>
 
-![Intake & Body Response Database](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/database-diagrams/intake-body-response.puml)
+![Intake & Body Response Database](../assets/img/artifacts/database/intake-body-response.png)
+
+</div>
 
 El diagrama muestra las cinco tablas del contexto y, en gris, las tres tablas ajenas que referencia: `users` (IAM), `reference_foods` (Food Catalog) y `ai_generations` (Shared). Las relaciones con esas tablas, y las que hay entre `weight_trends`, `self_weigh_ins` y `diary_entries`, son referencias lógicas por identificador. La migración no crea ninguna clave foránea en este contexto (en todo el esquema solo hay dos, ambas en Nutritional Care), así que la integridad entre contextos la mantiene la capa de aplicación por ACL y no el motor. Por eso las líneas del diagrama van punteadas. Ninguna tabla del contexto tiene columnas de borrado lógico: los registros se eliminan físicamente. Las columnas `created_at` y `updated_at` admiten `NULL` en el esquema y las llena `AuditableEntityInterceptor`.
 
@@ -4238,7 +4260,9 @@ Component:
 
 <p class="caption"><strong>Figura 81</strong><br><em>Diagrama de componentes del bounded context Monitoring &amp; Adherence</em></p>
 
-![Monitoring & Adherence Component](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/c4-diagrams/monitoring-adherence.puml)
+![Monitoring & Adherence Component](../assets/img/artifacts/healthify-MonitoringBackendDiagram.png)
+
+<div class="hoja-horizontal">
 
 #### 2.6.2.6. Bounded Context Software Architecture Code Level Diagrams
 
@@ -4248,27 +4272,37 @@ Component:
 
 Domain:
 
+
 <p class="caption"><strong>Figura 82</strong><br><em>Diagrama de clases de la capa Domain del bounded context Monitoring &amp; Adherence</em></p>
 
-![Monitoring & Adherence Domain](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/class-diagrams/backend/monitoring-adherence/domain.puml)
+![Monitoring & Adherence Domain](../assets/img/artifacts/class/monitoring-adherence-domain.png)
+
+</div>
 
 Infrastructure:
 
 <p class="caption"><strong>Figura 83</strong><br><em>Diagrama de clases de la capa Infrastructure del bounded context Monitoring &amp; Adherence</em></p>
 
-![Monitoring & Adherence Infrastructure](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/class-diagrams/backend/monitoring-adherence/infrastructure.puml)
+![Monitoring & Adherence Infrastructure](../assets/img/artifacts/class/monitoring-adherence-infrastructure.png)
+
+<div class="hoja-horizontal">
 
 Application:
 
+
 <p class="caption"><strong>Figura 84</strong><br><em>Diagrama de clases de la capa Application del bounded context Monitoring &amp; Adherence</em></p>
 
-![Monitoring & Adherence Application](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/class-diagrams/backend/monitoring-adherence/application.puml)
+![Monitoring & Adherence Application](../assets/img/artifacts/class/monitoring-adherence-application.png)
+
+</div>
 
 Interfaces:
 
 <p class="caption"><strong>Figura 85</strong><br><em>Diagrama de clases de la capa Interfaces del bounded context Monitoring &amp; Adherence</em></p>
 
-![Monitoring & Adherence Interfaces](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/class-diagrams/backend/monitoring-adherence/interfaces.puml)
+![Monitoring & Adherence Interfaces](../assets/img/artifacts/class/monitoring-adherence-interfaces.png)
+
+<div class="hoja-horizontal">
 
 ##### 2.6.2.6.2. Bounded Context Database Design Diagram
 
@@ -4276,11 +4310,14 @@ Interfaces:
 
 Database:
 
+
 <p class="caption"><strong>Figura 86</strong><br><em>Diagrama de base de datos del bounded context Monitoring &amp; Adherence</em></p>
 
-![Monitoring & Adherence Database](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/database-diagrams/monitoring-adherence.puml)
+![Monitoring & Adherence Database](../assets/img/artifacts/database/monitoring-adherence.png)
 
-El diagrama muestra las siete tablas del contexto y, en gris, cuatro tablas ajenas: `users` (IAM), `care_links` (Care Relationship), `consultations` (Nutritional Care) y `ai_generations` (Shared). Ninguna relación de este contexto es una clave foránea declarada en la base de datos: la migración no crea restricciones aquí, de modo que `patient_id`, `practitioner_id`, `issued_by`, `care_link_id`, `completed_by_consultation_id` y `ai_generation_id` son referencias lógicas por identificador y las líneas del diagrama van punteadas. Incluso `deviations.window_id`, que apunta a una tabla del mismo contexto, es una referencia sin restricción. Ninguna tabla tiene borrado lógico; la única que se purga es `weekly_summaries`, por antigüedad de `generated_at`. El diagrama no incluye `follow_up_reminder_logs`, la octava tabla, que agregó la migración `Monitoring_AddFollowUpReminderLogs` en el Sprint 3. Esa tabla guarda un aviso enviado por fila (`follow_up_id`, `recipient`, `lead_minutes`, `visit_moment` y `sent_at`), con `follow_up_id` como referencia lógica a `scheduled_follow_ups` y el índice único `ux_follow_up_reminder_logs_reminder`, que impide guardar dos veces el mismo aviso.
+</div>
+
+El diagrama muestra las ocho tablas del contexto y, en gris, cuatro tablas ajenas: `users` (IAM), `care_links` (Care Relationship), `consultations` (Nutritional Care) y `ai_generations` (Shared). Ninguna relación de este contexto es una clave foránea declarada en la base de datos: la migración no crea restricciones aquí, de modo que `patient_id`, `practitioner_id`, `issued_by`, `care_link_id`, `completed_by_consultation_id`, `ai_generation_id` y `follow_up_id` son referencias lógicas por identificador y las líneas del diagrama van punteadas. Incluso `deviations.window_id`, que apunta a una tabla del mismo contexto, es una referencia sin restricción. Ninguna tabla tiene borrado lógico; la única que se purga es `weekly_summaries`, por antigüedad de `generated_at`. `follow_up_reminder_logs` es la octava tabla, agregada en el Sprint 3 con la migración `Monitoring_AddFollowUpReminderLogs`. Guarda un aviso enviado por fila (`follow_up_id`, `recipient`, `lead_minutes`, `visit_moment` y `sent_at`), con `follow_up_id` como referencia lógica a `scheduled_follow_ups`. El índice único `ux_follow_up_reminder_logs_reminder` impide guardar dos veces el mismo aviso.
 
 `evaluation_windows` es la tabla central. `window_days` guarda el largo con el que abrió cada ventana, para que un cambio de configuración no reinterprete una ventana en curso, y `from_date` y `to_date` son `DATETIME(6)` guardados a medianoche. Las tres series que conviven dentro de la ventana (`targets_snapshots`, `daily_compliance_series` y `anthropometry_series`) son columnas JSON `NOT NULL` y no tablas hijas. Esa elección sigue la regla de que ningún snapshot ni día evaluado se borra ni se reescribe: cada serie se anexa al documento y se lee entera con la ventana. El costo es que no se pueden consultar días sueltos con SQL. El estado se filtra con `ix_evaluation_windows_state`, que usa la política temporal, y el paciente con `ix_evaluation_windows_patient_id`. No existe un índice único sobre `care_link_id` ni sobre `patient_id`; que haya una sola ventana abierta por paciente lo comprueba el servicio con `FindOpenByPatientIdAsync`, no el esquema.
 
@@ -4568,9 +4605,12 @@ Los tres heredan de `BaseRepository<T>`.
 
 `InvitationExpiryHostedService` es un `BackgroundService` que implementa la política temporal *When Expiration Date Reached* (2.1). La dispara el vencimiento de una fecha, no un usuario ni un evento, y por eso es un hosted service y no un event handler. Depende de `IServiceScopeFactory`, `IConfiguration` e `ILogger<...>`, procesa lotes de `BatchSize = 200` y lee su intervalo de `Scheduling:InvitationExpiryIntervalMinutes` (60 minutos por defecto, mínimo 1) con un `PeriodicTimer`. El cuerpo del ciclo va en un `try/catch` para que un ciclo fallido no tumbe el host, los servicios *scoped* se resuelven en un scope propio, el `stoppingToken` llega a cada llamada y el ciclo es idempotente, porque expirar algo ya expirado no produce un segundo evento.
 
+<div class="hoja-horizontal">
+
 **Servicios externos**
 
 Este contexto no consume ninguno. El generador criptográfico del token es la biblioteca estándar de .NET.
+
 
 #### 2.6.3.5. Bounded Context Software Architecture Component Level Diagrams
 
@@ -4578,9 +4618,12 @@ Este contexto no consume ninguno. El generador criptográfico del token es la bi
 
 Component:
 
+
 <p class="caption"><strong>Figura 87</strong><br><em>Diagrama de componentes del bounded context Care Relationship</em></p>
 
-![Care Relationship Component](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/c4-diagrams/care-relationship.puml)
+![Care Relationship Component](../assets/img/artifacts/healthify-CareRelationshipBackendDiagram.png)
+
+</div>
 
 #### 2.6.3.6. Bounded Context Software Architecture Code Level Diagrams
 
@@ -4592,25 +4635,27 @@ Domain:
 
 <p class="caption"><strong>Figura 88</strong><br><em>Diagrama de clases de la capa Domain del bounded context Care Relationship</em></p>
 
-![Care Relationship Domain](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/class-diagrams/backend/care-relationship/domain.puml)
+![Care Relationship Domain](../assets/img/artifacts/class/care-relationship-domain.png)
 
 Infrastructure:
 
 <p class="caption"><strong>Figura 89</strong><br><em>Diagrama de clases de la capa Infrastructure del bounded context Care Relationship</em></p>
 
-![Care Relationship Infrastructure](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/class-diagrams/backend/care-relationship/infrastructure.puml)
+![Care Relationship Infrastructure](../assets/img/artifacts/class/care-relationship-infrastructure.png)
 
 Application:
 
 <p class="caption"><strong>Figura 90</strong><br><em>Diagrama de clases de la capa Application del bounded context Care Relationship</em></p>
 
-![Care Relationship Application](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/class-diagrams/backend/care-relationship/application.puml)
+![Care Relationship Application](../assets/img/artifacts/class/care-relationship-application.png)
 
 Interfaces:
 
 <p class="caption"><strong>Figura 91</strong><br><em>Diagrama de clases de la capa Interfaces del bounded context Care Relationship</em></p>
 
-![Care Relationship Interfaces](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/class-diagrams/backend/care-relationship/interfaces.puml)
+![Care Relationship Interfaces](../assets/img/artifacts/class/care-relationship-interfaces.png)
+
+<div class="hoja-horizontal">
 
 ##### 2.6.3.6.2. Bounded Context Database Design Diagram
 
@@ -4618,9 +4663,12 @@ Interfaces:
 
 Database:
 
+
 <p class="caption"><strong>Figura 92</strong><br><em>Diagrama de base de datos del bounded context Care Relationship</em></p>
 
-![Care Relationship Database](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/database-diagrams/care-relationship.puml)
+![Care Relationship Database](../assets/img/artifacts/database/care-relationship.png)
+
+</div>
 
 El diagrama muestra las tres tablas del contexto y, en gris, `users` (IAM). Las tres lo referencian por identificador (`issued_by`, `patient_id` y `practitioner_id`) sin clave foránea declarada: así lo documenta la configuración de EF Core, que las trata como referencias entre contextos sin navegación. Por eso las líneas van punteadas. Las tablas del contexto tampoco se relacionan entre sí por columna. En particular, `care_links` no guarda de qué invitación nació, por lo que el diagrama no dibuja un vínculo entre `invitations` y `care_links`. Ninguna tabla tiene borrado lógico; el historial se conserva con fechas de cierre.
 
@@ -4741,7 +4789,7 @@ Los 19 domain events son `NutritionalAssessmentRecorded`, `ClinicalMeasurementTa
 
 **Errors**
 
-El enum `NutritionalCareError` tiene 63 valores. A las reglas clínicas (`ClosedAssessmentRequired`, `PatientAlreadyHasActiveDiagnosis`, `OverrideReasonRequired`, `PlanRequiresDiagnosis`, `ReviewItemAlreadyOpenForSignalType`) se suman los de datos base (`BaselineNotFound`, `BaselineAlreadyRecorded`, `InvalidBirthDate`, `InvalidHeight`, `UnknownMedicalCondition`), los de la consulta (`ConsultationAlreadyInProgress`, `ConsultationStepOutOfOrder`, `UnknownDiagnosisCode`, `UnknownGuideline`, `UnknownRestriction`, `InvalidIdempotencyKey`) y los de las propuestas de IA (`PlanProposalNotFound`, `PlanProposalAlreadyDecided`, `PlanProposalOutOfSafetyBounds`, `ReviewItemNotSustainedDeviation`).
+El enum `NutritionalCareError` tiene 62 valores. A las reglas clínicas (`ClosedAssessmentRequired`, `PatientAlreadyHasActiveDiagnosis`, `OverrideReasonRequired`, `PlanRequiresDiagnosis`, `ReviewItemAlreadyOpenForSignalType`) se suman los de datos base (`BaselineNotFound`, `BaselineAlreadyRecorded`, `InvalidBirthDate`, `InvalidHeight`, `UnknownMedicalCondition`), los de la consulta (`ConsultationAlreadyInProgress`, `ConsultationStepOutOfOrder`, `UnknownDiagnosisCode`, `UnknownGuideline`, `UnknownRestriction`, `InvalidIdempotencyKey`) y los de las propuestas de IA (`PlanProposalNotFound`, `PlanProposalAlreadyDecided`, `PlanProposalOutOfSafetyBounds`, `ReviewItemNotSustainedDeviation`).
 
 **Repositories (abstracciones)**
 
@@ -4989,7 +5037,9 @@ Component:
 
 <p class="caption"><strong>Figura 93</strong><br><em>Diagrama de componentes del bounded context Nutritional Care</em></p>
 
-![Nutritional Care Component](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/c4-diagrams/nutritional-care.puml)
+![Nutritional Care Component](../assets/img/artifacts/healthify-NutritionalCareBackendDiagram.png)
+
+<div class="hoja-horizontal">
 
 #### 2.6.4.6. Bounded Context Software Architecture Code Level Diagrams
 
@@ -4999,27 +5049,30 @@ Component:
 
 Domain:
 
+
 <p class="caption"><strong>Figura 94</strong><br><em>Diagrama de clases de la capa Domain del bounded context Nutritional Care</em></p>
 
-![Nutritional Care Domain](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/class-diagrams/backend/nutritional-care/domain.puml)
+![Nutritional Care Domain](../assets/img/artifacts/class/nutritional-care-domain.png)
+
+</div>
 
 Infrastructure:
 
 <p class="caption"><strong>Figura 95</strong><br><em>Diagrama de clases de la capa Infrastructure del bounded context Nutritional Care</em></p>
 
-![Nutritional Care Infrastructure](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/class-diagrams/backend/nutritional-care/infrastructure.puml)
+![Nutritional Care Infrastructure](../assets/img/artifacts/class/nutritional-care-infrastructure.png)
 
 Application:
 
 <p class="caption"><strong>Figura 96</strong><br><em>Diagrama de clases de la capa Application del bounded context Nutritional Care</em></p>
 
-![Nutritional Care Application](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/class-diagrams/backend/nutritional-care/application.puml)
+![Nutritional Care Application](../assets/img/artifacts/class/nutritional-care-application.png)
 
 Interfaces:
 
 <p class="caption"><strong>Figura 97</strong><br><em>Diagrama de clases de la capa Interfaces del bounded context Nutritional Care</em></p>
 
-![Nutritional Care Interfaces](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/class-diagrams/backend/nutritional-care/interfaces.puml)
+![Nutritional Care Interfaces](../assets/img/artifacts/class/nutritional-care-interfaces.png)
 
 ##### 2.6.4.6.2. Bounded Context Database Design Diagram
 
@@ -5029,7 +5082,7 @@ Database:
 
 <p class="caption"><strong>Figura 98</strong><br><em>Diagrama de base de datos del bounded context Nutritional Care</em></p>
 
-![Nutritional Care Database](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/database-diagrams/nutritional-care.puml)
+![Nutritional Care Database](../assets/img/artifacts/database/nutritional-care.png)
 
 El diagrama muestra las ocho tablas del contexto y, en gris, tres tablas ajenas: `users` (IAM), `scheduled_follow_ups` (Monitoring & Adherence) y `ai_generations` (Shared). Este es el único contexto con claves foráneas declaradas en la base de datos, y son solo dos, dibujadas con línea continua: `clinical_measurements.assessment_id` hacia `nutritional_assessments` y `review_item_plan_proposals.review_item_id` hacia `review_items`. Ambas son de composición con `ON DELETE CASCADE`: la medición no existe sin su evaluación y la propuesta no existe sin su elemento de revisión. Todo lo demás es referencia lógica por identificador, con línea punteada: `patient_id`, `practitioner_id`, `recorded_by`, `ai_generation_id` y `scheduled_follow_up_id` cruzan contextos, pero también son lógicas las que van entre tablas del propio contexto (`assessment_id`, `diagnosis_id`, `plan_id`, `consultation_id`, `pending_consultation_id` y `supersedes_assessment_id`). Ninguna tabla usa borrado lógico con una bandera de eliminación. Lo que sí hay son fechas de cierre del ciclo de vida: `superseded_at` y `discarded_at` en `nutritional_diagnoses` y `nutrition_plans`, y `closed_at` en `nutritional_assessments`.
 
@@ -5336,9 +5389,12 @@ La Infrastructure Layer de IAM implementa la persistencia de cuentas, sesiones y
 
 Además de sus propios registros, IAM configura la autenticación JWT Bearer de toda la aplicación: valida issuer, audience, firma y vigencia con una tolerancia de reloj de dos minutos, y personaliza `OnChallenge` para devolver un `ProblemDetails` localizado en lugar del 401 vacío. El role claim que emite este servicio es lo que los demás bounded contexts leen para autorizar por rol.
 
+<div class="hoja-horizontal">
+
 **Servicios externos**
 
 El único servicio externo es el servidor SMTP que envía los códigos de recuperación. El *auth provider* del event storming está implementado dentro de la plataforma.
+
 
 #### 2.6.5.5. Bounded Context Software Architecture Component Level Diagrams
 
@@ -5346,9 +5402,12 @@ El único servicio externo es el servidor SMTP que envía los códigos de recupe
 
 Component:
 
+
 <p class="caption"><strong>Figura 99</strong><br><em>Diagrama de componentes del bounded context IAM</em></p>
 
-![IAM Component](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/c4-diagrams/iam.puml)
+![IAM Component](../assets/img/artifacts/healthify-IAMBackendDiagram.png)
+
+</div>
 
 #### 2.6.5.6. Bounded Context Software Architecture Code Level Diagrams
 
@@ -5360,25 +5419,27 @@ Domain:
 
 <p class="caption"><strong>Figura 100</strong><br><em>Diagrama de clases de la capa Domain del bounded context IAM</em></p>
 
-![IAM Domain](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/class-diagrams/backend/iam/domain.puml)
+![IAM Domain](../assets/img/artifacts/class/iam-domain.png)
 
 Infrastructure:
 
 <p class="caption"><strong>Figura 101</strong><br><em>Diagrama de clases de la capa Infrastructure del bounded context IAM</em></p>
 
-![IAM Infrastructure](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/class-diagrams/backend/iam/infrastructure.puml)
+![IAM Infrastructure](../assets/img/artifacts/class/iam-infrastructure.png)
 
 Application:
 
 <p class="caption"><strong>Figura 102</strong><br><em>Diagrama de clases de la capa Application del bounded context IAM</em></p>
 
-![IAM Application](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/class-diagrams/backend/iam/application.puml)
+![IAM Application](../assets/img/artifacts/class/iam-application.png)
 
 Interfaces:
 
 <p class="caption"><strong>Figura 103</strong><br><em>Diagrama de clases de la capa Interfaces del bounded context IAM</em></p>
 
-![IAM Interfaces](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/class-diagrams/backend/iam/interfaces.puml)
+![IAM Interfaces](../assets/img/artifacts/class/iam-interfaces.png)
+
+<div class="hoja-horizontal">
 
 ##### 2.6.5.6.2. Bounded Context Database Design Diagram
 
@@ -5386,9 +5447,12 @@ Interfaces:
 
 Database:
 
+
 <p class="caption"><strong>Figura 104</strong><br><em>Diagrama de base de datos del bounded context IAM</em></p>
 
-![IAM Database](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/database-diagrams/iam.puml)
+![IAM Database](../assets/img/artifacts/database/iam.png)
+
+</div>
 
 El diagrama muestra las tres tablas del contexto: `users`, `user_sessions` y `password_reset_codes`. Las dos últimas se relacionan con `users` por `user_id`, sin clave foránea declarada: la configuración de EF Core mapea `user_id` como `int` sin navegación, y la integridad la mantiene la capa de aplicación. La relación es `1:N` en ambos casos, ya que ni `user_sessions` ni `password_reset_codes` tienen un índice único sobre `user_id`. Un usuario puede tener varias sesiones abiertas y varios códigos de restablecimiento a lo largo del tiempo. Ninguna tabla usa borrado lógico. Las sesiones se cierran con `terminated_at` y los códigos se marcan con `used_at`; `PasswordResetCodeRepository` expone `RemoveByUserIdAsync` para eliminar los códigos de un usuario.
 
@@ -5600,9 +5664,12 @@ Estos dos adaptadores son los únicos lugares de la plataforma donde aparece el 
 
 `CatalogImportHostedService` es un `BackgroundService` que implementa *When Scheduled Import Due* (6.1). Depende de `IServiceScopeFactory`, `IConfiguration` e `ILogger<...>` e importa 50 registros por proveedor (`RecordsPerProvider`) con el país configurado como término. Corre cada 24 horas por defecto (`Scheduling:CatalogImportIntervalHours`, mínimo 1) con un `PeriodicTimer`. El ciclo va en un `try/catch`, resuelve sus servicios en un scope propio, propaga el `stoppingToken` y trata la caída de un proveedor como un caso previsto.
 
+<div class="hoja-horizontal">
+
 **Servicios externos**
 
 Consume Open Food Facts (`https://world.openfoodfacts.org`) y USDA FoodData Central (`https://api.nal.usda.gov/fdc/v1`), ambos con `HttpClient` tipado, timeout de 10 segundos y el `User-Agent` `Healthify-Platform/1.0`. Las dos implementaciones se registran contra el mismo contrato, con un nombre de cliente propio para conservar cada dirección base; agregar un tercer proveedor solo exigiría registrarlo.
+
 
 #### 2.6.6.5. Bounded Context Software Architecture Component Level Diagrams
 
@@ -5610,9 +5677,12 @@ Consume Open Food Facts (`https://world.openfoodfacts.org`) y USDA FoodData Cent
 
 Component:
 
+
 <p class="caption"><strong>Figura 105</strong><br><em>Diagrama de componentes del bounded context Food Catalog</em></p>
 
-![Food Catalog Component](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/c4-diagrams/food-catalog.puml)
+![Food Catalog Component](../assets/img/artifacts/healthify-FoodCatalogBackendDiagram.png)
+
+</div>
 
 #### 2.6.6.6. Bounded Context Software Architecture Code Level Diagrams
 
@@ -5624,25 +5694,25 @@ Domain:
 
 <p class="caption"><strong>Figura 106</strong><br><em>Diagrama de clases de la capa Domain del bounded context Food Catalog</em></p>
 
-![Food Catalog Domain](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/class-diagrams/backend/food-catalog/domain.puml)
+![Food Catalog Domain](../assets/img/artifacts/class/food-catalog-domain.png)
 
 Infrastructure:
 
 <p class="caption"><strong>Figura 107</strong><br><em>Diagrama de clases de la capa Infrastructure del bounded context Food Catalog</em></p>
 
-![Food Catalog Infrastructure](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/class-diagrams/backend/food-catalog/infrastructure.puml)
+![Food Catalog Infrastructure](../assets/img/artifacts/class/food-catalog-infrastructure.png)
 
 Application:
 
 <p class="caption"><strong>Figura 108</strong><br><em>Diagrama de clases de la capa Application del bounded context Food Catalog</em></p>
 
-![Food Catalog Application](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/class-diagrams/backend/food-catalog/application.puml)
+![Food Catalog Application](../assets/img/artifacts/class/food-catalog-application.png)
 
 Interfaces:
 
 <p class="caption"><strong>Figura 109</strong><br><em>Diagrama de clases de la capa Interfaces del bounded context Food Catalog</em></p>
 
-![Food Catalog Interfaces](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/class-diagrams/backend/food-catalog/interfaces.puml)
+![Food Catalog Interfaces](../assets/img/artifacts/class/food-catalog-interfaces.png)
 
 ##### 2.6.6.6.2. Bounded Context Database Design Diagram
 
@@ -5652,9 +5722,9 @@ Database:
 
 <p class="caption"><strong>Figura 110</strong><br><em>Diagrama de base de datos del bounded context Food Catalog</em></p>
 
-![Food Catalog Database](https://www.plantuml.com/plantuml/proxy?fmt=svg&src=https://raw.githubusercontent.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report/develop/docs/database-diagrams/food-catalog.puml)
+![Food Catalog Database](../assets/img/artifacts/database/food-catalog.png)
 
-El diagrama muestra la única tabla del contexto, `reference_foods`, y en gris tres tablas ajenas que la usan o la referencian: `diary_entries` y `meal_photo_analyses` (Intake & Body Response), `users` (IAM) y `ai_generations` (Shared). Ninguna relación es una clave foránea declarada en la base de datos. `diary_entries` y `meal_photo_analyses` apuntan al catálogo por `reference_food_id`, y Food Catalog apunta a `users` por `verified_by` y a `ai_generations` por `ai_generation_id` (`BIGINT`, opcional). Todas son referencias lógicas, resueltas por ACL, y por eso las líneas van punteadas. La tabla no usa borrado lógico.
+El diagrama muestra la única tabla del contexto, `reference_foods`, y en gris cuatro tablas ajenas que la usan o la referencian: `diary_entries` y `meal_photo_analyses` (Intake & Body Response), `users` (IAM) y `ai_generations` (Shared). Ninguna relación es una clave foránea declarada en la base de datos. `diary_entries` y `meal_photo_analyses` apuntan al catálogo por `reference_food_id`, y Food Catalog apunta a `users` por `verified_by` y a `ai_generations` por `ai_generation_id` (`BIGINT`, opcional). Todas son referencias lógicas, resueltas por ACL, y por eso las líneas van punteadas. La tabla no usa borrado lógico.
 
 Cada fila es un alimento con sus cuatro nutrientes por 100 g (`energy_kcal_per_100g`, `protein_g_per_100g`, `carb_g_per_100g`, `fat_g_per_100g`, todos `DECIMAL(10,2) NOT NULL`) y un `local_name` de hasta 200 caracteres, con el índice `ix_reference_foods_local_name` para la búsqueda por nombre. El value object `NutrientsPer100g` se guarda en esas cuatro columnas planas, sin tabla aparte.
 
