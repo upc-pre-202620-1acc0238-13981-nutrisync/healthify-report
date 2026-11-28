@@ -209,8 +209,6 @@ Las entrevistas se diseñaron como guías semiestructuradas y diferenciadas para
 
 13. Si pudieras cambiar una sola cosa de cómo llevas esto hoy, ¿cuál sería?
 
-<div style="page-break-after: always"></div>
-
 ### 2.2.2. Registro de entrevistas
 
 <p class="caption"><strong>Tabla 17</strong><br><em>Registro de la entrevista #1 al segmento nutricionista</em></p>
@@ -302,8 +300,6 @@ Ambos valoran su criterio profesional y la personalización de los planes, y Wil
 **Conclusión**
 
 Los nutricionistas ya cuentan con recursos para evaluar, diagnosticar y diseñar planes (incluso software especializado, en el caso de Willyan), pero ninguno tiene visibilidad estructurada sobre lo que el paciente come entre consultas. Esa brecha consume tiempo de la consulta, permite omisiones que solo se descubren semanas después y retrasa la detección de la causa real de un estancamiento. El segmento se muestra receptivo a una herramienta que capture esa información de forma continua y la ordene junto al resto del expediente, siempre que respete su criterio clínico y no le traslade trabajo de corrección.
-
-<div style="page-break-after: always"></div>
 
 #### Segmento 2: Paciente en tratamiento nutricional activo
 
@@ -2522,13 +2518,13 @@ Los criterios de aceptación se expresan mediante escenarios Given–When–Then
     <th colspan="8">Description</th>
   </tr>
   <tr>
-    <td colspan="8">Como equipo de desarrollo, deseamos investigar y prototipar el uso de Google Gemini y de modelos de IA generativa para apoyar el reconocimiento de alimentos a partir de fotografías, para determinar su viabilidad, limitaciones y el esfuerzo requerido antes de implementar el registro fotográfico de comidas en Healthify.</td>
+    <td colspan="8">Como equipo de desarrollo, deseamos comparar dos alternativas para reconocer alimentos a partir de fotografías, ML Kit, que se ejecuta en el dispositivo, y Google Gemini, un modelo de IA generativa que se consulta desde el servidor, para determinar su viabilidad, limitaciones y el esfuerzo requerido antes de implementar el registro fotográfico de comidas en Healthify.</td>
   </tr>
   <tr>
     <th colspan="8">Acceptance Criteria</th>
   </tr>
   <tr>
-    <td colspan="8"><strong>Escenario 1: Revisión técnica</strong><br>Dado que el equipo de desarrollo necesita conocer las capacidades de Google Gemini y de los modelos de IA generativa relevantes para el procesamiento de imágenes<br>Cuando el equipo de desarrollo revisa la documentación y las restricciones técnicas aplicables de ambas alternativas<br>Entonces el equipo de desarrollo documenta las capacidades, dependencias y limitaciones identificadas.<br><br><strong>Escenario 2: Prueba de concepto</strong><br>Dado que el equipo de desarrollo ha identificado las capacidades potencialmente aplicables de ambas alternativas<br>Cuando el equipo de desarrollo implementa una prueba de concepto con fotografías representativas<br>Entonces el equipo de desarrollo registra los resultados obtenidos y los casos en los que el reconocimiento no resulta suficiente.<br><br><strong>Escenario 3: Estrategia de contingencia</strong><br>Dado que el equipo de desarrollo ha identificado que el reconocimiento puede producir resultados incompletos o inciertos<br>Cuando el equipo de desarrollo analiza los resultados obtenidos en la prueba de concepto<br>Entonces el equipo de desarrollo documenta una alternativa funcional que permita al paciente confirmar, corregir o registrar manualmente la información.<br><br><strong>Escenario 4: Conclusión del Spike</strong><br>Dado que el equipo de desarrollo ha finalizado la investigación y la prueba de concepto<br>Cuando el equipo de desarrollo consolida los hallazgos de la investigación y del prototipo<br>Entonces el equipo de desarrollo documenta una recomendación sobre viabilidad, riesgos y esfuerzo estimado para la implementación: el reconocimiento de comidas se realiza en el servidor con un modelo de IA generativa, y ML Kit  se destina a la lectura del código QR de invitación.</td>
+    <td colspan="8"><strong>Escenario 1: Revisión técnica</strong><br>Dado que el equipo de desarrollo necesita conocer las capacidades de ML Kit y de Google Gemini para procesar fotografías de comida<br>Cuando el equipo de desarrollo revisa la documentación y las restricciones técnicas aplicables de ambas alternativas<br>Entonces el equipo de desarrollo documenta las capacidades, dependencias y limitaciones identificadas.<br><br><strong>Escenario 2: Prueba de concepto</strong><br>Dado que el equipo de desarrollo ha identificado las capacidades potencialmente aplicables de ambas alternativas<br>Cuando el equipo de desarrollo implementa una prueba de concepto con fotografías representativas<br>Entonces el equipo de desarrollo registra los resultados obtenidos y los casos en los que el reconocimiento no resulta suficiente.<br><br><strong>Escenario 3: Estrategia de contingencia</strong><br>Dado que el equipo de desarrollo ha identificado que el reconocimiento puede producir resultados incompletos o inciertos<br>Cuando el equipo de desarrollo analiza los resultados obtenidos en la prueba de concepto<br>Entonces el equipo de desarrollo documenta una alternativa funcional que permita al paciente confirmar, corregir o registrar manualmente la información.<br><br><strong>Escenario 4: Conclusión del Spike</strong><br>Dado que el equipo de desarrollo ha finalizado la investigación y la prueba de concepto<br>Cuando el equipo de desarrollo consolida los hallazgos de la investigación y del prototipo<br>Entonces el equipo de desarrollo documenta una recomendación sobre viabilidad, riesgos y esfuerzo estimado para la implementación: Google Gemini reconoce las comidas en el servidor y ML Kit se usa solo para leer el código QR de invitación en la aplicación Android.</td>
   </tr>
 </table>
 
@@ -2631,28 +2627,34 @@ Los criterios de aceptación se expresan mediante escenarios Given–When–Then
   </tr>
 </table>
 
-<div style="page-break-after: always"></div>
-
 ### 2.4.2. Impact Mapping
 
-#### Impact Mapping - Paciente
-
-<p class="caption"><strong>Figura 18</strong><br><em>Impact Mapping del paciente</em></p>
-
-![Impact Mapping Paciente](../assets/img/chapter2/ImpactmapPaciente.png)
-
-El Impact Mapping del paciente se orienta a promover un registro continuo de información durante el tratamiento nutricional. Para alcanzar este objetivo, se consideran como impactos principales el registro frecuente de la alimentación, el seguimiento de la evolución corporal, la consulta del seguimiento del plan nutricional y la continuidad de los registros sin conexión. Estos comportamientos se apoyan en los Deliverables y User Stories definidos previamente.
-<br>
-
-<div style="page-break-after: always"></div>
+Los Impact Maps siguen la técnica de Adzic (2012): parten de una meta de negocio y la descomponen en actores, impactos y entregables. Se elaboró uno por segmento.
 
 #### Impact Mapping - Nutricionista
 
-<p class="caption"><strong>Figura 19</strong><br><em>Impact Mapping del nutricionista</em></p>
+<div class="hoja-completa">
+
+<p class="caption"><strong>Figura 18</strong><br><em>Impact Mapping del nutricionista</em></p>
 
 ![Impact Mapping Nutricionista](../assets/img/chapter2/ImpactmapNutri.png)
 
-El Impact Mapping del nutricionista se orienta al uso recurrente de la información registrada para el seguimiento de los pacientes entre consultas. Los impactos considerados comprenden la consulta de la evolución del paciente, la revisión de situaciones que requieren atención profesional, la gestión del plan nutricional y la consulta de una visión continua del tratamiento.
+</div>
+
+El Impact Mapping del nutricionista se orienta al uso recurrente de la información registrada para el seguimiento de los pacientes entre consultas. Los impactos considerados comprenden la consulta de la evolución del paciente, la revisión de situaciones que requieren atención profesional, la gestión del plan nutricional y la consulta de una visión continua del tratamiento. Su meta de negocio, que al menos el 70 % de los nutricionistas activos revise la información del paciente antes de al menos 3 de cada 4 consultas durante sus primeros 3 meses de uso, es la versión de largo plazo del criterio que el Lean UX Canvas fija para el piloto de 14 días: que el nutricionista abra el expediente en las 48 horas previas en al menos el 80 % de las consultas (sección 1.2.2).
+<br>
+
+#### Impact Mapping - Paciente
+
+<div class="hoja-completa">
+
+<p class="caption"><strong>Figura 19</strong><br><em>Impact Mapping del paciente</em></p>
+
+![Impact Mapping Paciente](../assets/img/chapter2/ImpactmapPaciente.png)
+
+</div>
+
+El Impact Mapping del paciente se orienta a promover un registro continuo de información durante el tratamiento nutricional. Para alcanzar este objetivo, se consideran como impactos principales el registro frecuente de la alimentación, el seguimiento de la evolución corporal, la consulta del seguimiento del plan nutricional y la continuidad de los registros sin conexión. Estos comportamientos se apoyan en los Deliverables y User Stories definidos previamente. Su meta de negocio, que al menos el 60 % de los pacientes con vínculo activo registre información al menos 5 días por semana durante sus primeras 8 semanas de tratamiento, extiende a 8 semanas el criterio del piloto de 14 días del Lean UX Canvas: que al menos el 60 % de los pacientes registre una comida o más en el 70 % de los días (sección 1.2.2).
 
 <div style="page-break-after: always"></div>
 
