@@ -2946,7 +2946,7 @@ El mapa resultante contiene veintidós integraciones por evento originadas en di
 
 ### 2.5.3. Software Architecture
 
-La arquitectura de software de Healthify se representa mediante el modelo C4, aplicando tres de sus niveles de abstracción — Contexto, Contenedores y Componentes — sobre la solución completa: las dos aplicaciones móviles (la nativa en Kotlin, para el paciente y el nutricionista, y la de Flutter, solo para el nutricionista), el backend ASP\.NET Core 10, el Landing Page estático y la base de datos MySQL 8.4. El diseño sigue los seis Bounded Contexts identificados en el proceso estratégico de Domain-Driven Design (2.5.1 y 2.5.2), materializados aquí como módulos concretos tanto en las aplicaciones como en el servidor. Estos tres niveles se detallan en las secciones 2.5.3.1 a 2.5.3.3; adicionalmente, se presenta en la sección 2.5.3.4 el Deployment Diagram, diagrama suplementario del modelo C4 que describe la distribución física de la solución sobre la infraestructura.
+La arquitectura de software de Healthify se representa mediante el modelo C4 (Brown, s.f.), aplicando tres de sus niveles de abstracción — Contexto, Contenedores y Componentes — sobre la solución completa: las dos aplicaciones móviles (la nativa en Kotlin, para el paciente y el nutricionista, y la de Flutter, solo para el nutricionista), el backend ASP\.NET Core 10, el Landing Page estático y la base de datos MySQL 8.4. El diseño sigue los seis Bounded Contexts identificados en el proceso estratégico de Domain-Driven Design (2.5.1 y 2.5.2), materializados aquí como módulos concretos tanto en las aplicaciones como en el servidor. Estos tres niveles se detallan en las secciones 2.5.3.1 a 2.5.3.3; adicionalmente, se presenta en la sección 2.5.3.4 el Deployment Diagram, diagrama suplementario del modelo C4 que describe la distribución física de la solución sobre la infraestructura.
 
 Todos los diagramas de esta sección salen de un único modelo escrito en Structurizr DSL, en `docs/c4-diagrams/structurizr/workspace.dsl`. Cada vista del modelo tiene la misma clave que el nombre de su imagen (por ejemplo, la vista `SystemContext` se exporta como `healthify-SystemContext.png`).
 
@@ -2964,7 +2964,7 @@ El Diagrama de Contexto (Nivel 1 del modelo C4) representa a Healthify como un s
 	- `Nutritional Data Providers:` Fuentes externas de catálogo nutricional (Open Food Facts, USDA FoodData Central) consultadas a través del Anticorruption Layer de Food Catalog.
 	- `SMTP Mail Server:` Servidor de correo por el que el backend envía los códigos de recuperación de contraseña y los recordatorios de consulta al paciente y al nutricionista.
 
-Las versiones anteriores de este diagrama incluían ML Kit, un servicio de notificaciones push y un proveedor de identidad externo. Ya no aparecen: ML Kit es una librería que se ejecuta dentro de la aplicación nativa (solo lee el código QR de invitación), los avisos de consulta se programan en el propio teléfono, e IAM emite sus propios tokens JWT con contraseñas cifradas con BCrypt.
+Las versiones anteriores de este diagrama incluían ML Kit, un servicio de notificaciones push y un proveedor de identidad externo. Ya no aparecen: ML Kit es una librería que se ejecuta dentro de la aplicación nativa (solo lee el código QR de invitación), los avisos de consulta se programan en el propio teléfono y, desde el Sprint 3, también se envían por correo mediante el servidor SMTP del diagrama, e IAM emite sus propios tokens JWT con contraseñas cifradas con BCrypt.
 
 <p class="caption"><strong>Figura 35</strong><br><em>Diagrama de contexto de Healthify (C4, nivel 1)</em></p>
 
@@ -2982,7 +2982,7 @@ El Diagrama de Contenedores (Nivel 2 del modelo C4) desglosa el sistema Healthif
    - **Tecnología:** `Kotlin + Jetpack Compose + Hilt`, cliente HTTP `Retrofit + OkHttp`.
 - **Android Local Database:** Base de datos local de la aplicación nativa. Guarda el usuario de la sesión, la cola de operaciones pendientes, el diario offline, la copia de las metas activas y el catálogo local de alimentos.
    - **Tecnología:** `Room (SQLite)`.
-- **Healthify Practitioner App:** Aplicación solo para el nutricionista. Cubre cinco Bounded Contexts y no incluye el registro de comidas ni el autopesaje. Programa los avisos de consulta con notificaciones locales del teléfono.
+- **Healthify Practitioner App:** Aplicación solo para el nutricionista. Las dos aplicaciones consumen la misma API, así que el nutricionista puede usar cualquiera de ellas con los mismos datos. Cubre cinco Bounded Contexts y no incluye el registro de comidas ni el autopesaje. Programa los avisos de consulta con notificaciones locales del teléfono. Muestra el código QR de la invitación para que el paciente lo escanee, pero no lee códigos porque no usa la cámara.
    - **Tecnología:** `Flutter + Dart + flutter_bloc`, cliente HTTP `package:http`.
 - **Healthify Platform API:** Backend que maneja la lógica de negocio de los seis Bounded Contexts y de los read models compuestos, expuesta vía una API RESTful bajo `/api/v1`, con Swagger.
    - **Tecnología:** `ASP.NET Core 10 (C#)`, `Entity Framework Core 10`.
@@ -3011,9 +3011,13 @@ La aplicación nativa (`pe.edu.upc.healthify`) se organiza en los seis Bounded C
 
 El diagrama a continuación muestra todos los componentes de la aplicación en un único bloque, agrupados por Bounded Context.
 
+<div class="hoja-completa">
+
 <p class="caption"><strong>Figura 38</strong><br><em>Diagrama de componentes de la aplicación Android</em></p>
 
 ![Android App Component Diagram](../assets/img/artifacts/healthify-AndroidAppBCsDiagram.png)
+
+</div>
 
 Cada Bounded Context contiene una capa de Presentation con las pantallas de Jetpack Compose y sus ViewModels; una capa de Application con los casos de uso; una capa de Domain con los modelos del lado cliente, los objetos de valor y las interfaces de los repositorios; y una capa de Infrastructure con los servicios Retrofit, los DAO de Room y las implementaciones de los repositorios. La capa de Infrastructure implementa las interfaces del dominio, de modo que la capa de Application no depende de Retrofit ni de Room.
 
@@ -3025,51 +3029,81 @@ Módulo transversal (`core`) usado por todos los Bounded Contexts. No contiene l
 
 ![Android Core Diagram](../assets/img/artifacts/healthify-AndroidCoreDiagram.png)
 
+<div class="hoja-horizontal">
+
 **Bounded Contexts:**
 
- - **IAM:** Gestiona las pantallas de inicio de sesión, registro, recuperación de contraseña y sesión expirada, y resuelve el navigation shell a partir del rol.
+- **IAM:** Gestiona las pantallas de inicio de sesión, registro, recuperación de contraseña y sesión expirada, y resuelve el navigation shell a partir del rol.
 
-   <p class="caption"><strong>Figura 40</strong><br><em>Diagrama de componentes del bounded context IAM en la aplicación Android</em></p>
+<p class="caption"><strong>Figura 40</strong><br><em>Diagrama de componentes del bounded context IAM en la aplicación Android</em></p>
 
-   ![Android IAM Diagram](../assets/img/artifacts/healthify-AndroidIAMDiagram.png)
+![Android IAM Diagram](../assets/img/artifacts/healthify-AndroidIAMDiagram.png)
 
- - **Care Relationship:** Gestiona el escaneo del código QR de invitación (CameraX y ML Kit), el consentimiento del paciente y su retiro, las preferencias de IA y el reconocimiento de metas activas; del lado del nutricionista, la invitación, la cartera de pacientes y el alta.
+</div>
 
-   <p class="caption"><strong>Figura 41</strong><br><em>Diagrama de componentes del bounded context Care Relationship en la aplicación Android</em></p>
+<div class="hoja-horizontal">
 
-   ![Android Care Relationship Diagram](../assets/img/artifacts/healthify-AndroidCareRelationshipDiagram.png)
+- **Care Relationship:** Gestiona el escaneo del código QR de invitación (CameraX y ML Kit), el consentimiento del paciente y su retiro, las preferencias de IA y el reconocimiento de metas activas; del lado del nutricionista, la invitación, la cartera de pacientes y el alta.
 
- - **Nutritional Care:** Gestiona los pasos de la consulta (línea base, medición, diagnóstico, metas y publicación), la bandeja de revisión, la propuesta de ajuste, el expediente y las versiones del plan.
+<p class="caption"><strong>Figura 41</strong><br><em>Diagrama de componentes del bounded context Care Relationship en la aplicación Android</em></p>
 
-   <p class="caption"><strong>Figura 42</strong><br><em>Diagrama de componentes del bounded context Nutritional Care en la aplicación Android</em></p>
+![Android Care Relationship Diagram](../assets/img/artifacts/healthify-AndroidCareRelationshipDiagram.png)
 
-   ![Android Nutritional Care Diagram](../assets/img/artifacts/healthify-AndroidNutritionalCareDiagram.png)
+</div>
 
- - **Intake & Body Response:** Gestiona el registro de comidas por foto o manual, la confirmación de la estimación, las ideas de comida, el autopesaje, la tendencia de peso, el diario offline y los recordatorios. Escritura exclusiva del Patient. Sus escrituras sin conexión pasan por la cola Outbox.
+<div class="hoja-horizontal">
 
-   <p class="caption"><strong>Figura 43</strong><br><em>Diagrama de componentes del bounded context Intake &amp; Body Response en la aplicación Android</em></p>
+- **Nutritional Care:** Gestiona los pasos de la consulta (línea base, medición, diagnóstico, metas y publicación), la bandeja de revisión, la propuesta de ajuste, el expediente y las versiones del plan.
 
-   ![Android Intake Diagram](../assets/img/artifacts/healthify-AndroidIntakeDiagram.png)
+<p class="caption"><strong>Figura 42</strong><br><em>Diagrama de componentes del bounded context Nutritional Care en la aplicación Android</em></p>
 
- - **Monitoring & Adherence:** Gestiona el indicador de cumplimiento diario, el índice de constancia, el resumen semanal, las consultas programadas con su check-in previo y sus avisos, la agenda del nutricionista y las derivaciones.
+![Android Nutritional Care Diagram](../assets/img/artifacts/healthify-AndroidNutritionalCareDiagram.png)
 
-   <p class="caption"><strong>Figura 44</strong><br><em>Diagrama de componentes del bounded context Monitoring &amp; Adherence en la aplicación Android</em></p>
+</div>
 
-   ![Android Monitoring Diagram](../assets/img/artifacts/healthify-AndroidMonitoringDiagram.png)
+<div class="hoja-horizontal">
 
- - **Food Catalog:** Gestiona la búsqueda de alimentos y el alta de alimentos locales contra el catálogo de referencia guardado en el dispositivo.
+- **Intake & Body Response:** Gestiona el registro de comidas por foto o manual, la confirmación de la estimación, las ideas de comida, el autopesaje, la tendencia de peso, el diario offline y los recordatorios. Escritura exclusiva del Patient. Sus escrituras sin conexión pasan por la cola Outbox.
 
-   <p class="caption"><strong>Figura 45</strong><br><em>Diagrama de componentes del bounded context Food Catalog en la aplicación Android</em></p>
+<p class="caption"><strong>Figura 43</strong><br><em>Diagrama de componentes del bounded context Intake &amp; Body Response en la aplicación Android</em></p>
 
-   ![Android Food Catalog Diagram](../assets/img/artifacts/healthify-AndroidFoodCatalogDiagram.png)
+![Android Intake Diagram](../assets/img/artifacts/healthify-AndroidIntakeDiagram.png)
+
+</div>
+
+<div class="hoja-horizontal">
+
+- **Monitoring & Adherence:** Gestiona el indicador de cumplimiento diario, el índice de constancia, el resumen semanal, las consultas programadas con su check-in previo y sus avisos, la agenda del nutricionista y las derivaciones.
+
+<p class="caption"><strong>Figura 44</strong><br><em>Diagrama de componentes del bounded context Monitoring &amp; Adherence en la aplicación Android</em></p>
+
+![Android Monitoring Diagram](../assets/img/artifacts/healthify-AndroidMonitoringDiagram.png)
+
+</div>
+
+<div class="hoja-horizontal">
+
+- **Food Catalog:** Gestiona la búsqueda de alimentos y el alta de alimentos locales contra el catálogo de referencia guardado en el dispositivo.
+
+<p class="caption"><strong>Figura 45</strong><br><em>Diagrama de componentes del bounded context Food Catalog en la aplicación Android</em></p>
+
+![Android Food Catalog Diagram](../assets/img/artifacts/healthify-AndroidFoodCatalogDiagram.png)
+
+</div>
 
 **B. Healthify Practitioner App Components**
 
 La aplicación Flutter (`pe.edu.upc.healthify.practitioner`) sigue la misma división, pero solo con los cinco Bounded Contexts que usa el nutricionista: no incluye Intake & Body Response. Cada contexto es una carpeta de `lib/features` con las mismas cuatro capas. La capa de Presentation usa widgets de Flutter con Cubits de `flutter_bloc`, la de Domain usa clases inmutables generadas con `freezed`, y la de Infrastructure usa el paquete `http`.
 
+<div class="hoja-completa">
+
 <p class="caption"><strong>Figura 46</strong><br><em>Diagrama de componentes de la aplicación Flutter</em></p>
 
 ![Flutter App Component Diagram](../assets/img/artifacts/healthify-FlutterAppBCsDiagram.png)
+
+</div>
+
+<div class="hoja-horizontal">
 
 **Core y App Shell:**
 
@@ -3079,37 +3113,59 @@ El módulo `lib/core` agrupa el cliente de red (cliente autenticado, renovación
 
 ![Flutter Core Diagram](../assets/img/artifacts/healthify-FlutterCoreDiagram.png)
 
+</div>
+
+<div class="hoja-horizontal">
+
 **Bounded Contexts:**
 
- - **IAM:** Gestiona el inicio de sesión, el registro, la recuperación de contraseña y la sesión expirada. Si la cuenta no tiene el rol de nutricionista, muestra la pantalla `PractitionerOnly`.
+- **IAM:** Gestiona el inicio de sesión, el registro, la recuperación de contraseña y la sesión expirada. Si la cuenta no tiene el rol de nutricionista, muestra la pantalla `PractitionerOnly`.
 
-   <p class="caption"><strong>Figura 48</strong><br><em>Diagrama de componentes del bounded context IAM en la aplicación Flutter</em></p>
+<p class="caption"><strong>Figura 48</strong><br><em>Diagrama de componentes del bounded context IAM en la aplicación Flutter</em></p>
 
-   ![Flutter IAM Diagram](../assets/img/artifacts/healthify-FlutterIAMDiagram.png)
+![Flutter IAM Diagram](../assets/img/artifacts/healthify-FlutterIAMDiagram.png)
 
- - **Care Relationship:** Gestiona la invitación por código QR (generado con `qr_flutter` y compartido con `share_plus`), la cartera de pacientes y el alta.
+</div>
 
-   <p class="caption"><strong>Figura 49</strong><br><em>Diagrama de componentes del bounded context Care Relationship en la aplicación Flutter</em></p>
+<div class="hoja-horizontal">
 
-   ![Flutter Care Relationship Diagram](../assets/img/artifacts/healthify-FlutterCareRelationshipDiagram.png)
+- **Care Relationship:** Gestiona la invitación por código QR (generado con `qr_flutter` y compartido con `share_plus`), la cartera de pacientes y el alta.
 
- - **Nutritional Care:** Gestiona los pasos de la consulta, la bandeja de revisión, la propuesta de ajuste y las pestañas de resumen y plan del paciente.
+<p class="caption"><strong>Figura 49</strong><br><em>Diagrama de componentes del bounded context Care Relationship en la aplicación Flutter</em></p>
 
-   <p class="caption"><strong>Figura 50</strong><br><em>Diagrama de componentes del bounded context Nutritional Care en la aplicación Flutter</em></p>
+![Flutter Care Relationship Diagram](../assets/img/artifacts/healthify-FlutterCareRelationshipDiagram.png)
 
-   ![Flutter Nutritional Care Diagram](../assets/img/artifacts/healthify-FlutterNutritionalCareDiagram.png)
+</div>
 
- - **Monitoring & Adherence:** Gestiona la agenda del nutricionista, la programación de seguimientos, las derivaciones y la pestaña de seguimiento del paciente. Los avisos de consulta se programan con `flutter_local_notifications`.
+<div class="hoja-horizontal">
 
-   <p class="caption"><strong>Figura 51</strong><br><em>Diagrama de componentes del bounded context Monitoring &amp; Adherence en la aplicación Flutter</em></p>
+- **Nutritional Care:** Gestiona los pasos de la consulta, la bandeja de revisión, la propuesta de ajuste y las pestañas de resumen y plan del paciente.
 
-   ![Flutter Monitoring Diagram](../assets/img/artifacts/healthify-FlutterMonitoringDiagram.png)
+<p class="caption"><strong>Figura 50</strong><br><em>Diagrama de componentes del bounded context Nutritional Care en la aplicación Flutter</em></p>
 
- - **Food Catalog:** Gestiona la búsqueda de alimentos de referencia y el alta de alimentos locales.
+![Flutter Nutritional Care Diagram](../assets/img/artifacts/healthify-FlutterNutritionalCareDiagram.png)
 
-   <p class="caption"><strong>Figura 52</strong><br><em>Diagrama de componentes del bounded context Food Catalog en la aplicación Flutter</em></p>
+</div>
 
-   ![Flutter Food Catalog Diagram](../assets/img/artifacts/healthify-FlutterFoodCatalogDiagram.png)
+<div class="hoja-horizontal">
+
+- **Monitoring & Adherence:** Gestiona la agenda del nutricionista, la programación de seguimientos, las derivaciones y la pestaña de seguimiento del paciente. Los avisos de consulta se programan con `flutter_local_notifications`.
+
+<p class="caption"><strong>Figura 51</strong><br><em>Diagrama de componentes del bounded context Monitoring &amp; Adherence en la aplicación Flutter</em></p>
+
+![Flutter Monitoring Diagram](../assets/img/artifacts/healthify-FlutterMonitoringDiagram.png)
+
+</div>
+
+<div class="hoja-horizontal">
+
+- **Food Catalog:** Gestiona la búsqueda de alimentos de referencia y el alta de alimentos locales.
+
+<p class="caption"><strong>Figura 52</strong><br><em>Diagrama de componentes del bounded context Food Catalog en la aplicación Flutter</em></p>
+
+![Flutter Food Catalog Diagram](../assets/img/artifacts/healthify-FlutterFoodCatalogDiagram.png)
+
+</div>
 
 **C. Healthify Platform API Components (Backend)**
 
@@ -3117,13 +3173,19 @@ El backend se organiza en 6 Bounded Contexts, un módulo `Shared` y un módulo `
 
 El diagrama a continuación muestra la arquitectura del backend en un único bloque: por cada Bounded Context, su fachada ACL y su capa de Application, junto con el módulo compartido y los read models. Así se ven las dependencias entre contextos, que pasan siempre por las fachadas ACL. Los Controllers REST y las capas de Domain e Infrastructure de cada contexto se omiten en esta vista y se detallan por contexto más adelante.
 
+<div class="hoja-completa">
+
 <p class="caption"><strong>Figura 53</strong><br><em>Diagrama de componentes del backend</em></p>
 
 ![Backend Component Diagram](../assets/img/artifacts/healthify-BackendBCsDiagram.png)
 
+</div>
+
 Cada Bounded Context contiene una capa de Interfaces con los Controllers de ASP.NET Core que reciben las peticiones HTTP y la fachada ACL que expone su contrato a los demás contextos; una capa de Application con los servicios de comandos y consultas (CQRS) y los manejadores de eventos; una capa de Domain con los agregados, objetos de valor, eventos y políticas del dominio; y una capa de Infrastructure con los repositorios de Entity Framework Core, los adaptadores a servicios externos y los hosted services. Los contextos se comunican entre sí solo a través de las fachadas ACL.
 
 Para apreciar la separación por capas de cada módulo, se presenta a continuación un diagrama de detalle por cada uno. Para cada Bounded Context se incluyen tres vistas: la del contexto completo, la de su fachada ACL con los componentes de otros contextos que la consumen, y la de sus Controllers REST con las aplicaciones que los llaman.
+
+<div class="hoja-horizontal">
 
 **Shared:**
 
@@ -3140,6 +3202,10 @@ Módulo transversal usado por todos los Bounded Contexts del backend. No contien
 
 ![Shared Kernel Diagram](../assets/img/artifacts/healthify-SharedKernelDiagram.png)
 
+</div>
+
+<div class="hoja-horizontal">
+
 **Read Models compuestos (`ReadModels`):**
 
 Módulo de la API que arma las vistas que necesitan datos de más de un Bounded Context. No es un contenedor aparte ni un Bounded Context: no tiene dominio, comandos ni tablas propias, y solo lee a través de las fachadas ACL de los contextos. Se organiza en dos capas:
@@ -3151,53 +3217,83 @@ Módulo de la API que arma las vistas que necesitan datos de más de un Bounded 
 
 ![Read Models Diagram](../assets/img/artifacts/healthify-ReadModelsDiagram.png)
 
+</div>
+
+<div class="hoja-horizontal">
+
 **Bounded Contexts:**
 
- - **IAM:** Maneja la autenticación y la emisión del role claim mediante hashing con BCrypt y tokens JWT propios, sin proveedor de identidad externo. Envía el código de recuperación de contraseña por SMTP.
+- **IAM:** Maneja la autenticación y la emisión del role claim mediante hashing con BCrypt y tokens JWT propios, sin proveedor de identidad externo. Envía el código de recuperación de contraseña por SMTP.
 
-   <p class="caption"><strong>Figura 56</strong><br><em>Diagrama de componentes del backend del bounded context IAM</em></p>
+<p class="caption"><strong>Figura 56</strong><br><em>Diagrama de componentes del backend del bounded context IAM</em></p>
 
-   ![IAM Backend Diagram](../assets/img/artifacts/healthify-IAMBackendDiagram.png)
+![IAM Backend Diagram](../assets/img/artifacts/healthify-IAMBackendDiagram.png)
 
-   La capa Interfaces contiene un contrato ACL (`IIamContextFacade`, con el que los demás Bounded Contexts resuelven identidades, roles e idioma preferido) y endpoints REST. El detalle se presenta a continuación:
+</div>
 
-   - **ACL:**
+<div class="hoja-vertical">
 
-     <p class="caption"><strong>Figura 57</strong><br><em>Diagrama de componentes ACL del bounded context IAM</em></p>
+La capa Interfaces contiene un contrato ACL (`IIamContextFacade`, con el que los demás Bounded Contexts resuelven identidades, roles e idioma preferido) y endpoints REST. El detalle se presenta a continuación:
 
-     ![IAM ACL Diagram](../assets/img/artifacts/healthify-IAMAclDiagram.png)
+- **ACL:**
 
-   - **REST:**
+<p class="caption"><strong>Figura 57</strong><br><em>Diagrama de componentes ACL del bounded context IAM</em></p>
 
-     <p class="caption"><strong>Figura 58</strong><br><em>Diagrama de componentes REST del bounded context IAM</em></p>
+![IAM ACL Diagram](../assets/img/artifacts/healthify-IAMAclDiagram.png)
 
-     ![IAM REST Diagram](../assets/img/artifacts/healthify-IAMRestDiagram.png)
+</div>
 
- - **Care Relationship:** Única fuente de verdad sobre quién puede ver a quién. Aplica el principio de asimetría entre paciente y profesional y decide, mediante `CareRelationshipAiConsentPolicy`, si el pipeline de IA puede procesar los datos de un paciente.
+<div class="hoja-vertical">
 
-   <p class="caption"><strong>Figura 59</strong><br><em>Diagrama de componentes del backend del bounded context Care Relationship</em></p>
+- **REST:**
 
-   ![Care Relationship Backend Diagram](../assets/img/artifacts/healthify-CareRelationshipBackendDiagram.png)
+<p class="caption"><strong>Figura 58</strong><br><em>Diagrama de componentes REST del bounded context IAM</em></p>
 
-   La capa Interfaces contiene un contrato ACL y endpoints REST para este Bounded Context. El detalle se presenta a continuación:
+![IAM REST Diagram](../assets/img/artifacts/healthify-IAMRestDiagram.png)
 
-   - **ACL:**
+</div>
 
-     <p class="caption"><strong>Figura 60</strong><br><em>Diagrama de componentes ACL del bounded context Care Relationship</em></p>
+<div class="hoja-horizontal">
 
-     ![Care Relationship ACL Diagram](../assets/img/artifacts/healthify-CareRelationshipAclDiagram.png)
+- **Care Relationship:** Única fuente de verdad sobre quién puede ver a quién. Aplica el principio de asimetría entre paciente y profesional y decide, mediante `CareRelationshipAiConsentPolicy`, si el pipeline de IA puede procesar los datos de un paciente.
 
-   - **REST:**
+<p class="caption"><strong>Figura 59</strong><br><em>Diagrama de componentes del backend del bounded context Care Relationship</em></p>
 
-     <p class="caption"><strong>Figura 61</strong><br><em>Diagrama de componentes REST del bounded context Care Relationship</em></p>
+![Care Relationship Backend Diagram](../assets/img/artifacts/healthify-CareRelationshipBackendDiagram.png)
 
-     ![Care Relationship REST Diagram](../assets/img/artifacts/healthify-CareRelationshipRestDiagram.png)
+</div>
 
- - **Nutritional Care:** Ejecuta el acto clínico completo: evaluación, diagnóstico y prescripción, con versionado y trazabilidad. Pide al pipeline de IA sugerencias de diagnóstico, de guías y de ajuste del plan.
+<div class="hoja-vertical">
 
-   <p class="caption"><strong>Figura 62</strong><br><em>Diagrama de componentes del backend del bounded context Nutritional Care</em></p>
+La capa Interfaces contiene un contrato ACL y endpoints REST para este Bounded Context. El detalle se presenta a continuación:
 
-   ![Nutritional Care Backend Diagram](../assets/img/artifacts/healthify-NutritionalCareBackendDiagram.png)
+- **ACL:**
+
+<p class="caption"><strong>Figura 60</strong><br><em>Diagrama de componentes ACL del bounded context Care Relationship</em></p>
+
+![Care Relationship ACL Diagram](../assets/img/artifacts/healthify-CareRelationshipAclDiagram.png)
+
+</div>
+
+<div class="hoja-horizontal">
+
+- **REST:**
+
+<p class="caption"><strong>Figura 61</strong><br><em>Diagrama de componentes REST del bounded context Care Relationship</em></p>
+
+![Care Relationship REST Diagram](../assets/img/artifacts/healthify-CareRelationshipRestDiagram.png)
+
+</div>
+
+<div class="hoja-vertical">
+
+- **Nutritional Care:** Ejecuta el acto clínico completo: evaluación, diagnóstico y prescripción, con versionado y trazabilidad. Pide al pipeline de IA sugerencias de diagnóstico, de guías y de ajuste del plan.
+
+<p class="caption"><strong>Figura 62</strong><br><em>Diagrama de componentes del backend del bounded context Nutritional Care</em></p>
+
+![Nutritional Care Backend Diagram](../assets/img/artifacts/healthify-NutritionalCareBackendDiagram.png)
+
+</div>
 
    La capa Interfaces contiene un contrato ACL y endpoints REST para este Bounded Context. El detalle se presenta a continuación:
 
@@ -3207,37 +3303,57 @@ Módulo de la API que arma las vistas que necesitan datos de más de un Bounded 
 
      ![Nutritional Care ACL Diagram](../assets/img/artifacts/healthify-NutritionalCareAclDiagram.png)
 
-   - **REST:**
+<div class="hoja-vertical">
 
-     <p class="caption"><strong>Figura 64</strong><br><em>Diagrama de componentes REST del bounded context Nutritional Care</em></p>
+- **REST:**
 
-     ![Nutritional Care REST Diagram](../assets/img/artifacts/healthify-NutritionalCareRestDiagram.png)
+<p class="caption"><strong>Figura 64</strong><br><em>Diagrama de componentes REST del bounded context Nutritional Care</em></p>
 
- - **Intake & Body Response:** Persiste el consumo declarado del paciente y su respuesta corporal. Escritura exclusiva del paciente. Pide al pipeline de IA el análisis de la foto de la comida y las ideas de comida, y resuelve los alimentos a través de la fachada de Food Catalog.
+![Nutritional Care REST Diagram](../assets/img/artifacts/healthify-NutritionalCareRestDiagram.png)
 
-   <p class="caption"><strong>Figura 65</strong><br><em>Diagrama de componentes del backend del bounded context Intake &amp; Body Response</em></p>
+</div>
 
-   ![Intake Backend Diagram](../assets/img/artifacts/healthify-IntakeBackendDiagram.png)
+<div class="hoja-horizontal">
 
-   La capa Interfaces contiene un contrato ACL y endpoints REST para este Bounded Context. Sus endpoints solo los llama la aplicación nativa, porque la aplicación Flutter no incluye este contexto. El detalle se presenta a continuación:
+- **Intake & Body Response:** Persiste el consumo declarado del paciente y su respuesta corporal. Escritura exclusiva del paciente. Pide al pipeline de IA el análisis de la foto de la comida y las ideas de comida, y resuelve los alimentos a través de la fachada de Food Catalog.
 
-   - **ACL:**
+<p class="caption"><strong>Figura 65</strong><br><em>Diagrama de componentes del backend del bounded context Intake &amp; Body Response</em></p>
 
-     <p class="caption"><strong>Figura 66</strong><br><em>Diagrama de componentes ACL del bounded context Intake &amp; Body Response</em></p>
+![Intake Backend Diagram](../assets/img/artifacts/healthify-IntakeBackendDiagram.png)
 
-     ![Intake ACL Diagram](../assets/img/artifacts/healthify-IntakeAclDiagram.png)
+</div>
 
-   - **REST:**
+<div class="hoja-vertical">
 
-     <p class="caption"><strong>Figura 67</strong><br><em>Diagrama de componentes REST del bounded context Intake &amp; Body Response</em></p>
+La capa Interfaces contiene un contrato ACL y endpoints REST para este Bounded Context. Sus endpoints solo los llama la aplicación nativa, porque la aplicación Flutter no incluye este contexto. El detalle se presenta a continuación:
 
-     ![Intake REST Diagram](../assets/img/artifacts/healthify-IntakeRestDiagram.png)
+- **ACL:**
 
- - **Monitoring & Adherence:** Compara lo prescrito contra lo real e interpreta la diferencia. Nunca escribe directamente sobre Nutritional Care. Genera los resúmenes semanales con el pipeline de IA y envía los recordatorios de consulta por correo a través de `IMailSender`.
+<p class="caption"><strong>Figura 66</strong><br><em>Diagrama de componentes ACL del bounded context Intake &amp; Body Response</em></p>
 
-   <p class="caption"><strong>Figura 68</strong><br><em>Diagrama de componentes del backend del bounded context Monitoring &amp; Adherence</em></p>
+![Intake ACL Diagram](../assets/img/artifacts/healthify-IntakeAclDiagram.png)
 
-   ![Monitoring Backend Diagram](../assets/img/artifacts/healthify-MonitoringBackendDiagram.png)
+</div>
+
+<div class="hoja-horizontal">
+
+- **REST:**
+
+<p class="caption"><strong>Figura 67</strong><br><em>Diagrama de componentes REST del bounded context Intake &amp; Body Response</em></p>
+
+![Intake REST Diagram](../assets/img/artifacts/healthify-IntakeRestDiagram.png)
+
+</div>
+
+<div class="hoja-vertical">
+
+- **Monitoring & Adherence:** Compara lo prescrito contra lo real e interpreta la diferencia. Nunca escribe directamente sobre Nutritional Care. Genera los resúmenes semanales con el pipeline de IA y envía los recordatorios de consulta por correo a través de `IMailSender`.
+
+<p class="caption"><strong>Figura 68</strong><br><em>Diagrama de componentes del backend del bounded context Monitoring &amp; Adherence</em></p>
+
+![Monitoring Backend Diagram](../assets/img/artifacts/healthify-MonitoringBackendDiagram.png)
+
+</div>
 
    La capa Interfaces contiene un contrato ACL y endpoints REST para este Bounded Context. El detalle se presenta a continuación:
 
@@ -3247,17 +3363,25 @@ Módulo de la API que arma las vistas que necesitan datos de más de un Bounded 
 
      ![Monitoring ACL Diagram](../assets/img/artifacts/healthify-MonitoringAclDiagram.png)
 
-   - **REST:**
+<div class="hoja-vertical">
 
-     <p class="caption"><strong>Figura 70</strong><br><em>Diagrama de componentes REST del bounded context Monitoring &amp; Adherence</em></p>
+- **REST:**
 
-     ![Monitoring REST Diagram](../assets/img/artifacts/healthify-MonitoringRestDiagram.png)
+<p class="caption"><strong>Figura 70</strong><br><em>Diagrama de componentes REST del bounded context Monitoring &amp; Adherence</em></p>
 
- - **Food Catalog:** Traduce el catálogo externo hacia el dominio y lo cachea. Aplica Anticorruption Layer frente a Open Food Facts y USDA mediante `OpenFoodFactsProvider` y `UsdaFoodDataProvider`.
+![Monitoring REST Diagram](../assets/img/artifacts/healthify-MonitoringRestDiagram.png)
 
-   <p class="caption"><strong>Figura 71</strong><br><em>Diagrama de componentes del backend del bounded context Food Catalog</em></p>
+</div>
 
-   ![Food Catalog Backend Diagram](../assets/img/artifacts/healthify-FoodCatalogBackendDiagram.png)
+<div class="hoja-horizontal">
+
+- **Food Catalog:** Traduce el catálogo externo hacia el dominio y lo cachea. Aplica Anticorruption Layer frente a Open Food Facts y USDA mediante `OpenFoodFactsProvider` y `UsdaFoodDataProvider`.
+
+<p class="caption"><strong>Figura 71</strong><br><em>Diagrama de componentes del backend del bounded context Food Catalog</em></p>
+
+![Food Catalog Backend Diagram](../assets/img/artifacts/healthify-FoodCatalogBackendDiagram.png)
+
+</div>
 
    La capa Interfaces contiene un contrato ACL y endpoints REST para este Bounded Context. El detalle se presenta a continuación:
 
@@ -3302,9 +3426,13 @@ El Deployment Diagram (diagrama suplementario del modelo C4) muestra la distribu
 - `Healthify Platform API → Healthify Database` (`EF Core 10, SQL/TCP 3306`): la API se conecta a MySQL por la red interna de Docker, aunque corren en contenedores distintos.
 - `Healthify Platform API → sistemas externos`: genera texto y analiza fotos con Gemini y busca alimentos en Open Food Facts y USDA (`JSON/HTTPS`), y envía por SMTP (puerto 587) los códigos de recuperación y los recordatorios de consulta.
 
+<div class="hoja-completa">
+
 <p class="caption"><strong>Figura 74</strong><br><em>Diagrama de despliegue de Healthify</em></p>
 
 ![Deployment Diagram](../assets/img/artifacts/healthify-DeploymentDiagram.png)
+
+</div>
 
 ## 2.6. Tactical-Level Domain-Driven Design
 
