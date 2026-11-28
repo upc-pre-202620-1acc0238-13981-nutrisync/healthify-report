@@ -23,7 +23,8 @@ La solución de Healthify tiene cuatro productos digitales: el **landing page** 
 | Producto | Tipo | Propósito en el proyecto | Referencia |
 |---|---|---|---|
 | Miro | SaaS | Sesiones de EventStorming (Big Picture y Design Level) y Domain Message Flows. | [miro.com](https://miro.com) |
-| PlantUML (con C4-PlantUML) | Línea de comandos / extensión de IDE | Diagramas C4 (incluido el de despliegue), Bounded Context Canvas, diagramas de clases y de base de datos, versionados como archivos `.puml` en la carpeta `docs/` del repositorio del informe. | [plantuml.com](https://plantuml.com) |
+| Structurizr (DSL y Lite) | Herramienta de modelado C4 | Diagramas C4 de contexto, contenedores, componentes y despliegue, escritos en un único modelo (`docs/c4-diagrams/structurizr/workspace.dsl`) y exportados a PNG. | [structurizr.com](https://structurizr.com) |
+| PlantUML | Línea de comandos / extensión de IDE | Bounded Context Canvas, diagramas de clases y de base de datos, versionados como archivos `.puml` en la carpeta `docs/` del repositorio del informe. | [plantuml.com](https://plantuml.com) |
 | UXPressia | SaaS | User Personas y User Journey Mapping. | [uxpressia.com](https://uxpressia.com) |
 
 **Product UX/UI Design**
@@ -143,11 +144,11 @@ Las versiones usan Semantic Versioning 2.0.0 con el formato `vMAJOR.MINOR.PATCH`
 
 | Producto | Tags publicados | Dónde se define la versión |
 |---|---|---|
-| Backend | `v0.1.0`, `v0.5.0`, `v1.0.0`, `v1.1.0`, `v1.1.1`, de `v1.2.0` a `v1.6.0`, `v2.0.0` y `v2.0.1` | Elemento `<Version>` de `Healthify.Platform.csproj`. El flujo `Release` lee ese valor y crea el tag `v<versión>` con las notas de la versión. |
-| Landing Page | `v1.0.0`, `v1.0.1`, `v2.0.0`, `v2.1.0` y `v2.2.0` | Tag en `main`. La versión `v2.0.0` corresponde al rediseño del sitio. |
+| Backend | `v0.1.0`, `v0.5.0`, `v1.0.0`, `v1.1.0`, `v1.1.1`, de `v1.2.0` a `v1.6.0`, `v2.0.0`, `v2.0.1` y `v2.0.2` | Elemento `<Version>` de `Healthify.Platform.csproj`. El flujo `Release` lee ese valor y crea el tag `v<versión>` con las notas de la versión. |
+| Landing Page | `v1.0.0`, `v1.0.1`, `v2.0.0`, `v2.1.0`, `v2.2.0` y `v3.0.0` | Tag en `main`. La versión `v2.0.0` corresponde al rediseño del sitio, y la `v3.0.0` agrega el costo, la disponibilidad para iOS y los términos actualizados. |
 | Aplicación nativa | De `v1.0.0` a `v2.2.0` (15 versiones, entre ellas `v1.4.1`, `v1.5.1` y `v1.7.1`) | `versionName` de `app/build.gradle.kts`. El `versionCode` lo asigna el flujo `Distribute` con el número de ejecución. |
 | Aplicación Flutter | `v1.0.0`, `v1.1.0`, `v1.2.0`, `v1.3.0`, `v1.3.1` y `v1.4.0` | Campo `version` de `pubspec.yaml` (`1.4.0+12`). El número de compilación lo asigna el flujo `Distribute` con el número de ejecución. |
-| Informe | `1.0.0` (AV1), `2.0.0` (TB1), `3.0.0` (AV2) y `4.0.0` (TB2) | Registro de versiones del `README.md`. |
+| Informe | `v2.0.0` (TB1), `v3.0.0` (AV2) y `v4.0.0` (TB2) | Registro de versiones del `README.md`. |
 
 **Conventional Commits**
 
@@ -253,7 +254,7 @@ Cada producto digital tiene su propio proceso de publicación a partir de su rep
 El landing page es un sitio estático (HTML, CSS y JavaScript) que se publica con **GitHub Pages** desde la rama `main` del repositorio `healthify-website`, con el dominio propio `landing.healthify.lat` definido en un archivo `CNAME`. Sus botones de descarga ofrecen dos opciones, «Nutricionista» y «Paciente», y cada una lleva a la invitación de Firebase App Distribution de su aplicación: la Flutter y la nativa.
 
 1. El cambio se integra en `develop` mediante un pull request.
-2. Se integra `develop` en `main` con otro pull request y se crea el tag de la versión (la última es `v2.2.0`).
+2. Se integra `develop` en `main` con otro pull request y se crea el tag de la versión (la última es `v3.0.0`).
 3. GitHub Pages publica el contenido de `main` en el dominio configurado.
 4. Para revisarlo en local: `npx serve -l 4173 .`
 
@@ -275,12 +276,12 @@ El backend se empaqueta en una imagen de Docker de dos etapas (`Dockerfile`): la
    | `REMINDERS_ENABLED`, `REMINDERS_LEAD_HOURS`, `REMINDERS_NOTIFY_PRACTITIONER` | Recordatorios de consulta por correo: activación (`true` por defecto), horas de aviso antes de la consulta (`24,1` por defecto) y copia al nutricionista (`false` por defecto). |
    | `REMINDERS_PRACTICE_ADDRESS`, `REMINDERS_VIDEO_CALL_URL` | Dirección del consultorio y enlace de videollamada que muestra el correo de recordatorio; el enlace solo se muestra si usa `https`. |
    | `ASPNETCORE_ENVIRONMENT` | Entorno de ejecución. `Production` carga `appsettings.Production.json` (zona horaria clínica `America/Lima`, bloqueo de cuenta y vigencia de los códigos de recuperación). |
-   | `Ai__Enabled`, `Ai__Gemini__ApiKey` | Activan las funciones con IA. En `appsettings.Production.json` la IA está apagada (`Ai:Enabled=false`) y configurada con el modelo `gemini-3.5-flash`. |
+   | `Ai__Enabled`, `Ai__Gemini__ApiKey` | Activan las funciones con IA. `appsettings.Production.json` la deja apagada por defecto (`Ai:Enabled=false`), con el modelo `gemini-3.5-flash`; en el servidor de producción se activa con `Ai__Enabled=true`, que reemplaza ese valor. |
 
 3. Se ejecuta `docker compose up --build -d`.
 4. El API queda disponible en `https://platform.healthify.lat` y su documentación en `/swagger`.
 
-Además, el flujo de GitHub Actions `Release` (`.github/workflows/release.yml`) se ejecuta con cada push a `main`: restaura y compila la solución en *Release*, lee `<Version>` de `Healthify.Platform.csproj` (hoy `2.0.1`) y crea el release `v<versión>` con las notas generadas automáticamente.
+Además, el flujo de GitHub Actions `Release` (`.github/workflows/release.yml`) se ejecuta con cada push a `main`: restaura y compila la solución en *Release*, lee `<Version>` de `Healthify.Platform.csproj` (hoy `2.0.2`) y crea el release `v<versión>` con las notas generadas automáticamente. Desde la versión 2.0.2, el flujo `CI` (`.github/workflows/ci.yml`) corre todas las pruebas, incluidas las de integración contra un servicio `mysql:8.4`, en cada pull request hacia `develop` y `main`.
 
 **Mobile Applications (Android nativa y Flutter)**
 
@@ -306,11 +307,15 @@ La aplicación nativa (`pe.edu.upc.healthify`, versión 2.2.0) se instala en And
 
 **Deployment Diagram (C4 Model)**
 
-El diagrama de despliegue muestra los nodos donde se ejecuta cada artefacto. GitHub Pages sirve el landing page y GitHub Actions compila las aplicaciones y sube sus APK a Firebase App Distribution, desde donde se instalan en los dispositivos Android: la aplicación nativa en el del paciente o del nutricionista, y la aplicación Flutter en el del nutricionista. La máquina virtual de Oracle Cloud ejecuta Docker Engine con los contenedores del API (ASP.NET Core 10) y de la base de datos (MySQL 8.4). Las dos aplicaciones consumen el API por JSON sobre HTTPS; el API se conecta a la base de datos por la red interna de Docker y llama a Gemini, a Open Food Facts, a USDA FoodData Central y al servidor SMTP. El fuente del diagrama está en `docs/c4-diagrams/deployment.puml`.
+El diagrama de despliegue muestra los nodos donde se ejecuta cada artefacto. GitHub Pages sirve el landing page y GitHub Actions compila las aplicaciones y sube sus APK a Firebase App Distribution, desde donde se instalan en los dispositivos Android: la aplicación nativa en el del paciente o del nutricionista, y la aplicación Flutter en el del nutricionista. La máquina virtual de Oracle Cloud ejecuta Docker Engine con los contenedores del API (ASP.NET Core 10) y de la base de datos (MySQL 8.4). Las dos aplicaciones consumen el API por JSON sobre HTTPS; el API se conecta a la base de datos por la red interna de Docker y llama a Gemini, a Open Food Facts, a USDA FoodData Central y al servidor SMTP. El diagrama se genera desde la vista de despliegue `Production` de `docs/c4-diagrams/structurizr/workspace.dsl`, el mismo modelo de la sección 2.5.3.
+
+<div class="hoja-completa">
 
 <p class="caption"><strong>Figura 141</strong><br><em>Diagrama de despliegue de Healthify</em></p>
 
-![Deployment Diagram](../assets/img/artifacts/healthify-DeploymentDiagram-tb2.png)
+![Deployment Diagram](../assets/img/artifacts/healthify-DeploymentDiagram.png)
+
+</div>
 
 ## 4.2. Landing Page & Mobile Application Implementation
 
