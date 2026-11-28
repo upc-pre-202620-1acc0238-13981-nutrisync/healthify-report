@@ -3496,11 +3496,9 @@ Aplicación Flutter (`healthify-flutter-app`):
 
 ![Contribuyentes de la aplicación Flutter](../assets/img/chapter4/sprint3/gh-flutter-contributors.png)
 
-<div style="page-break-after: always"></div>
-
 ## 4.3. Validation Interviews
 
-En esta sección se registran las entrevistas de validación realizadas con usuarios de los dos segmentos objetivo de Healthify: nutricionistas y pacientes en tratamiento nutricional activo para bajar de peso. En cada sesión, el entrevistado revisó el Landing Page y luego completó un conjunto de tareas en el prototipo de la aplicación móvil, que fue el foco principal de la validación. A partir de lo observado se realizó una evaluación según heurísticas de usabilidad, arquitectura de información y diseño inclusivo.
+En esta sección se registran las entrevistas de validación realizadas con usuarios de los dos segmentos objetivo de Healthify: nutricionistas y pacientes en tratamiento nutricional activo para bajar de peso. Las dos sesiones se hicieron el 30/10/2026. En cada una, el entrevistado revisó el Landing Page y luego completó un conjunto de tareas en la aplicación real, que fue el foco principal de la validación: la nutricionista usó la app Flutter 1.1.0 y la paciente, la app Android nativa 1.8.0. La sesión con la nutricionista no cubrió el shell de nutricionista de la app Android. A partir de lo observado se realizó una evaluación según heurísticas de usabilidad, arquitectura de información y diseño inclusivo.
 
 ### 4.3.1. Diseño de Entrevistas
 
@@ -3508,7 +3506,7 @@ Cada entrevista se realizó de forma individual y se grabó en video con el cons
 
 1. **Apertura:** presentación de Healthify y datos del entrevistado (nombre, edad y distrito).
 2. **Landing Page:** revisión libre de la página y preguntas sobre la propuesta de valor y cómo empezar a usar la aplicación.
-3. **Aplicación móvil:** tareas sobre el prototipo navegable de Figma, con una pregunta al terminar cada una.
+3. **Aplicación móvil:** tareas en la aplicación instalada en un celular Android, con una pregunta al terminar cada una.
 4. **Cierre:** preguntas sobre legibilidad, facilidad de uso y lo que más le gustó al entrevistado.
 
 Para no influir en el resultado, el entrevistador planteó cada tarea como una meta (por ejemplo, "registra tu almuerzo con una foto") y no indicó dónde tocar. Solo si el entrevistado no encontraba la opción en unos 15 segundos se le indicaba el botón, y esa dificultad quedaba anotada como insumo para la evaluación heurística (4.3.3). También se pidió al entrevistado que pensara en voz alta mientras navegaba.
@@ -3517,7 +3515,7 @@ Para no influir en el resultado, el entrevistador planteó cada tarea como una m
 
 **Elementos incluidos en la sesión**
 
-<p class="caption"><strong>Tabla 298</strong><br><em>Elementos incluidos en la sesión de validación con el segmento nutricionista</em></p>
+<p class="caption"><strong>Tabla 301</strong><br><em>Elementos incluidos en la sesión de validación con el segmento nutricionista</em></p>
 
 | Elemento | Secciones o pantallas |
 | --- | --- |
@@ -3526,18 +3524,18 @@ Para no influir en el resultado, el entrevistador planteó cada tarea como una m
 
 **User flows a validar**
 
-<p class="caption"><strong>Tabla 299</strong><br><em>User flows a validar con el segmento nutricionista</em></p>
+<p class="caption"><strong>Tabla 302</strong><br><em>User flows a validar con el segmento nutricionista</em></p>
 
-| # | User flow | Recorrido en el prototipo | User Stories |
+| # | User flow | Recorrido en la aplicación | User Stories |
 | --- | --- | --- | --- |
 | UF-N1 | Invitar a un paciente nuevo | Desde Mis pacientes, botón Invitar paciente, que muestra el código QR | US04 |
 | UF-N2 | Revisar el seguimiento entre consultas | Ficha de Fernando Trevejo, pestaña Seguimiento | US05, US16 |
-| UF-N3 | Realizar la consulta y publicar el plan | Ficha de Fernando Trevejo -> Iniciar consulta, luego los 4 pasos: Medición, Diagnóstico, Metas e Indicaciones y publicación | US21, US22, US25, US26 |
+| UF-N3 | Realizar la consulta y publicar el plan | Ficha de Fernando Trevejo -> Nueva consulta, luego los 4 pasos: Medición, Diagnóstico, Metas e Indicaciones y publicación | US21, US22, US25, US26 |
 | UF-N4 | Revisar y resolver una señal | Bandeja -> aviso de Fernando Trevejo -> Resolver | US17 |
 
 **Guion de la sesión**
 
-<p class="caption"><strong>Tabla 300</strong><br><em>Guion de la sesión de validación con el segmento nutricionista</em></p>
+<p class="caption"><strong>Tabla 303</strong><br><em>Guion de la sesión de validación con el segmento nutricionista</em></p>
 
 | Momento | Indicación del entrevistador | Pregunta |
 | --- | --- | --- |
@@ -3552,7 +3550,7 @@ Para no influir en el resultado, el entrevistador planteó cada tarea como una m
 
 **Elementos incluidos en la sesión**
 
-<p class="caption"><strong>Tabla 301</strong><br><em>Elementos incluidos en la sesión de validación con el segmento paciente en tratamiento nutricional activo</em></p>
+<p class="caption"><strong>Tabla 304</strong><br><em>Elementos incluidos en la sesión de validación con el segmento paciente en tratamiento nutricional activo</em></p>
 
 | Elemento | Secciones o pantallas |
 | --- | --- |
@@ -3561,9 +3559,9 @@ Para no influir en el resultado, el entrevistador planteó cada tarea como una m
 
 **User flows a validar**
 
-<p class="caption"><strong>Tabla 302</strong><br><em>User flows a validar con el segmento paciente en tratamiento nutricional activo</em></p>
+<p class="caption"><strong>Tabla 305</strong><br><em>User flows a validar con el segmento paciente en tratamiento nutricional activo</em></p>
 
-| # | User flow | Recorrido en el prototipo | User Stories |
+| # | User flow | Recorrido en la aplicación | User Stories |
 | --- | --- | --- | --- |
 | UF-P1 | Consultar las metas del día | Pantalla de Inicio: "Lo que te queda para hoy" y "Cómo voy hoy" | US14, US23 |
 | UF-P2 | Registrar una comida por foto y ajustar la porción | Diario -> Registrar comida, luego foto, estimación propuesta y Ajustar gramos | US08, US09 |
@@ -3573,7 +3571,7 @@ Para no influir en el resultado, el entrevistador planteó cada tarea como una m
 
 **Guion de la sesión**
 
-<p class="caption"><strong>Tabla 303</strong><br><em>Guion de la sesión de validación con el segmento paciente en tratamiento nutricional activo</em></p>
+<p class="caption"><strong>Tabla 306</strong><br><em>Guion de la sesión de validación con el segmento paciente en tratamiento nutricional activo</em></p>
 
 | Momento | Indicación del entrevistador | Pregunta |
 | --- | --- | --- |
@@ -3584,11 +3582,9 @@ Para no influir en el resultado, el entrevistador planteó cada tarea como una m
 | UF-P5 | "Hoy te pesaste en ayunas y marcaste 68,4 kilos. Registra tu peso." | "¿Qué te dice esta gráfica sobre tu progreso?" |
 | Cierre | — | "¿Pudiste leer bien los textos y los números? ¿Algún botón te pareció pequeño o difícil de tocar?", "Del 1 al 5, ¿qué tan fácil te pareció registrar tus comidas? ¿Usarías esta app en lugar de mandarle fotos por WhatsApp a tu nutricionista?" y "¿Qué es lo que más te gustó de la app?" |
 
-<div style="page-break-after: always"></div>
-
 ### 4.3.2. Registro de Entrevistas
 
-<p class="caption"><strong>Tabla 304</strong><br><em>Registro de la entrevista de validación al segmento nutricionista</em></p>
+<p class="caption"><strong>Tabla 307</strong><br><em>Registro de la entrevista de validación al segmento nutricionista</em></p>
 
 | Segmento: Nutricionista | Entrevista |
 | --- | --- |
@@ -3597,16 +3593,19 @@ Para no influir en el resultado, el entrevistador planteó cada tarea como una m
 | Distrito | Iquitos, Loreto |
 | Ocupación | Nutricionista (Hospital Regional de Loreto y consulta particular) |
 | Entrevistador | Olenka Del Aguila |
+| Fecha | 30/10/2026 |
+| Aplicación y versión | App Flutter para el nutricionista, versión 1.1.0 |
+| Dispositivo | Xiaomi Redmi Note 15 |
 | Timing | 0:02 - 5:20 |
 | Duración | 5:18 minutos |
 | URL | [Video entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202411669_upc_edu_pe/IQCnNkCaYT30S6gZMsa5J7AmAVF4NkGrnCEyjn200FyN5Hk?e=lpqc1V&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifSwicGxheWJhY2tPcHRpb25zIjp7InN0YXJ0VGltZUluU2Vjb25kcyI6MS44fX0%3D) |
 | Screenshot | ![Entrevista Seg1](../assets/img/chapter4/validation-interviews/Entrevista-seg1.png) |
-| Resumen | Tatiana tiene 28 años y trabaja en el Hospital Regional de Loreto. Al revisar el Landing Page entendió que Healthify sirve para que el paciente registre lo que come entre citas y que ella lo revise antes de la consulta. También identificó sin ayuda los tres pasos para empezar (descargar, crear la cuenta como nutricionista y generar el QR), aunque echó en falta información sobre el costo. En la aplicación encontró de inmediato el botón **Invitar paciente** y valoró que el código QR sea de un solo uso y venza en 24 horas, aunque sugirió poder enviarlo por mensaje cuando el paciente no tiene el celular a mano. En la ficha de Fernando Trevejo revisó primero la pestaña Resumen y luego encontró el diario en **Seguimiento**. Comentó que esa vista le ahorraría reconstruir de memoria lo que comió el paciente cada día, pero no supo si debía tomar en cuenta las comidas marcadas como "Por confirmar" y le gustaría ver la foto del plato para validar la estimación. Para iniciar la consulta buscó primero en la pestaña Expediente antes de encontrar **Iniciar consulta** en Resumen. Recorrió los cuatro pasos sin dificultad y señaló que siguen el orden de una consulta real (evaluación, diagnóstico y plan). Le dio tranquilidad que el paciente no vea el diagnóstico y que las metas muestren la fórmula utilizada, aunque en pacientes con alguna condición clínica, como el hipotiroidismo, preferiría ajustarlas ella misma. Encontró la señal de Fernando en **Bandeja** y la resolvió marcando que no ajustó el plan. Consideró muy útiles estos avisos para pacientes que ve una vez al mes y valoró que la aplicación no cambie el plan por sí sola. Calificó la facilidad de uso con un 4 de 5. Como mejora propuso que **Iniciar consulta** sea más visible, y mencionó que la pestaña Seguimiento concentra mucha información. Lo que más le gustó fue llegar a la consulta sabiendo qué comió el paciente cada día. |
+| Resumen | Tatiana tiene 28 años y trabaja en el Hospital Regional de Loreto. Al revisar el Landing Page entendió que Healthify sirve para que el paciente registre lo que come entre citas y que ella lo revise antes de la consulta. También identificó sin ayuda los tres pasos para empezar (descargar, crear la cuenta como nutricionista y generar el QR), aunque echó en falta información sobre el costo. En la aplicación encontró de inmediato el botón **Invitar paciente** y valoró que el código QR sea de un solo uso y venza en 24 horas, aunque sugirió poder enviarlo por mensaje cuando el paciente no tiene el celular a mano. En la ficha de Fernando Trevejo revisó primero la pestaña Resumen y luego encontró el diario en **Seguimiento**. Comentó que esa vista le ahorraría reconstruir de memoria lo que comió el paciente cada día, pero no supo si debía tomar en cuenta las comidas marcadas como "Por confirmar" y le gustaría ver la foto del plato para validar la estimación. Para iniciar la consulta buscó primero en la pestaña Historia antes de encontrar **Nueva consulta** en Resumen. Recorrió los cuatro pasos sin dificultad y señaló que siguen el orden de una consulta real (evaluación, diagnóstico y plan). Le dio tranquilidad que el paciente no vea el diagnóstico y que las metas muestren la fórmula utilizada, aunque en pacientes con alguna condición clínica, como el hipotiroidismo, preferiría ajustarlas ella misma. Encontró en **Bandeja** la señal «Desviación sostenida» de Fernando (registró 40 % menos de su meta en cinco de nueve días) y la resolvió marcando que no ajustó el plan. Consideró muy útiles estos avisos para pacientes que ve una vez al mes y valoró que la aplicación no cambie el plan por sí sola. Calificó la facilidad de uso con un 4 de 5. Como mejora propuso que **Nueva consulta** sea más visible, y mencionó que la pestaña Seguimiento concentra mucha información. Lo que más le gustó fue llegar a la consulta sabiendo qué comió el paciente cada día. |
 
 
 <div style="page-break-after: always"></div>
 
-<p class="caption"><strong>Tabla 305</strong><br><em>Registro de la entrevista de validación al segmento paciente en tratamiento nutricional activo</em></p>
+<p class="caption"><strong>Tabla 308</strong><br><em>Registro de la entrevista de validación al segmento paciente en tratamiento nutricional activo</em></p>
 
 | Segmento: Paciente en tratamiento nutricional activo | Entrevista |
 | --- | --- |
@@ -3615,11 +3614,16 @@ Para no influir en el resultado, el entrevistador planteó cada tarea como una m
 | Distrito | San Miguel, Lima |
 | Ocupación | Estudiante de Administración y Marketing (UPC) |
 | Entrevistador | Olenka Del Aguila |
+| Fecha | 30/10/2026 |
+| Aplicación y versión | App Android nativa, versión 1.8.0 |
+| Dispositivo | Samsung Galaxy A57 |
 | Timing | 5:23 - 12:08 |
 | Duración | 6:45 minutos |
 | URL | [Video entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202411669_upc_edu_pe/IQCnNkCaYT30S6gZMsa5J7AmAVF4NkGrnCEyjn200FyN5Hk?e=L6saAZ&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifSwicGxheWJhY2tPcHRpb25zIjp7InN0YXJ0VGltZUluU2Vjb25kcyI6MzIxLjQ2fX0%3D) |
 | Screenshot | ![Entrevista Seg2](../assets/img/chapter4/validation-interviews/Entrevista-seg2.png) |
-| Resumen | Larisa tiene 19 años y vive en San Miguel. Al revisar el Landing Page entendió de inmediato que la aplicación le permite tomar foto a lo que come para que su nutricionista lo vea, y comentó que es justo lo que necesita, porque hoy le envía todo por WhatsApp y las fotos se pierden entre los mensajes. Encontró sin ayuda la sección para pacientes y entendió los pasos para empezar: descargar la aplicación, crear su cuenta como paciente y escanear el código de su nutricionista. Le dio confianza que el acceso sea por invitación y valoró que los días por debajo de la meta no se marquen en rojo. En la pantalla de Inicio interpretó correctamente cuántas kilocalorías le quedaban y que su registro estaba dentro de sus metas. Para registrar su almuerzo con una foto buscó primero la opción en Inicio y la encontró después en **Diario**. La estimación de "Lomo saltado, 320 g aprox." le pareció rápida y cercana a lo que comió. Corrigió la porción con **Ajustar gramos** y marcó que la comida no estaba en su plan. Dijo que confía en la estimación porque es fácil corregirla, y que no se sintió juzgada al declarar una comida fuera del plan; al contrario, le resulta más cómodo que escribirle a su nutricionista. En el Diario entendió que "Por confirmar" significa que la comida aún no cuenta para sus metas. Para registrar su peso buscó primero en Expediente y necesitó ayuda para llegar a **Registrar autopesaje**, dentro de la pestaña **Progreso**, aunque después completó el registro sin problema. Le gustó ver su peso como tendencia y no día por día, porque eso le genera estrés, pero el resumen escrito debajo de la gráfica le resultó confuso y el texto pequeño le costó leerlo. Calificó la facilidad de registro con un 4 de 5 y dijo que usaría Healthify en lugar de WhatsApp. Lo que más le gustó fue registrar todo con una foto y que la aplicación no la haga sentir mal cuando come algo fuera del plan. |
+| Resumen | Larisa tiene 19 años y vive en San Miguel. Al revisar el Landing Page entendió de inmediato que la aplicación le permite tomar foto a lo que come para que su nutricionista lo vea, y comentó que es justo lo que necesita, porque hoy le envía todo por WhatsApp y las fotos se pierden entre los mensajes. En la entrevista de descubrimiento (sección 2.2.2) había dicho que no registraba lo que comía y que solo escribía a su nutricionista cuando tenía dudas. Encontró sin ayuda la sección para pacientes y entendió los pasos para empezar: descargar la aplicación, crear su cuenta como paciente y escanear el código de su nutricionista. Le dio confianza que el acceso sea por invitación y valoró que los días por debajo de la meta no se marquen en rojo. En la pantalla de Inicio interpretó correctamente cuántas kilocalorías le quedaban y que su registro estaba dentro de sus metas. Para registrar su almuerzo con una foto buscó primero la opción en Inicio; luego preguntó si estaba en **Diario**, la entrevistadora se lo confirmó y ahí encontró «Registrar comida». La estimación de "Lomo saltado, 320 g aprox." le pareció rápida y cercana a lo que comió. Corrigió la porción con **Ajustar gramos** y marcó que la comida no estaba en su plan. Dijo que confía en la estimación porque es fácil corregirla, y que no se sintió juzgada al declarar una comida fuera del plan; al contrario, le resulta más cómodo que escribirle a su nutricionista. En el Diario entendió que "Por confirmar" significa que la comida aún no cuenta para sus metas. Para registrar su peso, aunque la entrevistadora ya había nombrado la pestaña **Progreso**, dudó primero con Expediente y necesitó la indicación de tocar **Progreso** y luego **Registrar autopesaje**; después completó el registro sin problema. Le gustó ver su peso como tendencia y no día por día, porque eso le genera estrés, pero el resumen escrito debajo de la gráfica le resultó confuso y el texto pequeño le costó leerlo. Calificó la facilidad de registro con un 4 de 5 y dijo que usaría Healthify en lugar de WhatsApp. Lo que más le gustó fue registrar todo con una foto y que la aplicación no la haga sentir mal cuando come algo fuera del plan. |
+
+Entre la entrevista de descubrimiento y la validación cambió la forma en que Larisa reporta lo que come. Antes no lo registraba y escribía a su nutricionista solo cuando tenía dudas; en la validación contó que le envía fotos de todo por WhatsApp y que se pierden entre los mensajes. Ahora comparte más, pero por un canal que no ordena la información, que es el problema que Healthify busca resolver.
 
 
 <div style="page-break-after: always"></div>
