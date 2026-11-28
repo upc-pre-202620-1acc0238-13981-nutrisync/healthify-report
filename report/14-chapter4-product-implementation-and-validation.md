@@ -2914,13 +2914,11 @@ Aplicación Flutter (`healthify-flutter-app`):
 
 ![Contribuyentes de la aplicación Flutter](../assets/img/chapter4/sprint2/gh-flutter-contributors.png)
 
-<div style="page-break-after: always"></div>
-
 ### 4.2.3. Sprint 3
 
 #### 4.2.3.1. Sprint Planning 3
 
-El Sprint 3 se desarrolló entre el 05/11/2026 y el 28/11/2026. Abarca tres productos: los **RESTful Web Services**, la **aplicación móvil Android** y la **aplicación Flutter** del nutricionista. El landing page no tuvo cambios. El sprint atiende dos problemas de la evaluación heurística (sección 4.3.3): la invitación QR que solo se podía mostrar en pantalla (problema #8) y la pestaña Seguimiento con demasiados bloques para un celular pequeño (problema #10). También agrega el recordatorio de cada consulta por correo.
+El Sprint 3 se desarrolló entre el 05/11/2026 y el 28/11/2026. Abarca cuatro productos: el **landing page**, los **RESTful Web Services**, la **aplicación móvil Android** y la **aplicación Flutter** del nutricionista. El sprint atiende dos problemas de la evaluación heurística (sección 4.3.3): la invitación QR que solo se podía mostrar en pantalla (problema #8) y la pestaña Seguimiento con demasiados bloques para un celular pequeño (problema #10). También agrega el recordatorio de cada consulta por correo, y el landing page publica la versión 3.0.0, que informa el costo y la compatibilidad de la app (problemas #7 y #9).
 
 <p class="caption"><strong>Tabla 279</strong><br><em>Datos de la reunión de Sprint Planning 3</em></p>
 <table>
@@ -2953,7 +2951,7 @@ El Sprint 3 se desarrolló entre el 05/11/2026 y el 28/11/2026. Abarca tres prod
   </tr>
   <tr>
     <td colspan="2">Sprint 2 Review Summary</td>
-    <td colspan="2">Se publicaron el landing page V10, las versiones 1.1.0 a 1.6.0 del backend, la app Android 2.1.0 y la app Flutter 1.3.1, las dos últimas firmadas y distribuidas por Firebase App Distribution. El Product Owner aceptó las 26 historias del sprint (106 Story Points), entre ellas las diez que habían quedado pendientes del Sprint 1. La evaluación heurística de las entrevistas de validación registró once problemas; los problemas #8 y #10 quedaron para este sprint.</td>
+    <td colspan="2">Se publicaron el landing page V10, las versiones 1.1.0 a 1.6.0 del backend, la app Android 2.1.0 y la app Flutter 1.3.1, las dos últimas firmadas y distribuidas por Firebase App Distribution. El Product Owner aceptó las 26 historias del sprint (106 Story Points), entre ellas las diez que habían quedado pendientes del Sprint 1. La evaluación heurística de las entrevistas de validación registró diez problemas; los problemas #8 y #10 quedaron para este sprint.</td>
   </tr>
   <tr>
     <td colspan="2">Sprint 2 Retrospective Summary</td>
@@ -2968,15 +2966,15 @@ El Sprint 3 se desarrolló entre el 05/11/2026 y el 28/11/2026. Abarca tres prod
   </tr>
   <tr>
     <td colspan="2">Sprint 3 Velocity</td>
-    <td colspan="2">30 Story Points</td>
+    <td colspan="2">33 Story Points</td>
   </tr>
   <tr>
     <td colspan="2">Sum of Story Points</td>
-    <td colspan="2">30 Story Points (seis historias aceptadas en sprints anteriores que suman un escenario nuevo)</td>
+    <td colspan="2">33 Story Points (seis historias aceptadas en sprints anteriores que suman un escenario nuevo y la spike story SS03)</td>
   </tr>
 </table>
 
-La velocidad baja de 106 a 30 Story Points porque el sprint retoma seis historias que el Product Owner ya había aceptado. Cada una suma un escenario de aceptación nuevo en la sección 2.4.1. Historias incluidas en el Sprint 3:
+La velocidad baja de 106 a 33 Story Points porque el sprint retoma seis historias que el Product Owner ya había aceptado. Cada una suma un escenario de aceptación nuevo en la sección 2.4.1. El sprint también cierra la spike story SS03, cuya regla de escalamiento se aplicó desde el Sprint 1. Historias incluidas en el Sprint 3:
 
 <p class="caption"><strong>Tabla 280</strong><br><em>Historias de usuario incluidas en el Sprint 3</em></p>
 
@@ -2988,11 +2986,12 @@ La velocidad baja de 106 a 30 Story Points porque el sprint retoma seis historia
 | EP05 | US20 | Acceso al expediente unificado del paciente | Pestañas del expediente en pantallas pequeñas | 5 |
 | EP04 | US39 | Agenda de consultas | Recordatorio de consulta por correo | 5 |
 | EP_TS | TS10 | Servicios de agenda y respuesta previa a la consulta | Recordatorio de consulta por correo | 5 |
-| | | **Total** | | **30** |
+| EP_SS | SS03 | Investigación y definición de la lógica de la señal de consistencia | Investigación previa (aplicada desde el Sprint 1) | 3 |
+| | | **Total** | | **33** |
 
 #### 4.2.3.2. Aspect Leaders and Collaborators
 
-Los aspectos del Sprint 3 siguen la división de los sprints anteriores: en el backend y en las apps, cada aspecto es un bloque de funcionalidad con su propia rama. La columna de un aspecto marca con **L** al líder, que responde por su diseño, sus commits y su pull request, y con **C** a quienes colaboran en él revisando el pull request o escribiendo parte de sus commits.
+Los aspectos del Sprint 3 siguen la división de los sprints anteriores: en el landing page, el backend y las apps, cada aspecto es un bloque de funcionalidad con su propia rama. La columna de un aspecto marca con **L** al líder, que responde por su diseño, sus commits y su pull request, y con **C** a quienes colaboran en él revisando el pull request o escribiendo parte de sus commits.
 
 **Backend (RESTful Web Services)**
 
@@ -3039,11 +3038,25 @@ Los aspectos del Sprint 3 siguen la división de los sprints anteriores: en el b
 | Vergaray Calderon, Rose Almendra | rosealmendra | L | C |
 | Villarreal Bazan, Angel Martin | Nevatrix | C | C |
 
-Cada aspecto lo escribió su líder en una sola rama. En el backend, Mora Rivera escribió el núcleo y Villarreal Bazan la entrega; en la app Android, Del Aguila Del Aguila escribió el código a mano y Villarreal Bazan el Seguimiento compacto. Nevatrix integró las ramas a `develop` y `main` en los tres repositorios.
+**Landing Page**
+
+- **Costo, compatibilidad y términos:** información de costo y de compatibilidad bajo los botones de descarga, pregunta frecuente sobre el costo, términos y condiciones actualizados y versión 3.0.0 (problemas #7 y #9 de la evaluación heurística).
+
+<p class="caption"><strong>Tabla 284</strong><br><em>Líderes y colaboradores del landing page en el Sprint 3</em></p>
+
+| Team Member (Last Name, First Name) | GitHub Username | Costo, compatibilidad y términos |
+|---|---|:---:|
+| Del Aguila Del Aguila, Olenka Priscilla | olenkisha14 | C |
+| Espinoza Cruz, Angela Milagros | Emy127 | C |
+| Mora Rivera, Joel Fernando | xJoelFMRx | C |
+| Vergaray Calderon, Rose Almendra | rosealmendra | C |
+| Villarreal Bazan, Angel Martin | Nevatrix | L |
+
+Cada aspecto lo escribió su líder en una sola rama. En el landing page, Villarreal Bazan escribió los cambios de la versión 3.0.0; en el backend, Mora Rivera escribió el núcleo y Villarreal Bazan la entrega; en la app Android, Del Aguila Del Aguila escribió el código a mano y Villarreal Bazan el Seguimiento compacto. Nevatrix integró las ramas a `develop` y `main` en los cuatro repositorios.
 
 #### 4.2.3.3. Sprint Backlog 3
 
-El objetivo del Sprint 3 es que el paciente pueda vincularse sin escanear el QR, que la pestaña Seguimiento quepa en un celular pequeño y que cada consulta se recuerde por correo. Las tareas sin historia asociada publican las versiones de cada producto.
+El objetivo del Sprint 3 es que el paciente pueda vincularse sin escanear el QR, que la pestaña Seguimiento quepa en un celular pequeño y que cada consulta se recuerde por correo. Las tareas sin historia asociada atienden en el landing page los problemas #7 y #9 de la evaluación heurística y publican las versiones de cada producto.
 
 <p class="caption"><strong>Figura 207</strong><br><em>Tablero de Trello del Sprint 3</em></p>
 
@@ -3051,7 +3064,7 @@ El objetivo del Sprint 3 es que el paciente pueda vincularse sin escanear el QR,
 
 URL del Board (Trello): [Enlace del Trello](https://trello.com/b/42wgo6Jo/sprint-backlog-3-healthify)
 
-<p class="caption"><strong>Tabla 284</strong><br><em>Sprint Backlog 3: tareas por historia de usuario</em></p>
+<p class="caption"><strong>Tabla 285</strong><br><em>Sprint Backlog 3: tareas por historia de usuario</em></p>
 
 | US ID | US Title | Task ID | Task Title | Description | Est. (h) | Assigned To | Status |
 |---|---|---|---|---|:---:|---|---|
@@ -3084,22 +3097,28 @@ URL del Board (Trello): [Enlace del Trello](https://trello.com/b/42wgo6Jo/sprint
 | US04 | Generación de invitación QR para un nuevo paciente | T27 | Agrupar el token de invitación | Agregar a `InvitationToken` la forma en bloques de cuatro, que se vuelve a escribir como el mismo token. | 2 | Espinoza Cruz, Angela Milagros | Done |
 | US04 | Generación de invitación QR para un nuevo paciente | T28 | Copiar y compartir el código de invitación | Agregar `share_plus` y los botones Copiar y Compartir, que envían el token real y se desactivan cuando la invitación vence. | 5 | Espinoza Cruz, Angela Milagros | Done |
 | — | — | T29 | Publicar la versión 1.4.0 de la app Flutter | Fijar la versión 1.4.0 en `pubspec.yaml`. | 1 | Espinoza Cruz, Angela Milagros | Done |
+| — | — | T30 | Informar el costo y la compatibilidad en Inicio | Agregar debajo de los botones de descarga del hero y del menú móvil «Gratis para pacientes y nutricionistas» y «Android 7.0 o superior · iOS: próximamente», y «Gratis» en el CTA final, en español e inglés (problemas #7 y #9). | 2 | Villarreal Bazan, Angel Martin | Done |
+| — | — | T31 | Agregar la pregunta frecuente sobre el costo | Agregar a las preguntas frecuentes de «Nosotros» «¿Healthify tiene costo?», con su respuesta en español e inglés, y los requisitos de descarga de la página (problema #7). | 2 | Villarreal Bazan, Angel Martin | Done |
+| — | — | T32 | Informar la compatibilidad en Contacto | Actualizar los requisitos de descarga de `contact.html` con el costo y la disponibilidad para iOS (problemas #7 y #9). | 1 | Villarreal Bazan, Angel Martin | Done |
+| — | — | T33 | Actualizar los términos y condiciones | Aclarar en `terms.html` la disponibilidad de la app y el tratamiento de los datos, y actualizar la fecha de la última modificación en los textos y las metaetiquetas. | 3 | Villarreal Bazan, Angel Martin | Done |
+| — | — | T34 | Publicar la versión 3.0.0 del landing page | Integrar la rama `feature/free-availability-and-terms-update` en `develop` (pull request #15) y publicar `v3.0.0` en `main` (pull request #16). | 1 | Villarreal Bazan, Angel Martin | Done |
 
-La estimación total es de 102 horas en 29 tareas, y las 29 quedaron en Done. Villarreal Bazan tuvo 50 horas; Del Aguila Del Aguila, 16; Mora Rivera, 15; Vergaray Calderon, 13, y Espinoza Cruz, 8.
+La estimación total es de 111 horas en 34 tareas, y las 34 quedaron en Done. Villarreal Bazan tuvo 59 horas; Del Aguila Del Aguila, 16; Mora Rivera, 15; Vergaray Calderon, 13, y Espinoza Cruz, 8.
 
 #### 4.2.3.4. Development Evidence for Sprint Review
 
-En el Sprint 3 el equipo trabajó sobre tres repositorios. En el backend se agregó el recordatorio de consulta por correo, que llegó en las versiones 2.0.0 y 2.0.1. En la app Android, el paciente puede escribir a mano el código de invitación y la pestaña Seguimiento se rediseñó como un panel compacto (versión 2.2.0). En la app Flutter, la nutricionista puede copiar y compartir el código de invitación, y Seguimiento tiene el mismo panel compacto (versión 1.4.0). El landing page no tuvo cambios.
+En el Sprint 3 el equipo trabajó sobre cuatro repositorios. En el backend se agregó el recordatorio de consulta por correo, que llegó en las versiones 2.0.0 y 2.0.1; la versión 2.0.2 agregó el flujo `CI` y corrigió la precisión de las fechas del consentimiento en `care_links`. En la app Android, el paciente puede escribir a mano el código de invitación y la pestaña Seguimiento se rediseñó como un panel compacto (versión 2.2.0). En la app Flutter, la nutricionista puede copiar y compartir el código de invitación, y Seguimiento tiene el mismo panel compacto (versión 1.4.0). En el landing page, la versión 3.0.0 informa que la app es gratuita y que la versión para iOS llegará más adelante, agrega la pregunta frecuente sobre el costo y actualiza los términos.
 
 El trabajo siguió GitFlow como en los sprints anteriores. La columna **Branch** indica la rama en la que se hizo el commit, y las ramas `develop` y `main` solo muestran los merges de pull requests. Cada commit aparece una sola vez.
 
-<p class="caption"><strong>Tabla 285</strong><br><em>Pull requests y releases por producto en el Sprint 3</em></p>
+<p class="caption"><strong>Tabla 286</strong><br><em>Pull requests y releases por producto en el Sprint 3</em></p>
 
 | Producto | Repositorio | Pull requests | Releases |
 |---|---|:---:|---|
-| Web Services | `healthify-platform` | 5 (#24 a #28) | `v2.0.0`, `v2.0.1` |
+| Web Services | `healthify-platform` | 8 (#24 a #31) | `v2.0.0`, `v2.0.1`, `v2.0.2` |
 | Mobile Application (Android) | `healthify-android-app` | 3 (#36 a #38) | `v2.2.0` |
 | Mobile Application (Flutter) | `healthify-flutter-app` | 3 (#23 a #25) | `v1.4.0` |
+| Landing Page | `healthify-website` | 2 (#15 y #16) | `v3.0.0` |
 
 <p class="caption"><strong>Figura 208</strong><br><em>Captura de GitHub: pull requests del backend en el Sprint 3</em></p>
 
@@ -3115,7 +3134,7 @@ El trabajo siguió GitFlow como en los sprints anteriores. La columna **Branch**
 
 **Web Services (backend)**
 
-<p class="caption"><strong>Tabla 286</strong><br><em>Commits del Sprint 3 del backend</em></p>
+<p class="caption"><strong>Tabla 287</strong><br><em>Commits del Sprint 3 del backend</em></p>
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on |
 |---|---|---|---|---|---|
@@ -3142,10 +3161,19 @@ El trabajo siguió GitFlow como en los sprints anteriores. La columna **Branch**
 | upc-pre-202620-1acc0238-13981-nutrisync/healthify-platform | `feature/follow-up-reminder-delivery` | 290e8a0 | chore(csproj): bump project version to 2.0.1 | — | 16/11/2026 |
 | upc-pre-202620-1acc0238-13981-nutrisync/healthify-platform | `develop` | 66a3828 | Merge pull request #27 from upc-pre-202620-1acc0238-13981-nutrisync/feature/follow-up-reminder-delivery | Feature/follow up reminder delivery | 16/11/2026 |
 | upc-pre-202620-1acc0238-13981-nutrisync/healthify-platform | `main` | eb34372 | Merge pull request #28 from upc-pre-202620-1acc0238-13981-nutrisync/develop | Release/2.0.1 | 16/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-platform | `feature/ci-integration-tests` | bc7eee2 | feat(ci): add CI workflow for testing with MySQL integration | — | 27/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-platform | `feature/ci-integration-tests` | 7fe9fe5 | chore(csproj): bump project version to 2.0.2 | — | 27/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-platform | `develop` | 35be50a | Merge pull request #29 from upc-pre-202620-1acc0238-13981-nutrisync/feature/ci-integration-tests | Feature/ci integration tests | 27/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-platform | `feature/ci-integration-tests` | 5dfa21b | chore: add migration to update precision of consent timestamp columns in care_links table | — | 27/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-platform | `feature/ci-integration-tests` | 502ce18 | fix: update datetime column types for consent properties in CareLink configuration | — | 27/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-platform | `feature/ci-integration-tests` | aee08ad | chore: bump project version to 2.0.3 | — | 27/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-platform | `feature/ci-integration-tests` | d34a1da | Revert "chore: bump project version to 2.0.3" | — | 27/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-platform | `develop` | dfb8ad6 | Merge pull request #30 from upc-pre-202620-1acc0238-13981-nutrisync/feature/ci-integration-tests | Feature/ci integration tests | 27/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-platform | `main` | 7fe526a | Merge pull request #31 from upc-pre-202620-1acc0238-13981-nutrisync/develop | Release/2.0.2 | 27/11/2026 |
 
 **Mobile Application (Android)**
 
-<p class="caption"><strong>Tabla 287</strong><br><em>Commits del Sprint 3 de la aplicación Android</em></p>
+<p class="caption"><strong>Tabla 288</strong><br><em>Commits del Sprint 3 de la aplicación Android</em></p>
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on |
 |---|---|---|---|---|---|
@@ -3163,7 +3191,7 @@ El trabajo siguió GitFlow como en los sprints anteriores. La columna **Branch**
 
 **Mobile Application (Flutter)**
 
-<p class="caption"><strong>Tabla 288</strong><br><em>Commits del Sprint 3 de la aplicación Flutter</em></p>
+<p class="caption"><strong>Tabla 289</strong><br><em>Commits del Sprint 3 de la aplicación Flutter</em></p>
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on |
 |---|---|---|---|---|---|
@@ -3177,6 +3205,21 @@ El trabajo siguió GitFlow como en los sprints anteriores. La columna **Branch**
 | upc-pre-202620-1acc0238-13981-nutrisync/healthify-flutter-app | `develop` | 56a7be0 | Merge pull request #24 from upc-pre-202620-1acc0238-13981-nutrisync/feature/invite-code-share | Feature/invite code share | 16/11/2026 |
 | upc-pre-202620-1acc0238-13981-nutrisync/healthify-flutter-app | `main` | b323fcf | Merge pull request #25 from upc-pre-202620-1acc0238-13981-nutrisync/develop | Release/1.4.0 | 16/11/2026 |
 
+**Landing Page**
+
+<p class="caption"><strong>Tabla 290</strong><br><em>Commits del Sprint 3 del landing page</em></p>
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on |
+|---|---|---|---|---|---|
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-website | `feature/free-availability-and-terms-update` | c108dc4 | feat(about-us): update download requirements and add FAQ about app cost | — | 27/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-website | `feature/free-availability-and-terms-update` | 5906ca5 | feat(contact): update download requirements to include iOS availability and clarify app cost | — | 27/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-website | `feature/free-availability-and-terms-update` | 24d13f6 | feat(index): update download requirements to include iOS availability and clarify app cost | — | 27/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-website | `feature/free-availability-and-terms-update` | 0ac2408 | feat(terms): update terms and conditions to clarify app availability and data handling | — | 27/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-website | `feature/free-availability-and-terms-update` | c2d5b55 | feat(i18n): update terms meta information to reflect new last updated date | — | 27/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-website | `feature/free-availability-and-terms-update` | 766271d | feat(i18n): update patient name in translations to reflect correct information | — | 27/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-website | `develop` | 575f9fa | Merge pull request #15 from upc-pre-202620-1acc0238-13981-nutrisync/feature/free-availability-and-terms-update | Feature/free availability and terms update | 27/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-website | `main` | e4f2b4b | Merge pull request #16 from upc-pre-202620-1acc0238-13981-nutrisync/develop | Release/2.3.0 | 27/11/2026 |
+
 #### 4.2.3.5. Testing Suite Evidence for Sprint Review
 
 El Sprint 3 amplía las tres suites automatizadas. Como en los sprints anteriores, los criterios de aceptación están en Gherkin en la sección 2.4.1 y los escenarios se automatizaron como pruebas cuyo nombre describe el comportamiento.
@@ -3185,9 +3228,42 @@ El Sprint 3 amplía las tres suites automatizadas. Como en los sprints anteriore
 
 La suite está en `Healthify.Platform.Tests`, con xUnit y NSubstitute. El sprint agregó cinco clases de prueba con 67 métodos `[Fact]` y `[Theory]`, y una clase de apoyo (`InMemoryFollowUpReminders`) que guarda en memoria la agenda y los recordatorios enviados.
 
-El backend sigue sin un flujo de CI que corra las pruebas, así que el equipo ejecutó `dotnet test healthify-platform.sln` sobre `main` (v2.0.1). El resultado fue de **1553 pruebas: 1517 superadas, 0 con error y 36 omitidas**, frente a las 1472 del cierre del Sprint 2. Las 36 omitidas son las pruebas de integración contra MySQL, que solo corren cuando está definida la variable `HEALTHIFY_IT_MYSQL`.
+Antes de agregar el flujo de CI, el equipo ejecutó `dotnet test healthify-platform.sln` sobre `main` (v2.0.1) y obtuvo **1553 pruebas: 1517 superadas, 0 con error y 36 omitidas**, frente a las 1472 del cierre del Sprint 2. Las 36 omitidas eran las pruebas de integración contra MySQL, que solo corren cuando está definida la variable `HEALTHIFY_IT_MYSQL`.
 
-<p class="caption"><strong>Tabla 289</strong><br><em>Clases de prueba agregadas al backend en el Sprint 3</em></p>
+Para ejecutarlas, el equipo levantó MySQL 8.4 con `docker compose up -d healthify-mysql`, definió `HEALTHIFY_IT_MYSQL` con la cadena de conexión y repitió la ejecución. El resultado fue de **1553 pruebas: 1553 superadas, 0 con error y 0 omitidas**, en 469,6 s. Cada prueba de integración crea su propia base de datos `healthify_it_<guid>` y la borra al terminar, pase o falle.
+
+<p class="caption"><strong>Figura 211</strong><br><em>Ejecución local de las 1553 pruebas del backend con MySQL 8.4, sin pruebas omitidas</em></p>
+
+![Pruebas del backend en local](../assets/img/chapter4/sprint3/backend-tests-local.png)
+
+Después se agregó el flujo `CI` (`.github/workflows/ci.yml`), publicado con la versión 2.0.2 del backend. Se ejecuta en cada pull request hacia `develop` y `main`: levanta un servicio `mysql:8.4`, compila en *Release*, corre las pruebas con `HEALTHIFY_IT_MYSQL` definida y guarda el resultado `.trx` como artefacto. En el pull request #31 (Release/2.0.2) corrió las 1553 pruebas sin errores ni omisiones en 55 s.
+
+<p class="caption"><strong>Figura 212</strong><br><em>Captura de GitHub Actions: el flujo CI del backend corre las 1553 pruebas en el pull request #31</em></p>
+
+![Flujo CI del backend](../assets/img/chapter4/sprint3/backend-ci-run.png)
+
+Las 36 pruebas de integración se reparten así:
+
+<p class="caption"><strong>Tabla 291</strong><br><em>Pruebas de integración del backend contra MySQL</em></p>
+
+| Bounded context | Clase | Pruebas | Qué comprueba |
+| --- | --- | :---: | --- |
+| IAM | `IamSessionMySqlTests` | 5 | La columna de idioma y los tokens de actualización al iniciar sesión, rotarlos, reutilizarlos y cerrar sesión. |
+| IAM | `UsersByIdsFacadeTests` | 1 | Los nombres de una lista de usuarios se leen en una sola consulta. |
+| Intake & Body Response | `MealPhotoMySqlTests` | 5 | Las migraciones del reconocimiento por foto, un solo alimento ante dos análisis simultáneos, el análisis guardado sin imagen y un `clientEntryId` reenviado que no duplica. |
+| Intake & Body Response | `SelfWeighInMySqlTests` | 5 | Las columnas del protocolo, el identificador de cliente único por paciente y el recálculo de la tendencia. |
+| Intake & Body Response | `DiaryRangeMySqlTests` | 1 | El diario de un rango de días se filtra en la base por la hora local declarada. |
+| Intake & Body Response | `MealGroupMySqlTests` | 1 | El grupo de comida y su origen se guardan y se leen. |
+| Monitoring & Adherence | `PreVisitCheckInMySqlTests` | 2 | Las preguntas del check-in en JSON y un solo check-in por consulta. |
+| Monitoring & Adherence | `WeeklySummaryMySqlTests` | 2 | El resumen semanal, uno por paciente y semana, y su purga. |
+| Nutritional Care | `SecondConsultationMySqlTests` | 4 | La primera y la segunda consulta con los repositorios y la transacción reales. |
+| Nutritional Care | `PlanProposalAcceptanceMySqlTests` | 2 | Aceptar una propuesta escribe la nueva versión del plan y resuelve el ítem en una sola transacción. |
+| Nutritional Care | `PlanProposalFollowUpMySqlTests` | 2 | El mensaje del borrador de publicación y la recuperación de la cola de propuestas. |
+| Nutritional Care | `GeneratedTextLanguageMySqlTests` | 2 | El código del motivo de cambio y los dos idiomas de una propuesta, y su migración. |
+| Shared (IA) | `AiPersistenceMySqlTests` | 2 | La auditoría de IA con su cuota y sus purgas, y las preferencias de IA del paciente. |
+| Read Models | `SessionMappingsMySqlTests` | 2 | Las columnas de las migraciones del sprint pasan por los mapeos de EF Core. |
+
+<p class="caption"><strong>Tabla 292</strong><br><em>Clases de prueba agregadas al backend en el Sprint 3</em></p>
 
 | Historia | Clase de prueba (métodos) | Comportamientos verificados |
 |---|---|---|
@@ -3197,7 +3273,7 @@ El backend sigue sin un flujo de CI que corra las pruebas, así que el equipo ej
 | US39 | `FollowUpReminderDeliveryTests` (9) | Sin servidor ni remitente no se envía nada y no se lanza ningún error; el trabajo ejecuta un ciclo al iniciar, un ciclo con error no lo detiene y, desactivado, nunca abre un ámbito. |
 | US39 | `FollowUpReminderEmailTemplateTests` (14) | La hora se escribe en la zona horaria del consultorio, el correo en inglés usa reloj de 12 horas, el enlace de videollamada solo aparece si es `https`, la preparación solo va al paciente y los nombres se codifican como HTML. |
 
-<p class="caption"><strong>Tabla 290</strong><br><em>Commits de pruebas del backend en el Sprint 3</em></p>
+<p class="caption"><strong>Tabla 293</strong><br><em>Commits de pruebas del backend en el Sprint 3</em></p>
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on |
 |---|---|---|---|---|---|
@@ -3208,7 +3284,7 @@ El backend sigue sin un flujo de CI que corra las pruebas, así que el equipo ej
 
 Las pruebas unitarias están en `app/src/test`, con JUnit 4, MockK, Turbine y `kotlinx-coroutines-test`, y el flujo `CI` las ejecuta en cada pull request con `./gradlew lintDebug testDebugUnitTest assembleDebug`. La suite pasó de 652 pruebas en 71 clases a 687 pruebas en 73 clases. Las ejecuciones de `CI` sobre `develop` y la del release 2.2.0 terminaron en verde (sección 4.2.3.8). El sprint también agregó las primeras pruebas de interfaz, con Compose UI Test en `app/src/androidTest`: 34 pruebas en tres clases. Estas necesitan un emulador o un teléfono (`./gradlew connectedDebugAndroidTest`), por lo que el flujo `CI` no las ejecuta.
 
-<p class="caption"><strong>Tabla 291</strong><br><em>Clases de prueba agregadas a la aplicación Android en el Sprint 3</em></p>
+<p class="caption"><strong>Tabla 294</strong><br><em>Clases de prueba agregadas a la aplicación Android en el Sprint 3</em></p>
 
 | Historia | Clase de prueba (pruebas) | Tipo | Comportamientos verificados |
 |---|---|---|---|
@@ -3218,7 +3294,7 @@ Las pruebas unitarias están en `app/src/test`, con JUnit 4, MockK, Turbine y `k
 | US16 | `PatientFollowUpTabTest` (10) | Interfaz | Los indicadores muestran sus valores, el resumen con IA y el Diario de hoy se pliegan y se abren, y un día sin comidas lo indica. |
 | US20 | `PatientTabRowTest` (4) | Interfaz | Las cuatro pestañas caben en una pantalla de 360 dp y el espacio entre etiquetas es parejo. |
 
-<p class="caption"><strong>Tabla 292</strong><br><em>Commits de pruebas de la aplicación Android en el Sprint 3</em></p>
+<p class="caption"><strong>Tabla 295</strong><br><em>Commits de pruebas de la aplicación Android en el Sprint 3</em></p>
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on |
 |---|---|---|---|---|---|
@@ -3233,7 +3309,7 @@ Los tres primeros commits traen la funcionalidad junto con sus pruebas.
 
 La suite está en `test/`, con `flutter_test`, `bloc_test` y `mocktail`. El sprint agregó cuatro archivos de prueba con 33 casos declarados, y la suite pasó de 69 archivos y 869 casos a 73 archivos y 902 casos. Con `flutter test` sobre la versión 1.4.0 pasan las **1032 pruebas**, sin fallas (991 al cierre del Sprint 2). El CI reporta más pruebas que casos declarados porque algunas se generan en bucles.
 
-<p class="caption"><strong>Tabla 293</strong><br><em>Archivos de prueba agregados a la aplicación Flutter en el Sprint 3</em></p>
+<p class="caption"><strong>Tabla 296</strong><br><em>Archivos de prueba agregados a la aplicación Flutter en el Sprint 3</em></p>
 
 | Historia | Archivo de prueba (casos) | Comportamientos verificados |
 |---|---|---|
@@ -3242,7 +3318,7 @@ La suite está en `test/`, con `flutter_test`, `bloc_test` y `mocktail`. El spri
 | US16 | `patient_follow_up_tab_test` (12) | Los indicadores caben en un teléfono pequeño, el resumen con IA y el diario se pliegan y se abren, el encabezado anuncia «Mostrar» u «Ocultar» al lector de pantalla y una medición faltante se muestra con un guion. |
 | US20 | `patient_tab_bar_test` (5) | Las cuatro pestañas caben en 360 de ancho, el espacio entre etiquetas es parejo y, con texto muy grande, las etiquetas se desplazan sin desbordarse. |
 
-<p class="caption"><strong>Tabla 294</strong><br><em>Commits de pruebas de la aplicación Flutter en el Sprint 3</em></p>
+<p class="caption"><strong>Tabla 297</strong><br><em>Commits de pruebas de la aplicación Flutter en el Sprint 3</em></p>
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on |
 |---|---|---|---|---|---|
@@ -3255,13 +3331,13 @@ En la app Flutter cada commit trae la funcionalidad junto con sus pruebas.
 
 #### 4.2.3.6. Execution Evidence for Sprint Review
 
-En el Sprint 3 se desplegaron las versiones 2.0.0 y 2.0.1 del backend, la app Android llegó a la versión 2.2.0 y la app Flutter, a la 1.4.0. Las dos apps siguen distribuyéndose firmadas por Firebase App Distribution y como APK en los releases de GitHub.
+En el Sprint 3 se desplegaron las versiones 2.0.0, 2.0.1 y 2.0.2 del backend, se publicó la versión 3.0.0 del landing page, la app Android llegó a la versión 2.2.0 y la app Flutter, a la 1.4.0. Las dos apps siguen distribuyéndose firmadas por Firebase App Distribution y como APK en los releases de GitHub.
 
 **Mobile Application (Flutter, nutricionista)**
 
 Las capturas corresponden a la app Flutter 1.4.0 en un teléfono Android, con la sesión de una nutricionista y conectada al backend publicado.
 
-<p class="caption"><strong>Figura 211</strong><br><em>Capturas de la aplicación Flutter del nutricionista en el Sprint 3</em></p>
+<p class="caption"><strong>Figura 213</strong><br><em>Capturas de la aplicación Flutter del nutricionista en el Sprint 3</em></p>
 
 <table>
   <tr>
@@ -3270,7 +3346,7 @@ Las capturas corresponden a la app Flutter 1.4.0 en un teléfono Android, con la
   </tr>
   <tr>
     <td valign="top"><strong>Invitar paciente.</strong> Debajo del QR aparece el código para escribir a mano, en bloques de cuatro, con los botones Copiar y Compartir. El código vence en 24 horas y es de un solo uso (US04).</td>
-    <td valign="top"><strong>Seguimiento.</strong> Arriba, el cumplimiento de la semana por día y tres tarjetas: tendencia de peso (−2,8 kg por semana en 4 semanas), días con registro (1 de 7) y última medición (65,0 kg el 12 de noviembre). El Diario de hoy es una sección colapsable (US16, US20).</td>
+    <td valign="top"><strong>Seguimiento.</strong> Arriba, el cumplimiento de la semana por día y tres tarjetas: tendencia de peso (−2,8 kg en 4 semanas), días con registro (1 de 7) y última medición (65,0 kg el 12 de noviembre). El Diario de hoy es una sección colapsable (US16, US20).</td>
   </tr>
 </table>
 
@@ -3278,7 +3354,7 @@ Las capturas corresponden a la app Flutter 1.4.0 en un teléfono Android, con la
 
 La captura corresponde a la app Android 2.2.0 en un teléfono, con la sesión de un paciente que va a vincularse con su nutricionista.
 
-<p class="caption"><strong>Figura 212</strong><br><em>Captura de la aplicación Android del paciente en el Sprint 3</em></p>
+<p class="caption"><strong>Figura 214</strong><br><em>Captura de la aplicación Android del paciente en el Sprint 3</em></p>
 
 <table>
   <tr>
@@ -3291,6 +3367,10 @@ La captura corresponde a la app Android 2.2.0 en un teléfono, con la sesión de
 
 La app Android de la nutricionista muestra el mismo código con Copiar y Compartir, y la misma pestaña Seguimiento compacta que la app Flutter.
 
+**Landing Page**
+
+La versión 3.0.0 del landing page muestra debajo de los botones de descarga que Healthify es gratuito y que funciona en Android 7.0 o superior, con iOS «próximamente», y agrega la pregunta frecuente sobre el costo en «Nosotros». Las capturas son las de la sección 4.3.3 (Figura 237 y Figura 241).
+
 **Web Services**
 
 El recordatorio por correo no tiene pantalla en las apps. Su configuración se describe en la sección 4.2.3.7.
@@ -3301,7 +3381,7 @@ El recordatorio por correo no tiene pantalla en las apps. Su configuración se d
 
 El Sprint 3 no agrega ni retira operaciones. El documento OpenAPI publicado con la versión 2.0.1 sigue describiendo **98 operaciones en 92 rutas**, con 159 esquemas, y las convenciones son las de la sección 4.2.1.7. El recordatorio por correo corre dentro del backend como un trabajo en segundo plano: lee las consultas agendadas que ya crea `POST /api/v1/scheduled-follow-ups` y no necesita que la app llame a ningún endpoint.
 
-<p class="caption"><strong>Tabla 295</strong><br><em>Recursos de documentación de los servicios en el Sprint 3</em></p>
+<p class="caption"><strong>Tabla 298</strong><br><em>Recursos de documentación de los servicios en el Sprint 3</em></p>
 
 | Recurso | Enlace |
 |---|---|
@@ -3311,7 +3391,7 @@ El Sprint 3 no agrega ni retira operaciones. El documento OpenAPI publicado con 
 
 La configuración se documentó en el README del repositorio, junto con las variables de entorno de los sprints anteriores:
 
-<p class="caption"><strong>Tabla 296</strong><br><em>Variables de configuración del recordatorio de consulta</em></p>
+<p class="caption"><strong>Tabla 299</strong><br><em>Variables de configuración del recordatorio de consulta</em></p>
 
 | Variable | Valor por defecto | Uso |
 |---|---|---|
@@ -3328,7 +3408,7 @@ La nutricionista agenda una consulta presencial para el 20/11/2026 a las 10:00 c
 
 Commits relacionados con la documentación de los servicios en el Sprint 3:
 
-<p class="caption"><strong>Tabla 297</strong><br><em>Commits relacionados con la documentación de servicios en el Sprint 3</em></p>
+<p class="caption"><strong>Tabla 300</strong><br><em>Commits relacionados con la documentación de servicios en el Sprint 3</em></p>
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on |
 |---|---|---|---|---|---|
@@ -3338,17 +3418,25 @@ Commits relacionados con la documentación de los servicios en el Sprint 3:
 
 #### 4.2.3.8. Software Deployment Evidence for Sprint Review
 
-Durante el Sprint 3 se desplegaron dos versiones del backend y se distribuyó una versión de cada app. La configuración general de cada producto está en la sección 4.1.4.
+Durante el Sprint 3 se desplegaron tres versiones del backend, se republicó el landing page y se distribuyó una versión de cada app. La configuración general de cada producto está en la sección 4.1.4.
+
+**Landing Page**
+
+*Releases.* El pull request #15 (`feature/free-availability-and-terms-update`) integró en `develop` la información de costo, la disponibilidad para iOS y los términos actualizados, y el pull request #16 los publicó en `main` como `v3.0.0` el 27/11/2026.
+
+*GitHub Pages.* El flujo `pages-build-deployment` publicó `main` en el dominio `landing.healthify.lat` y terminó correctamente.
+
+*URL de despliegue:* https://landing.healthify.lat
 
 **Web Services (backend)**
 
-*Releases.* Los pull requests #26 y #28, de `develop` a `main`, dispararon el flujo `Release`, que publicó `v2.0.0` y `v2.0.1`.
+*Releases.* Los pull requests #26, #28 y #31, de `develop` a `main`, dispararon el flujo `Release`, que publicó `v2.0.0`, `v2.0.1` y `v2.0.2`. La versión 2.0.2 agrega el flujo `CI` (sección 4.2.3.5) y la migración `CareRelationship_ConsentTimestampPrecision`.
 
-<p class="caption"><strong>Figura 213</strong><br><em>Captura de GitHub Actions: ejecuciones del flujo Release del backend en el Sprint 3</em></p>
+<p class="caption"><strong>Figura 215</strong><br><em>Captura de GitHub Actions: ejecuciones del flujo Release del backend en el Sprint 3</em></p>
 
 ![Ejecuciones del flujo Release](../assets/img/chapter4/sprint3/gh-platform-actions.png)
 
-<p class="caption"><strong>Figura 214</strong><br><em>Captura de GitHub: release v2.0.1 del backend</em></p>
+<p class="caption"><strong>Figura 216</strong><br><em>Captura de GitHub: release v2.0.1 del backend</em></p>
 
 ![Releases del backend](../assets/img/chapter4/sprint3/gh-platform-releases.png)
 
@@ -3366,11 +3454,11 @@ Durante el Sprint 3 se desplegaron dos versiones del backend y se distribuyó un
 
 *Integración continua y distribución.* Los flujos `CI` y `Distribute` son los del Sprint 2. Las ejecuciones de `CI` sobre `develop`, tras integrar los pull requests #36 y #37, y la del pull request #38 (`Release/2.2.0`) terminaron en verde. Con el push a `main`, `Distribute` subió la versión 2.2.0 a Firebase App Distribution y creó el release de GitHub con el APK.
 
-<p class="caption"><strong>Figura 215</strong><br><em>Captura de GitHub Actions: flujos CI y Distribute de la aplicación Android en el Sprint 3</em></p>
+<p class="caption"><strong>Figura 217</strong><br><em>Captura de GitHub Actions: flujos CI y Distribute de la aplicación Android en el Sprint 3</em></p>
 
 ![Actions de la aplicación Android](../assets/img/chapter4/sprint3/gh-android-actions.png)
 
-<p class="caption"><strong>Figura 216</strong><br><em>Captura de GitHub: release v2.2.0 de la aplicación Android con el APK</em></p>
+<p class="caption"><strong>Figura 218</strong><br><em>Captura de GitHub: release v2.2.0 de la aplicación Android con el APK</em></p>
 
 ![Releases de la aplicación Android](../assets/img/chapter4/sprint3/gh-android-releases.png)
 
@@ -3378,33 +3466,33 @@ Durante el Sprint 3 se desplegaron dos versiones del backend y se distribuyó un
 
 *Integración continua y distribución.* Las ejecuciones de `CI` de los pull requests #23, #24 y #25 terminaron en verde, igual que las ejecuciones sobre `develop`. El pull request #25 (`Release/1.4.0`) llevó la versión 1.4.0 a `main`. `Distribute` comprobó que la versión de `pubspec.yaml` fuera nueva, compiló el APK firmado, lo subió a Firebase App Distribution y creó el release de GitHub. La versión agrega el paquete `share_plus`, que abre la hoja para compartir de Android.
 
-<p class="caption"><strong>Figura 217</strong><br><em>Captura de GitHub Actions: flujos CI y Distribute de la aplicación Flutter en el Sprint 3</em></p>
+<p class="caption"><strong>Figura 219</strong><br><em>Captura de GitHub Actions: flujos CI y Distribute de la aplicación Flutter en el Sprint 3</em></p>
 
 ![Actions de la aplicación Flutter](../assets/img/chapter4/sprint3/gh-flutter-actions.png)
 
-<p class="caption"><strong>Figura 218</strong><br><em>Captura de GitHub: release v1.4.0 de la aplicación Flutter con el APK</em></p>
+<p class="caption"><strong>Figura 220</strong><br><em>Captura de GitHub: release v1.4.0 de la aplicación Flutter con el APK</em></p>
 
 ![Releases de la aplicación Flutter](../assets/img/chapter4/sprint3/gh-flutter-releases.png)
 
 #### 4.2.3.9. Team Collaboration Insights during Sprint
 
-En el Sprint 3 cada rama la escribió un solo integrante. Mora Rivera escribió el núcleo de los recordatorios en el backend; Del Aguila Del Aguila, el código escrito a mano en la app Android; Vergaray Calderon, el Seguimiento compacto en Flutter, y Espinoza Cruz, el código compartible en Flutter. Villarreal Bazan escribió la entrega de los recordatorios y el Seguimiento compacto de la app Android, y concentró 50 de las 102 horas estimadas. La integración a `develop` y `main` la hizo Nevatrix en los tres repositorios. El landing page no tuvo commits en este sprint.
+En el Sprint 3 cada rama la escribió un solo integrante. Mora Rivera escribió el núcleo de los recordatorios en el backend; Del Aguila Del Aguila, el código escrito a mano en la app Android; Vergaray Calderon, el Seguimiento compacto en Flutter, y Espinoza Cruz, el código compartible en Flutter. Villarreal Bazan escribió la entrega de los recordatorios y el Seguimiento compacto de la app Android, y los cambios del landing page (v3.0.0), y concentró 59 de las 111 horas estimadas. La integración a `develop` y `main` la hizo Nevatrix en los cuatro repositorios.
 
 Backend (`healthify-platform`):
 
-<p class="caption"><strong>Figura 219</strong><br><em>Captura de GitHub: contribuyentes del backend en el Sprint 3</em></p>
+<p class="caption"><strong>Figura 221</strong><br><em>Captura de GitHub: contribuyentes del backend en el Sprint 3</em></p>
 
 ![Contribuyentes del backend](../assets/img/chapter4/sprint3/gh-platform-contributors.png)
 
 Aplicación Android (`healthify-android-app`):
 
-<p class="caption"><strong>Figura 220</strong><br><em>Captura de GitHub: contribuyentes de la aplicación Android en el Sprint 3</em></p>
+<p class="caption"><strong>Figura 222</strong><br><em>Captura de GitHub: contribuyentes de la aplicación Android en el Sprint 3</em></p>
 
 ![Contribuyentes de la aplicación Android](../assets/img/chapter4/sprint3/gh-android-contributors.png)
 
 Aplicación Flutter (`healthify-flutter-app`):
 
-<p class="caption"><strong>Figura 221</strong><br><em>Captura de GitHub: contribuyentes de la aplicación Flutter en el Sprint 3</em></p>
+<p class="caption"><strong>Figura 223</strong><br><em>Captura de GitHub: contribuyentes de la aplicación Flutter en el Sprint 3</em></p>
 
 ![Contribuyentes de la aplicación Flutter](../assets/img/chapter4/sprint3/gh-flutter-contributors.png)
 
