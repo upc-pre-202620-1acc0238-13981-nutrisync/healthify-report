@@ -323,7 +323,7 @@ El diagrama de despliegue muestra los nodos donde se ejecuta cada artefacto. Git
 
 #### 4.2.1.1. Sprint Planning 1
 
-El Sprint 1 es el primer sprint de implementación. Se desarrolló entre el 27/09/2026 y el 09/10/2026 y cubre los tres productos digitales: el **landing page**, los **RESTful Web Services** (backend) y la **aplicación móvil Android**. Las historias incluidas son las ocho historias de usuario del épico EP10 (Landing Page), las diez historias técnicas del épico EP_TS (RESTful API) y las 37 historias de usuario de la aplicación (US01 a US31 y US39 a US44), definidas en la sección 2.4.1. Al cierre del sprint, el Product Owner aceptó 45 de las 55 historias comprometidas (197 de 236 Story Points); las otras diez quedaron con escenarios de aceptación pendientes y volvieron al Product Backlog para el Sprint 2 (sección 4.2.1.6).
+El Sprint 1 es el primer sprint de implementación. Se desarrolló entre el 27/09/2026 y el 09/10/2026 y cubre los tres productos digitales: el **landing page**, los **RESTful Web Services** (backend) y la **aplicación móvil Android**. Las historias incluidas son las ocho historias de usuario del épico EP10 (Landing Page), las diez historias técnicas del épico EP_TS (RESTful API) y las 37 historias de usuario de la aplicación (US01 a US31 y US39 a US44), definidas en la sección 2.4.1, además de tres spike stories (SS01, SS02 y SS04), cuya investigación se aplicó desde el inicio del sprint. Al cierre del sprint, el Product Owner aceptó 48 de los 58 elementos comprometidos (206 de 245 Story Points); las otras diez historias quedaron con escenarios de aceptación pendientes y volvieron al Product Backlog para el Sprint 2 (sección 4.2.1.6).
 
 <p class="caption"><strong>Tabla 231</strong><br><em>Datos de la reunión de Sprint Planning 1</em></p>
 
@@ -364,11 +364,11 @@ El Sprint 1 es el primer sprint de implementación. Se desarrolló entre el 27/0
   </tr>
   <tr>
     <td colspan="2">Sprint 1 Velocity</td>
-    <td colspan="2">236 Story Points</td>
+    <td colspan="2">245 Story Points</td>
   </tr>
   <tr>
     <td colspan="2">Sum of Story Points</td>
-    <td colspan="2">236 Story Points (17 del landing page, 62 del backend y 157 de la aplicación móvil)</td>
+    <td colspan="2">245 Story Points (17 del landing page, 62 del backend, 157 de la aplicación móvil y 9 de las spike stories)</td>
   </tr>
 </table>
 
@@ -396,6 +396,9 @@ Historias incluidas en el Sprint 1:
 | EP_TS | TS08 | Sincronización de registros offline | 8 |
 | EP_TS | TS09 | Servicios de asistencia con IA | 8 |
 | EP_TS | TS10 | Servicios de agenda y respuesta previa a la consulta | 5 |
+| EP_SS | SS01 | Investigación de tecnologías para el reconocimiento de alimentos | 3 |
+| EP_SS | SS02 | Investigación de Open Food Facts y USDA para el catálogo de alimentos | 3 |
+| EP_SS | SS04 | Investigación de los controles de uso de la IA generativa | 3 |
 | EP01 | US01 | Vinculación mediante invitación QR | 5 |
 | EP01 | US02 | Otorgamiento de consentimiento para compartir información | 3 |
 | EP01 | US03 | Revocación del consentimiento | 2 |
@@ -433,7 +436,7 @@ Historias incluidas en el Sprint 1:
 | EP11 | US42 | Resumen semanal, ideas de comidas y preguntas sugeridas con IA | 8 |
 | EP08 | US43 | Preferencias de la cuenta: idioma y recordatorios | 3 |
 | EP02 | US44 | Alimentos locales del catálogo | 2 |
-| | | **Total** | **236** |
+| | | **Total** | **245** |
 
 #### 4.2.1.2. Aspect Leaders and Collaborators
 
@@ -993,7 +996,7 @@ En el Sprint 1 se publicó el landing page, se desplegó el backend completo y s
 
 Tres elementos del landing page quedan pendientes de conectar con productos que aún no se publican: el enlace «Iniciar sesión» apunta a un marcador interno hasta que exista la dirección de inicio de sesión de la aplicación, las diapositivas de video del carrusel se activan al configurar el identificador de YouTube de cada video, y el formulario de contacto valida los datos y muestra la confirmación en el navegador sin enviarlos a un servidor.
 
-En la revisión del sprint, el Product Owner aceptó 45 de las 55 historias. Las diez restantes tenían implementada la mayor parte de su alcance, pero no cumplían todos sus escenarios de aceptación, por lo que volvieron al Product Backlog y se incluyeron en el Sprint 2 (sección 4.2.2.1):
+En la revisión del sprint, el Product Owner aceptó 48 de los 58 elementos del sprint, entre ellos las tres spike stories. Las diez historias restantes tenían implementada la mayor parte de su alcance, pero no cumplían todos sus escenarios de aceptación, por lo que volvieron al Product Backlog y se incluyeron en el Sprint 2 (sección 4.2.2.1):
 
 - **US11 y TS05:** falta la sugerencia de respuesta a «¿Esta comida estaba en tu plan?» (escenario «Sugerencia de respuesta» y «Sugerencia de adherencia»).
 - **US14:** el cumplimiento del día se evaluaba con la fecha UTC y no con el calendario del paciente, de modo que un registro hecho de noche en Lima podía contarse en el día siguiente.
@@ -1606,8 +1609,6 @@ Aplicación móvil (`healthify-android-app`):
 
 ![Contribuyentes de la aplicación móvil](../assets/img/chapter4/sprint1/gh-android-contributors.png)
 
-<div style="page-break-after: always"></div>
-
 ### 4.2.2. Sprint 2
 
 #### 4.2.2.1. Sprint Planning 2
@@ -1645,7 +1646,7 @@ El Sprint 2 se desarrolló entre el 10/10/2026 y el 04/11/2026. Abarca cuatro pr
   </tr>
   <tr>
     <td colspan="2">Sprint 1 Review Summary</td>
-    <td colspan="2">Se publicó el landing page en https://landing.healthify.lat, se desplegó el backend con sus seis bounded contexts en https://platform.healthify.lat y se generó la versión 1.0 de la app Android. El Product Owner aceptó 45 de las 55 historias (197 de 236 Story Points). Las diez restantes quedaron con escenarios pendientes: la sugerencia de respuesta al registrar una comida (US11, TS05), la evaluación del día con el calendario del paciente (US14), la descarga de datos (US18, TS07), el cierre de derivaciones en la app (US19), la recuperación de contraseña (US29, TS01), los testimonios (US32) y el enlace de descarga de la app (US36).</td>
+    <td colspan="2">Se publicó el landing page en https://landing.healthify.lat, se desplegó el backend con sus seis bounded contexts en https://platform.healthify.lat y se generó la versión 1.0 de la app Android. El Product Owner aceptó 48 de los 58 elementos (206 de 245 Story Points), entre ellos las tres spike stories. Las diez restantes quedaron con escenarios pendientes: la sugerencia de respuesta al registrar una comida (US11, TS05), la evaluación del día con el calendario del paciente (US14), la descarga de datos (US18, TS07), el cierre de derivaciones en la app (US19), la recuperación de contraseña (US29, TS01), los testimonios (US32) y el enlace de descarga de la app (US36).</td>
   </tr>
   <tr>
     <td colspan="2">Sprint 1 Retrospective Summary</td>
@@ -1668,7 +1669,7 @@ El Sprint 2 se desarrolló entre el 10/10/2026 y el 04/11/2026. Abarca cuatro pr
   </tr>
 </table>
 
-La velocidad baja de 236 a 106 Story Points porque el Sprint 1 comprometió más de lo que el equipo pudo cerrar (197 puntos aceptados) y porque la app Flutter parte de cero. Historias incluidas en el Sprint 2:
+La velocidad baja de 245 a 106 Story Points porque el Sprint 1 comprometió más de lo que el equipo pudo cerrar (206 puntos aceptados) y porque la app Flutter parte de cero. Historias incluidas en el Sprint 2:
 
 <p class="caption"><strong>Tabla 257</strong><br><em>Historias de usuario incluidas en el Sprint 2</em></p>
 
@@ -1936,7 +1937,7 @@ El trabajo siguió GitFlow como en el Sprint 1: cada bloque se hizo en una rama 
 |---|---|:---:|---|
 | Web Services | `healthify-platform` | 14 (#10 a #23) | `v1.1.0`, `v1.1.1`, `v1.2.0`, `v1.3.0`, `v1.4.0`, `v1.5.0`, `v1.6.0` |
 | Landing Page | `healthify-website` | 6 (#9 a #14) | `v2.0.0`, `v2.1.0`, `v2.2.0` |
-| Mobile Application (Android) | `healthify-android-app` | 29 (#7 a #35; #29 se cerró sin integrar) | `v1.4.0` a `v2.1.0` (11 versiones) |
+| Mobile Application (Android) | `healthify-android-app` | 29 (#7 a #35; #29 se cerró sin integrar) | `v1.1.0` a `v2.1.0` (14 versiones) |
 | Mobile Application (Flutter) | `healthify-flutter-app` | 22 (#1 a #22) | `v1.0.0`, `v1.1.0`, `v1.2.0`, `v1.3.0`, `v1.3.1` |
 
 <p class="caption"><strong>Figura 181</strong><br><em>Captura de GitHub: pull requests del backend</em></p>
@@ -2559,7 +2560,7 @@ La consulta paso a paso, con las cuatro pantallas de la consulta guiada.
 
 ![La consulta paso a paso](../assets/img/chapter4/sprint2/landing-v10-steps.png)
 
-Prueba social con un testimonio de nutricionista y uno de paciente, que aparecen como mensajes al llegar a la sección (US32). Los dos textos son un borrador pendiente de confirmar con sus autoras, como indica el README del repositorio.
+Prueba social con un testimonio de nutricionista y uno de paciente, que aparecen como mensajes al llegar a la sección (US32). Las autoras confirmaron los dos textos.
 
 <p class="caption"><strong>Figura 189</strong><br><em>Captura del landing page V10: testimonios</em></p>
 
