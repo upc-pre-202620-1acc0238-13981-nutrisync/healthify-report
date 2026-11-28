@@ -3633,7 +3633,7 @@ Entre la entrevista de descubrimiento y la validación cambió la forma en que L
 **UX Heuristics & Principles Evaluation**
 **Usability · Inclusive Design · Information Architecture**
 
-<p class="caption"><strong>Tabla 306</strong><br><em>Datos generales de la evaluación heurística</em></p>
+<p class="caption"><strong>Tabla 309</strong><br><em>Datos generales de la evaluación heurística</em></p>
 
 | | |
 | --- | --- |
@@ -3646,7 +3646,7 @@ Entre la entrevista de descubrimiento y la validación cambió la forma en que L
 
 **SITE o APP A EVALUAR:**
 
-Healthify: Landing Page y aplicación móvil (perfiles nutricionista y paciente).
+Healthify: Landing Page, app Flutter 1.1.0 (nutricionista) y app Android nativa 1.8.0 (paciente).
 
 **TAREAS A EVALUAR:**
 
@@ -3677,7 +3677,7 @@ No están incluidas en esta versión de la evaluación las siguientes tareas:
 
 Los errores serán puntuados tomando en cuenta la siguiente escala de severidad:
 
-<p class="caption"><strong>Tabla 307</strong><br><em>Escala de severidad de la evaluación heurística</em></p>
+<p class="caption"><strong>Tabla 310</strong><br><em>Escala de severidad de la evaluación heurística</em></p>
 
 | Nivel | Descripción |
 | --- | --- |
@@ -3688,23 +3688,22 @@ Los errores serán puntuados tomando en cuenta la siguiente escala de severidad:
 
 **TABLA RESUMEN:**
 
-<p class="caption"><strong>Tabla 308</strong><br><em>Resumen de los problemas identificados en la evaluación heurística</em></p>
+<p class="caption"><strong>Tabla 311</strong><br><em>Resumen de los problemas identificados en la evaluación heurística</em></p>
 
-| # | Problema | Escala de severidad | Heurística/Principio violada(o) |
-| --- | --- | --- | --- |
-| 1 | La tendencia de peso muestra valores distintos al paciente y al nutricionista | 3 | Usability: Consistencia y estándares |
-| 2 | La opción para registrar una comida no está disponible desde Inicio | 2 | Information Architecture: Is it findable? |
-| 3 | La pestaña "Progreso" no se asocia con el registro del peso | 2 | Information Architecture: Is it findable? |
-| 4 | "Iniciar consulta" solo aparece en la pestaña Resumen de la ficha del paciente | 2 | Information Architecture: Is it findable? |
-| 5 | El nutricionista no sabe cómo interpretar las comidas "Por confirmar" | 2 | Usability: Coincidencia entre el sistema y el mundo real |
-| 6 | El texto secundario de la tendencia de peso es pequeño y difícil de leer | 2 | Inclusive Design: Proporciona experiencias comparables |
-| 7 | El Landing Page no informa si Healthify tiene costo | 2 | Information Architecture: Is it findable? |
-| 8 | La invitación QR solo puede mostrarse en pantalla y no compartirse | 2 | Usability: Flexibilidad y eficiencia de uso |
-| 9 | La aplicación solo se ofrece para Android | 2 | Inclusive Design: Ofrece opciones |
-| 10 | La pestaña Seguimiento concentra mucha información en una sola vista | 1 | Usability: Diseño estético y minimalista |
-| 11 | No se explica al nutricionista por qué no puede ver la foto del plato | 1 | Usability: Ayuda y documentación |
+| # | Problema | Escala de severidad | Heurística/Principio violada(o) | Estado | Aplicación y versión | Verificación con usuarios |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | La tendencia de peso muestra valores distintos al paciente y al nutricionista | 3 | Usability: Consistencia y estándares | Implementado | App Android 2.0.0 | Implementado, sin verificar con usuarios debido a tiempo |
+| 2 | La opción para registrar una comida no está disponible desde Inicio | 2 | Information Architecture: Is it findable? | Implementado | App Android 2.0.0 | Implementado, sin verificar con usuarios debido a tiempo |
+| 3 | La pestaña "Progreso" no se asocia con el registro del peso | 2 | Information Architecture: Is it findable? | Implementado | App Android 2.0.0 | Implementado, sin verificar con usuarios debido a tiempo |
+| 4 | "Nueva consulta" solo aparece en la pestaña Resumen de la ficha del paciente | 2 | Information Architecture: Is it findable? | Implementado | App Flutter 1.2.0 y app Android 2.0.0 | Implementado, sin verificar con usuarios debido a tiempo |
+| 5 | El nutricionista no sabe cómo interpretar las comidas "Por confirmar" | 2 | Usability: Coincidencia entre el sistema y el mundo real | Implementado | App Android 2.0.0 y app Flutter 1.2.0 | Implementado, sin verificar con usuarios debido a tiempo |
+| 6 | El texto secundario de la tendencia de peso es pequeño y difícil de leer | 2 | Inclusive Design: Proporciona experiencias comparables | Implementado | App Android 2.0.0 | Implementado, sin verificar con usuarios debido a tiempo |
+| 7 | El Landing Page no informa si Healthify tiene costo | 2 | Information Architecture: Is it findable? | Implementado | Landing Page 3.0.0 | Implementado, sin verificar con usuarios debido a tiempo |
+| 8 | La invitación QR solo puede mostrarse en pantalla y no compartirse | 2 | Usability: Flexibilidad y eficiencia de uso | Implementado | App Flutter 1.4.0 y app Android 2.2.0 | Implementado, sin verificar con usuarios debido a tiempo |
+| 9 | La aplicación solo se ofrece para Android | 2 | Inclusive Design: Ofrece opciones | Pendiente (app iOS); compatibilidad informada | Landing Page 3.0.0 | Sin verificar con usuarios debido a tiempo (la app iOS sigue pendiente) |
+| 10 | La pestaña Seguimiento concentra mucha información en una sola vista | 1 | Usability: Diseño estético y minimalista | Implementado | App Flutter 1.4.0 y app Android 2.2.0 | Implementado, sin verificar con usuarios debido a tiempo |
 
-<div style="page-break-after: always"></div>
+La columna «Estado» indica si el cambio ya está en la versión publicada de cada aplicación, y la columna «Verificación con usuarios» indica si ese cambio se volvió a probar con los entrevistados. Por falta de tiempo, ninguna de las soluciones se ha vuelto a probar con usuarios: las capturas de cada problema muestran el cambio implementado, no un resultado de validación. Esa comprobación queda para el piloto recomendado en las conclusiones.
 
 **DESCRIPCIÓN DE PROBLEMAS:**
 
@@ -3716,9 +3715,9 @@ Heurística violada: Usability - Consistencia y estándares
 
 Problema:
 
-Para el mismo paciente, cada pantalla calcula la tendencia de peso de forma distinta. En Tu tendencia, el paciente lee "Resumen: bajó 2.8 kg en 4 semanas", escrito en letra pequeña debajo de la gráfica. En la pestaña Seguimiento, la nutricionista ve una tendencia de −1.8 kg/sem, y el resumen con IA de esa misma pestaña habla de un cambio de −1.4 kg con una pendiente de −1.9 kg por semana. La paciente entrevistada no supo cuánto había bajado realmente, y la nutricionista no tendría claro qué valor comentar en consulta, lo que afecta la confianza en el dato central del progreso.
+Para el mismo paciente, cada pantalla calcula la tendencia de peso de forma distinta. En Tu tendencia, el paciente lee "Resumen: bajó 2,8 kg en 4 semanas", escrito en letra pequeña debajo de la gráfica. En la pestaña Seguimiento, la nutricionista ve una tendencia de −1,8 kg/sem, y el resumen con IA de esa misma pestaña habla de un cambio de −1,4 kg con una pendiente de −1,9 kg por semana. La paciente entrevistada no supo cuánto había bajado realmente, y la nutricionista no tendría claro qué valor comentar en consulta, lo que afecta la confianza en el dato central del progreso.
 
-<p class="caption"><strong>Figura 222</strong><br><em>Problema #1: valores distintos de tendencia de peso en las vistas del paciente y del nutricionista</em></p>
+<p class="caption"><strong>Figura 224</strong><br><em>Problema #1: valores distintos de tendencia de peso en las vistas del paciente y del nutricionista</em></p>
 
 ![Problema 1](../assets/img/chapter4/heuristics/problema1.png)
 
@@ -3728,9 +3727,9 @@ Generar el texto del resumen a partir del mismo cálculo que alimenta la gráfic
 
 Solución:
 
-El resumen de la tendencia ahora se genera a partir del mismo cálculo que alimenta la gráfica y el expediente, y se muestra como texto principal de la tarjeta en lenguaje simple, por ejemplo "En las últimas 4 semanas, tu promedio subió 0.6 kg". En Mi expediente, el indicador Mi tendencia (+0.2 kg/sem en las últimas 4 semanas) es coherente con ese resumen y con la dirección de la gráfica, por lo que el paciente y la nutricionista leen el mismo dato.
+El resumen de la tendencia ahora se genera a partir del mismo cálculo que alimenta la gráfica y el expediente, y se muestra como texto principal de la tarjeta en lenguaje simple, por ejemplo "En las últimas 4 semanas, tu promedio subió 0,6 kg". En Mi expediente, el indicador Mi tendencia (+0,2 kg/sem en las últimas 4 semanas) es coherente con ese resumen y con la dirección de la gráfica, por lo que el paciente y la nutricionista leen el mismo dato.
 
-<p class="caption"><strong>Figura 223</strong><br><em>Solución al problema #1: resumen de la tendencia coherente con la gráfica y el expediente</em></p>
+<p class="caption"><strong>Figura 225</strong><br><em>Solución al problema #1: resumen de la tendencia coherente con la gráfica y el expediente</em></p>
 
 ![Solución 1](../assets/img/chapter4/heuristics/solucion1.png)
 
@@ -3744,7 +3743,7 @@ Problema:
 
 La acción más frecuente del paciente, registrar una comida, solo aparece con texto en la pestaña Diario, mediante el botón "Registrar comida". En la pantalla de Inicio, donde se muestran sus metas del día, la única opción es un ícono de cámara sin etiqueta en la barra inferior, que la paciente no reconoció como la forma de registrar. Por eso tardó en encontrar cómo hacerlo.
 
-<p class="caption"><strong>Figura 224</strong><br><em>Problema #2: ícono de registro sin etiqueta en Inicio y botón con texto solo en Diario</em></p>
+<p class="caption"><strong>Figura 226</strong><br><em>Problema #2: ícono de registro sin etiqueta en Inicio y botón con texto solo en Diario</em></p>
 
 ![Problema 2](../assets/img/chapter4/heuristics/problema2.png)
 
@@ -3756,7 +3755,7 @@ Solución:
 
 La barra de navegación inferior ahora muestra el botón central con la etiqueta "Registrar". Así, la acción para registrar una comida queda visible e identificable desde Inicio y desde todas las pestañas principales.
 
-<p class="caption"><strong>Figura 225</strong><br><em>Solución al problema #2: botón «Registrar» con etiqueta en la barra inferior</em></p>
+<p class="caption"><strong>Figura 227</strong><br><em>Solución al problema #2: botón «Registrar» con etiqueta en la barra inferior</em></p>
 
 ![Solución 2](../assets/img/chapter4/heuristics/solucion2.png)
 
@@ -3770,7 +3769,7 @@ Problema:
 
 Para registrar su peso, la paciente buscó primero en Expediente y necesitó ayuda para llegar a "Registrar autopesaje", dentro de la pestaña Progreso. La etiqueta "Progreso" no comunica que en esa pestaña se registra el peso, solo que se consulta.
 
-<p class="caption"><strong>Figura 226</strong><br><em>Problema #3: pestaña «Progreso» para registrar el autopesaje</em></p>
+<p class="caption"><strong>Figura 228</strong><br><em>Problema #3: pestaña «Progreso» para registrar el autopesaje</em></p>
 
 ![Problema 3](../assets/img/chapter4/heuristics/problema3.png)
 
@@ -3782,11 +3781,11 @@ Solución:
 
 La pestaña "Progreso" pasó a llamarse "Peso", y el botón de esa pantalla ahora dice "Registrar mi peso". La paciente puede asociar directamente la pestaña con la tarea de registrar su peso, y no solo con consultarlo.
 
-<p class="caption"><strong>Figura 227</strong><br><em>Solución al problema #3: pestaña «Peso» y botón «Registrar mi peso»</em></p>
+<p class="caption"><strong>Figura 229</strong><br><em>Solución al problema #3: pestaña «Peso» y botón «Registrar mi peso»</em></p>
 
 ![Solución 3](../assets/img/chapter4/heuristics/solucion3.png)
 
-**PROBLEMA #4: "Iniciar consulta" solo aparece en la pestaña Resumen de la ficha del paciente**
+**PROBLEMA #4: "Nueva consulta" solo aparece en la pestaña Resumen de la ficha del paciente**
 
 Severidad: 2
 
@@ -3794,21 +3793,21 @@ Heurística violada: Information Architecture - Is it findable?
 
 Problema:
 
-La nutricionista buscó la opción para iniciar la consulta en la pestaña Expediente, porque asoció la consulta con el historial clínico. El botón "Iniciar consulta" solo está al final de la pestaña Resumen, por lo que no lo encontró al primer intento. Es la acción que más usará en cada cita.
+La nutricionista buscó la opción para iniciar la consulta en la pestaña Historia, porque asoció la consulta con el historial clínico. El botón "Nueva consulta" solo está al final de la pestaña Resumen, por lo que no lo encontró al primer intento. Es la acción que más usará en cada cita.
 
-<p class="caption"><strong>Figura 228</strong><br><em>Problema #4: pestaña Expediente sin acceso para iniciar la consulta</em></p>
+<p class="caption"><strong>Figura 230</strong><br><em>Problema #4: pestaña Historia sin acceso para iniciar la consulta</em></p>
 
 ![Problema 4](../assets/img/chapter4/heuristics/problema4.png)
 
 Recomendación:
 
-Mostrar "Iniciar consulta" como botón fijo en la parte inferior de la ficha del paciente, visible desde cualquiera de sus pestañas (Resumen, Seguimiento, Expediente y Plan).
+Mostrar "Nueva consulta" como botón fijo en la parte inferior de la ficha del paciente, visible desde cualquiera de sus pestañas (Resumen, Seguimiento, Historia y Plan).
 
 Solución:
 
-La pestaña Expediente pasó a llamarse "Historia", y en ella se agregó el botón fijo "Nueva consulta" en la parte inferior de la pantalla. La nutricionista encuentra la acción justo donde la buscó, sin tener que volver a la pestaña Resumen.
+En la app Flutter 1.2.0, la pestaña Historia también muestra el botón fijo "Nueva consulta" en la parte inferior de la pantalla. La nutricionista encuentra la acción justo donde la buscó, sin tener que volver a la pestaña Resumen. La app Android 2.0.0 aplicó el mismo cambio en su pestaña Expediente.
 
-<p class="caption"><strong>Figura 229</strong><br><em>Solución al problema #4: pestaña Historia con el botón fijo «Nueva consulta»</em></p>
+<p class="caption"><strong>Figura 231</strong><br><em>Solución al problema #4: pestaña Historia con el botón fijo «Nueva consulta»</em></p>
 
 ![Solución 4](../assets/img/chapter4/heuristics/solucion4.png)
 
@@ -3822,7 +3821,7 @@ Problema:
 
 En la pestaña Seguimiento, algunas comidas aparecen con la etiqueta "Por confirmar". La nutricionista no supo si debía considerarlas en su evaluación, porque la vista no explica que aún no suman al cumplimiento del paciente.
 
-<p class="caption"><strong>Figura 230</strong><br><em>Problema #5: estados de las comidas sin explicación en la pestaña Seguimiento</em></p>
+<p class="caption"><strong>Figura 232</strong><br><em>Problema #5: estados de las comidas sin explicación en la pestaña Seguimiento</em></p>
 
 ![Problema 5](../assets/img/chapter4/heuristics/problema5.png)
 
@@ -3834,7 +3833,7 @@ Solución:
 
 La tarjeta Diario de hoy de la pestaña Seguimiento incluye ahora un texto de apoyo: «Por confirmar»: el paciente aún no confirmó la porción. No suma a su cumplimiento hasta que la confirme. Además, la etiqueta "Por confirmar" usa un color ámbar y un ícono de reloj que la distinguen de las comidas confirmadas.
 
-<p class="caption"><strong>Figura 231</strong><br><em>Solución al problema #5: explicación del estado «Por confirmar» en el Diario de hoy</em></p>
+<p class="caption"><strong>Figura 233</strong><br><em>Solución al problema #5: explicación del estado «Por confirmar» en el Diario de hoy</em></p>
 
 ![Solución 5](../assets/img/chapter4/heuristics/solucion5.png)
 
@@ -3848,7 +3847,7 @@ Problema:
 
 La paciente entrevistada comentó que le costó leer los textos pequeños debajo de la gráfica de tendencia y tuvo que acercar el teléfono. Ese texto contiene la explicación del cálculo y el aviso sobre los registros fuera de protocolo, por lo que quien tiene dificultades visuales pierde información relevante.
 
-<p class="caption"><strong>Figura 232</strong><br><em>Problema #6: texto secundario pequeño bajo la gráfica de tendencia</em></p>
+<p class="caption"><strong>Figura 234</strong><br><em>Problema #6: texto secundario pequeño bajo la gráfica de tendencia</em></p>
 
 ![Problema 6](../assets/img/chapter4/heuristics/problema6.png)
 
@@ -3860,7 +3859,7 @@ Solución:
 
 El dato más importante de la tendencia ya no depende del texto pequeño: el resumen se muestra como texto principal de la tarjeta, sobre la gráfica y con mayor tamaño. El texto secundario queda solo para la explicación del cálculo y el aviso de registros fuera de protocolo.
 
-<p class="caption"><strong>Figura 233</strong><br><em>Solución al problema #6: resumen de la tendencia como texto principal</em></p>
+<p class="caption"><strong>Figura 235</strong><br><em>Solución al problema #6: resumen de la tendencia como texto principal</em></p>
 
 ![Solución 6](../assets/img/chapter4/heuristics/solucion6.png)
 
@@ -3874,7 +3873,7 @@ Problema:
 
 Al revisar el Landing Page, la nutricionista indicó que lo primero que preguntaría antes de descargar la aplicación es si tiene costo, y no encontró esa información en ninguna sección.
 
-<p class="caption"><strong>Figura 234</strong><br><em>Problema #7: sección principal del Landing Page sin información de costo</em></p>
+<p class="caption"><strong>Figura 236</strong><br><em>Problema #7: sección principal del Landing Page sin información de costo</em></p>
 
 ![Problema 7](../assets/img/chapter4/heuristics/problema7.png)
 
@@ -3884,7 +3883,11 @@ Indicar de forma visible, cerca del botón "Descargar para Android" y en el CTA 
 
 Solución:
 
-No se modificó el Landing Page. En ningún punto del recorrido se solicita un pago, una suscripción ni datos de tarjeta, y la descarga para nutricionistas y pacientes es directa desde la sección principal, por lo que se sobreentiende que Healthify es de uso gratuito.
+Se agregó la información de costo al Landing Page. Debajo de los botones de descarga de la sección principal y del menú móvil ahora dice «Gratis para pacientes y nutricionistas», y el CTA final dice «Gratis». La página Nosotros suma la pregunta frecuente «¿Healthify tiene costo?», con su respuesta en español e inglés. El cambio se publicó en landing.healthify.lat con la versión 3.0.0 del landing.
+
+<p class="caption"><strong>Figura 237</strong><br><em>Solución al problema #7: pregunta frecuente sobre el costo en la página Nosotros</em></p>
+
+![Solución 7](../assets/img/chapter4/heuristics/solucion7.png)
 
 **PROBLEMA #8: La invitación QR solo puede mostrarse en pantalla y no compartirse**
 
@@ -3896,7 +3899,7 @@ Problema:
 
 La pantalla Invitar paciente solo permite mostrar el código QR para que el paciente lo escanee en consulta. La nutricionista señaló que a veces el paciente no tiene el celular disponible y no hay otra forma de hacerle llegar la invitación.
 
-<p class="caption"><strong>Figura 235</strong><br><em>Problema #8: invitación QR disponible solo para mostrarse en pantalla</em></p>
+<p class="caption"><strong>Figura 238</strong><br><em>Problema #8: invitación QR disponible solo para mostrarse en pantalla</em></p>
 
 ![Problema 8](../assets/img/chapter4/heuristics/problema8.png)
 
@@ -3908,7 +3911,7 @@ Solución:
 
 En el Sprint 3 (sección 4.2.3), debajo del código QR, la pantalla Invitar paciente pasó a mostrar un código para escribir a mano, con los botones Copiar y Compartir. Si el paciente no puede escanear en consulta, la nutricionista le envía ese código por WhatsApp o correo, y el paciente lo escribe en la hoja "Escribe tu código" de la pantalla de escaneo para vincularse. El código sigue venciendo en 24 horas y es de un solo uso.
 
-<p class="caption"><strong>Figura 236</strong><br><em>Solución al problema #8: código de invitación para compartir y escribir a mano</em></p>
+<p class="caption"><strong>Figura 239</strong><br><em>Solución al problema #8: código de invitación para compartir y escribir a mano</em></p>
 
 ![Solución 8](../assets/img/chapter4/heuristics/solucion8.png)
 
@@ -3922,7 +3925,7 @@ Problema:
 
 El Landing Page solo ofrece el botón "Descargar para Android". Los pacientes y nutricionistas que usan iPhone no tienen una forma de acceder al producto ni información sobre cuándo podrán hacerlo, lo que los excluye del seguimiento.
 
-<p class="caption"><strong>Figura 237</strong><br><em>Problema #9: descarga ofrecida solo para Android en el Landing Page</em></p>
+<p class="caption"><strong>Figura 240</strong><br><em>Problema #9: descarga ofrecida solo para Android en el Landing Page</em></p>
 
 ![Problema 9](../assets/img/chapter4/heuristics/problema9.png)
 
@@ -3932,7 +3935,11 @@ Mientras no exista una versión para iOS, indicarlo de forma explícita en el La
 
 Solución:
 
-La versión para iOS está planificada como parte de la hoja de ruta del producto, para una etapa posterior. En esta versión, Healthify se mantiene disponible solo para Android 7.0 o superior, que es la plataforma sobre la que se validó el producto con los usuarios.
+Queda pendiente. La versión para iOS sigue en la hoja de ruta del producto y no se agregó el formulario para avisar a los interesados. Lo que sí cambió es que el Landing Page ahora informa la compatibilidad debajo de cada botón de descarga: «Android 7.0 o superior · iOS: próximamente». Este cambio también se publicó con la versión 3.0.0.
+
+<p class="caption"><strong>Figura 241</strong><br><em>Solución parcial al problema #9: compatibilidad informada debajo de los botones de descarga</em></p>
+
+![Solución 9](../assets/img/chapter4/heuristics/solucion9.png)
 
 **PROBLEMA #10: La pestaña Seguimiento concentra mucha información en una sola vista**
 
@@ -3944,7 +3951,7 @@ Problema:
 
 La pestaña Seguimiento reúne el cumplimiento semanal, la tendencia de peso, el registro de comidas, el resumen con IA, el diario de hoy y la última medición clínica. La nutricionista indicó que en un celular pequeño tendría que desplazarse bastante para revisar todo.
 
-<p class="caption"><strong>Figura 238</strong><br><em>Problema #10: cantidad de bloques de información en la pestaña Seguimiento</em></p>
+<p class="caption"><strong>Figura 242</strong><br><em>Problema #10: cantidad de bloques de información en la pestaña Seguimiento</em></p>
 
 ![Problema 10](../assets/img/chapter4/heuristics/problema10.png)
 
@@ -3956,7 +3963,7 @@ Solución:
 
 Desde el Sprint 3 (sección 4.2.3), la pestaña Seguimiento muestra arriba los indicadores clave de la semana: el cumplimiento por día y tres tarjetas con la tendencia de peso, los días con registro y la última medición clínica. El resumen con IA y el Diario de hoy pasaron a ser secciones colapsables, y la nutricionista las abre solo cuando necesita el detalle. Así se desplaza menos en un celular pequeño.
 
-<p class="caption"><strong>Figura 239</strong><br><em>Solución al problema #10: indicadores clave arriba y secciones colapsables en Seguimiento</em></p>
+<p class="caption"><strong>Figura 243</strong><br><em>Solución al problema #10: indicadores clave arriba y secciones colapsables en Seguimiento</em></p>
 
 ![Solución 10](../assets/img/chapter4/heuristics/solucion10.png)
 
