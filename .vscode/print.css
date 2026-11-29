@@ -21,3 +21,103 @@ body:has(.landscape) td:nth-child(2) { width: 52%; }
 .tabla-ancha th:nth-child(4), .tabla-ancha td:nth-child(4) { width: 30%; }
 .tabla-ancha code { overflow-wrap: anywhere; word-break: break-word; white-space: normal; }
 .tabla-ancha tr { break-inside: avoid; page-break-inside: avoid; }
+
+/* Contraste del codigo y los enlaces.
+   Markdown PDF pinta el codigo en linea en un tono arena claro (#C9AE75) que no se lee impreso.
+   !important hace falta porque la hoja de la extension se carga despues de esta. */
+:not(pre):not(.hljs) > code, td code, li code, p code {
+  color: #1f2328 !important;
+  background: #eef1f4 !important;
+  padding: 0 3px;
+  border-radius: 3px;
+}
+pre, pre.hljs, pre code, pre code.hljs {
+  color: #1f2328 !important;
+  background: #f6f8fa !important;
+}
+pre { border: 1px solid #d0d7de; }
+a, a code { color: #0b57d0 !important; }
+
+/* Diagramas de clases y de base de datos del capitulo 2: pueden ocupar casi toda la hoja.
+   Los mas anchos vienen girados 90 grados desde tools/render_diagrams.py. */
+img[src*="/artifacts/class/"], img[src*="/artifacts/database/"] { max-height: 215mm; }
+
+/* Hojas especiales. Chromium cambia el tamano de la hoja con "page" aunque el resto del PDF
+   sea A4 vertical; al entrar y salir de cada bloque empieza una hoja nueva. */
+@page apaisada { size: A4 landscape; }
+.hoja-horizontal { page: apaisada; break-before: page; }
+.hoja-horizontal h1, .hoja-horizontal h2, .hoja-horizontal h3, .hoja-horizontal h4,
+.hoja-horizontal h5, .hoja-horizontal h6, .hoja-horizontal p { margin: 0.25em 0 !important; }
+/* La hoja horizontal ocupa toda la hoja util (21 cm menos los margenes de Markdown PDF:
+   0,5 cm arriba y 1,2 cm abajo). El texto que presenta la figura va arriba y el diagrama toma
+   el alto que queda, asi el texto no se queda solo en una hoja vertical casi vacia. */
+.hoja-horizontal { display: flex; flex-direction: column; height: 188mm; overflow: hidden; }
+.hoja-horizontal > * { flex: 0 0 auto; }
+.hoja-horizontal > p:has(> img) { flex: 1 1 0; min-height: 0; margin: 0 !important; }
+.hoja-horizontal > p:has(> img) > img { width: 100%; height: 100%; max-height: none !important; object-fit: contain; }
+/* Hoja vertical completa: los diagramas altos (ACL, REST y backend de algunos contextos) ocupan
+   una hoja A4 vertical entera. Igual que la horizontal: el texto arriba y el diagrama toma el alto
+   que queda (29,7 cm menos los margenes de Markdown PDF, 0,5 cm arriba y 1,2 cm abajo). */
+.hoja-vertical { break-before: page; break-after: page; display: flex; flex-direction: column; height: 274mm; overflow: hidden; }
+.hoja-vertical > * { flex: 0 0 auto; }
+.hoja-vertical h1, .hoja-vertical h2, .hoja-vertical h3, .hoja-vertical h4,
+.hoja-vertical h5, .hoja-vertical h6, .hoja-vertical p, .hoja-vertical ul { margin: 0.25em 0 !important; }
+.hoja-vertical > p:has(> img) { flex: 1 1 0; min-height: 0; margin: 0 !important; }
+.hoja-vertical > p:has(> img) > img { width: 100%; height: 100%; max-height: none !important; object-fit: contain; }
+.hoja-completa { break-inside: avoid; }
+.hoja-completa img { max-height: 238mm !important; }
+.student-outcome { page: horizontal; }
+.student-outcome table { width: 100%; font-size: 9px; line-height: 1.4; }
+.student-outcome td:first-child { width: 14%; }
+.student-outcome td:nth-child(2) { width: 52%; }
+
+/* Informe unico (tools/build_md.py): indice con puntos guia y marcas para ubicar los titulos. */
+ul:has(.toc-line) { list-style: none; }
+.toc-line { display: flex; align-items: baseline; color: #1f2328 !important; text-decoration: none; }
+.toc-text { flex: 0 1 auto; }
+.toc-fill { flex: 1 1 auto; border-bottom: 1px dotted #8c959f; margin: 0 6px; min-width: 12px; }
+.toc-page { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+.pdf-marker { font-size: 1px; color: #fff; }
+.pdf-marker.oculta { visibility: hidden; }
+
+/* Nada puede ser mas ancho que la hoja. Si un enlace largo (como el de Miro) o una tabla con
+   nombres de clase largos se sale del margen, Chromium achica TODO el documento para que
+   entre, y la letra y las figuras quedan a cerca de la mitad de su tamano. */
+a { overflow-wrap: anywhere; word-break: break-word; }
+table { max-width: 100%; }
+th, td { overflow-wrap: break-word; }
+td code, th code { white-space: normal !important; overflow-wrap: anywhere; word-break: break-word; }
+
+/* Tamano de letra del informe: 12 px (9 pt) en la portada y 9 px (6,75 pt) desde el registro
+   de versiones (tools/build_md.py abre ahi el bloque .texto-9). Markdown PDF usa 14 px. */
+body { font-size: 12px !important; line-height: 1.5 !important; }
+.texto-9 { font-size: 9px; }
+
+/* Una etiqueta como "Domain:" o "Component:" queda en la misma hoja que su figura. */
+/* Solo el texto: si la regla alcanzara tambien a las imagenes, cada figura quedaria pegada al
+   pie de la siguiente y una serie de capturas seguidas no se podria partir entre hojas. */
+p:not(:has(> img)):has(+ p.caption), p:not(:has(> img)):has(+ div > p.caption:first-child) { break-after: avoid; page-break-after: avoid; }
+
+/* Los bloques de codigo (ejemplos de peticiones) siguen el tamano del texto: Markdown PDF les
+   fija un tamano propio que no hereda el 9 px. */
+.texto-9 pre, .texto-9 pre code, .texto-9 pre code.hljs { font-size: 9px !important; line-height: 1.4 !important; }
+.texto-9 pre { padding: 6px 10px !important; margin: 6px 0 10px !important; }
+.texto-9 code { font-size: 1em !important; }
+
+/* Capturas anchas del capitulo 4 (GitHub, landing page, Swagger, Trello, CI): con 90 mm de alto
+   entran dos por hoja junto con el parrafo que las presenta. */
+img[src*="/chapter4/sprint"][src*="/gh-"], img[src*="/chapter4/sprint"][src*="/landing-"],
+img[src*="/chapter4/sprint"][src*="/swagger-"], img[src*="/chapter4/sprint"][src*="/trello"],
+img[src*="/chapter4/sprint"][src*="/backend-"] { max-height: 90mm; }
+
+/* El diagrama de despliegue va despues de una lista larga: a 180 mm entra en la misma hoja. */
+.hoja-completa img[src*="DeploymentDiagram"] { max-height: 180mm !important; }
+
+/* Figuras altas que no entraban en la media hoja que dejaba el texto anterior y saltaban a la
+   siguiente. Con estos altos entran en la misma hoja. */
+img[src*="big-picture-fase3"], img[src*="big-picture-fase4"], img[src*="big-picture-fase5"] { max-height: 115mm; }
+img[src*="/domain-storytelling/"] { max-height: 120mm; }
+img[src*="/information-architecture/search-systems-"] { max-height: 120mm; }
+img[src*="01_Attend_Consultation_Userflow"] { max-height: 135mm; }
+img[src*="/prototyping/mobile.png"] { max-height: 100mm; }
+img[src*="/chapter4/heuristics/"] { max-height: 120mm; }

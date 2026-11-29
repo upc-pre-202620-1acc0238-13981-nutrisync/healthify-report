@@ -70,7 +70,7 @@
 | 2.2.0 | 10/10/2026 – 03/11/2026 | Rose Vergaray | Cap. 2: actualización de user stories y criterios de aceptación (invitación con vigencia, pesaje en ayunas, ajuste del plan entre consultas, expediente y evaluación) |
 | 2.3.0 | 10/10/2026 – 03/11/2026 | Angela Espinoza | Cap. 3: guía de estilo y tipografía del landing page V10, nuevas secciones del home y mock-ups y wireframes del landing en escritorio y móvil |
 | 2.4.0 | 10/10/2026 – 03/11/2026 | Joel Mora | Diagrama de despliegue actualizado con la app Flutter y Firebase App Distribution |
-| 2.5.0 | 10/10/2026 – 03/11/2026 | Olenka Del Aguila | Cap. 4: ajuste del Sprint 1 (45 de 55 historias aceptadas) y Sprint 2 con planning, backlog, evidencias de desarrollo, pruebas, ejecución, documentación de servicios, despliegue y colaboración (`feature/sprint-2`) |
+| 2.5.0 | 10/10/2026 – 03/11/2026 | Olenka Del Aguila | Cap. 4: ajuste del Sprint 1 (48 de 58 elementos aceptados, 206 de 245 Story Points) y Sprint 2 con planning, backlog, evidencias de desarrollo, pruebas, ejecución, documentación de servicios, despliegue y colaboración (`feature/sprint-2`) |
 | 2.6.0 | 03/11/2026 | Angel Villarreal | Repositorio de la app Flutter en el README; enlaces de Firebase App Distribution de las apps Android y Flutter en anexos (`feature/sprint-2`) |
 | 3.0.0 | 09/11/2026 | Angel Villarreal | AV2 Report |
 | 3.1.0 | 10/11/2026 – 23/11/2026 | Angela Espinoza / Angel Villarreal | Cap. 4: capturas de las soluciones a los problemas #8 y #10 de la evaluación heurística; espacio para el video de exposición del TB2 en anexos y para la captura de Insights del TB2 |
@@ -78,7 +78,8 @@
 | 3.3.0 | 23/11/2026 – 28/11/2026 | Rose Vergaray | Cap. 2: escenarios nuevos en US01, US04, US16, US20, US39 y TS10; columna Sprint del Product Backlog con el sprint en que se aceptó cada historia |
 | 3.4.0 | 23/11/2026 – 28/11/2026 | Angela Espinoza / Olenka Del Aguila / Angel Villarreal | Conclusiones y recomendaciones finales; acciones y conclusiones TB2 del student outcome; índice con el Sprint 3 |
 | 3.5.0 | 26/11/2026 | Angel Villarreal | Cap. 2: diagramas C4 de la sección 2.5.3 rehechos en un único workspace de Structurizr DSL (`docs/c4-diagrams/structurizr/workspace.dsl`): contexto sin ML Kit, push ni proveedor de identidad y con Gemini y SMTP; contenedores con la aplicación Android, su base de datos local y la aplicación Flutter; componentes separados por aplicación (Android y Flutter) y backend con los módulos Shared y ReadModels; despliegue como entorno `Production`; renumeración de figuras |
-| 4.0.0 | 28/12/2026 | Angel Villarreal | TB2 Report |
+| 3.6.0 | 27/11/2026 | Angel Villarreal | Correcciones del feedback del TB2: diagramas C4, de clases y de base de datos regenerados y legibles; criterios medibles, segmentos y citas APA en los capítulos 1 y 2; validación, evaluación heurística, evaluación del reconocimiento por foto y pruebas del backend actualizadas en el capítulo 4; conclusiones con escala de evidencia; informe completo en un solo archivo con `tools/build_md.py` y `tools/build_pdf.py` |
+| 4.0.0 | 28/11/2026 | Angel Villarreal | TB2 Report |
 
 <div style="page-break-after: always"></div>
 
@@ -86,7 +87,7 @@
 
 Repositorio del informe del proyecto en GitHub: [healthify-report](https://github.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-report) <br>
 Repositorio de la website: [healthify-website](https://github.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-website) <br>
-Repositorio de la webservices: [healthify-platform](https://github.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-platform)<br>
+Repositorio de los web services: [healthify-platform](https://github.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-platform)<br>
 Repositorio de la app en Android Studio: [healthify-android-app](https://github.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-android-app)<br>
 Repositorio de la app en Flutter: [healthify-flutter-app](https://github.com/upc-pre-202620-1acc0238-13981-nutrisync/healthify-flutter-app)<br>
 
@@ -125,7 +126,7 @@ TB2:<br>
 [CAPÍTULO I: INTRODUCCIÓN](report/11-chapter1-introduction.md)
 
 - [1.1. Startup Profile](report/11-chapter1-introduction.md#11-startup-profile)
-  - [1.1.1. Descripción del Startup](report/11-chapter1-introduction.md#111-descripción-del-startup)
+  - [1.1.1. Descripción de la startup](report/11-chapter1-introduction.md#111-descripción-de-la-startup)
   - [1.1.2. Perfiles de integrantes del equipo](report/11-chapter1-introduction.md#112-perfiles-de-integrantes-del-equipo)
 - [1.2. Solution Profile](report/11-chapter1-introduction.md#12-solution-profile)
   - [1.2.1. Antecedentes y problemática](report/11-chapter1-introduction.md#121-antecedentes-y-problemática)
@@ -286,6 +287,7 @@ TB2:<br>
   - [4.3.1. Diseño de Entrevistas](report/14-chapter4-product-implementation-and-validation.md#431-diseño-de-entrevistas)
   - [4.3.2. Registro de Entrevistas](report/14-chapter4-product-implementation-and-validation.md#432-registro-de-entrevistas)
   - [4.3.3. Evaluaciones según heurísticas](report/14-chapter4-product-implementation-and-validation.md#433-evaluaciones-según-heurísticas)
+  - [4.3.4. Evaluación del reconocimiento de alimentos](report/14-chapter4-product-implementation-and-validation.md#434-evaluación-del-reconocimiento-de-alimentos)
 
 [Conclusiones](report/27-conclusions.md)
 

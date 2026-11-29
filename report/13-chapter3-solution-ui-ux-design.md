@@ -19,7 +19,7 @@ Healthify comunica con un tono **sereno, claro y sin juicio**. Su propuesta es q
 
 El principal principio que sustenta el diseño es que **la IA sugiere y el profesional decide**. Por eso toda sugerencia automática se marca con una insignia de IA (`AiBadge`) y nunca se presenta como una orden. La guía se apoya además en los principios de **jerarquía visual** (una sola acción primaria por pantalla), **consistencia** (un mismo componente para un mismo propósito), **accesibilidad** (contraste de texto ≥ 4.5:1 y de elementos no textuales ≥ 3:1) y **feedback inmediato** (estados de carga, sin conexión y error en cada pantalla).
 
-Como base se adoptó **Material Design 3** y se adaptó a la marca: se conservan sus roles de color, escala tipográfica y componentes, pero se reemplazan los valores por los de Healthify. El resultado es el sistema de diseño «Healthify M3», publicado en la página *Mockup* del archivo de Figma del proyecto y reutilizado tal cual por el landing page y por la aplicación móvil.
+Como base se adoptó **Material Design 3** (Google, s.f.) y se adaptó a la marca: se conservan sus roles de color, escala tipográfica y componentes, pero se reemplazan los valores por los de Healthify. El resultado es el sistema de diseño «Healthify M3», publicado en la página *Mockup* del archivo de Figma del proyecto y reutilizado tal cual por el landing page y por la aplicación móvil.
 
 **Branding**
 
@@ -139,7 +139,7 @@ Las etiquetas de Healthify son **breves (una o dos palabras), en español neutro
 | Para pacientes | Ancla a «Lo que verá su paciente»: registro por foto, plan y peso como tendencia |
 | Nosotros | Historia, misión y visión, valores, equipo y preguntas frecuentes |
 | Contacto | Tipo de consulta, formulario y otros datos de contacto |
-| Descargar para Android | Acción principal: descarga de la app desde Firebase App Distribution (Android 7.0 o superior) |
+| Descargar | Acción principal con dos opciones: «Nutricionista», que descarga la app Flutter, y «Paciente», que descarga la app nativa, cada una desde su invitación de Firebase App Distribution (Android 7.0 o superior) |
 | ES / EN | Selector de idioma |
 
 **Aplicación del paciente**
@@ -281,7 +281,7 @@ La navegación se articula con un **encabezado fijo** sobre verde oscuro, con el
 - **Pasos de la consulta**: en escritorio se muestran en cuatro columnas; en móvil, como un carrusel horizontal con un indicador del paso 1 al 4.
 - **Pie de página** con las columnas Producto, Empresa, Legal (Términos y Aviso de privacidad) y Contacto, accesible desde cualquier página.
 - **Enlace «Saltar al contenido principal»** para usuarios de teclado y lectores de pantalla.
-- **Llamadas a la acción** consistentes: todos los botones «Descargar para Android» llevan al mismo enlace de descarga, y la frase «¿Te invitó tu nutricionista?» del héroe lleva a la sección del paciente.
+- **Llamadas a la acción** consistentes: los botones de descarga ofrecen siempre las dos opciones, «Nutricionista» y «Paciente», cada una con el mismo enlace en todo el sitio, y la frase «¿Te invitó tu nutricionista?» del héroe lleva a la sección del paciente.
 
 <p class="caption"><strong>Figura 115</strong><br><em>Barra de navegación del landing page de Healthify</em></p>
 
@@ -635,7 +635,7 @@ La aplicación Android de Healthify tiene dos roles, paciente y nutricionista, y
 | **Estimación propuesta** | El plato y el porcentaje de confianza ocupan la parte superior. La pregunta «¿Esta comida estaba en tu plan?» tiene dos opciones, «Sí» y «No»; si la IA cree que el plato encaja, deja marcado «Sí» y lo avisa, y el paciente puede cambiarlo. El botón principal «Sí, es correcto» está separado del enlace secundario «Ajustar gramos». |
 | **Tendencia de peso** | Pestaña «Peso», con el título «Tu tendencia». Arriba, la tarjeta «Tu semana» con la insignia «Resumen con IA»; debajo, el gráfico del promedio de los últimos autopesajes y el botón «Registrar mi peso» al pie. Muestra una tendencia y no el peso de un día, que es el principio del producto. |
 | **Bandeja** | Una lista de señales con un indicador de estado, el nombre del paciente, el tipo de señal y la fecha de recepción. Sin acciones en la lista: tocar una fila abre la señal. |
-| **Ficha del paciente** | Cuatro pestañas (Resumen, Seguimiento, Expediente y Plan). El resumen agrupa la identidad y el estado del plan, la próxima consulta, los datos base, dos indicadores y las acciones de gestión; el botón «Iniciar consulta» queda fijo al pie. |
+| **Ficha del paciente** | Cuatro pestañas (Resumen, Seguimiento, Historia y Plan). El resumen agrupa la identidad y el estado del plan, la próxima consulta, los datos base, dos indicadores y las acciones de gestión; el botón «Iniciar consulta» queda fijo al pie. |
 | **Diagnóstico con IA** | Paso 2 de 4 de la consulta guiada. La sugerencia de la IA va en una tarjeta con la insignia «Sugerencia de IA» y los botones «Usar sugerencia» y «Elegir otro»; el diagnóstico final lo elige el nutricionista. |
 
 **Principios y elementos de diseño.** *Shape*: tarjetas y botones con esquinas redondeadas del mismo radio. *Space*: margen de 16 dp y separación de 8 y 16 dp entre bloques, según la escala del sistema. *Direction*: lectura vertical, con la acción principal siempre al pie, en el área del pulgar. *Size*: el título de pantalla y las métricas tienen el mayor tamaño, y los botones principales miden 56 dp.
