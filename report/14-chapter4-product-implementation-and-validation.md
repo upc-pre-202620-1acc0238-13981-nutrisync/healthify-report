@@ -1561,7 +1561,7 @@ Durante el Sprint 1 se desplegaron el landing page y el backend, y se generó la
 *Máquina virtual y dominio.* Se desplegó siguiendo el procedimiento de la sección 4.1.4:
 
 1. Clonar el repositorio en la rama `main` en la máquina virtual de Oracle Cloud.
-2. Definir las variables de entorno sin guardarlas en el repositorio: `JWT_SECRET` (obligatoria, de al menos 32 caracteres), las credenciales de MySQL y `USDA_API_KEY`. Las funciones de IA quedan desactivadas por defecto (`Ai__Enabled`).
+2. Definir las variables de entorno sin guardarlas en el repositorio: `JWT_SECRET` (obligatoria, de al menos 32 caracteres), las credenciales de MySQL y `USDA_API_KEY`. La configuración deja las funciones de IA apagadas por defecto (`Ai:Enabled=false`); en el servidor se encienden con `Ai__Enabled=true` (sección 4.1.4).
 3. Ejecutar `docker compose up --build -d`.
 4. Apuntar el dominio `platform.healthify.lat` a la máquina virtual.
 5. Comprobar el servicio en `/swagger` y con la búsqueda anónima de alimentos, como se muestra en la sección 4.2.1.7.

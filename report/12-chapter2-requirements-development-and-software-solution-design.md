@@ -2962,7 +2962,7 @@ El Diagrama de Contexto (Nivel 1 del modelo C4) representa a Healthify como un s
 - **Patient:** Persona que registra sus comidas y peso entre consultas, y sigue el plan prescrito por su nutricionista. Usa la aplicación nativa.
 - **Practitioner:** Persona que realiza el acto clínico (evaluación, diagnóstico, prescripción) y revisa las señales de adherencia de sus pacientes. Puede usar la aplicación nativa o la aplicación Flutter.
 - **External Systems:**
-	- `Google Gemini API:` Modelo de IA generativa al que el servidor envía, a través del pipeline de IA del módulo compartido, la foto de la comida y los datos seudonimizados que necesitan el análisis de la foto, las ideas de comida, las sugerencias de diagnóstico y de plan, y los resúmenes semanales. Está apagado por defecto y depende del consentimiento del paciente; la foto se procesa en memoria y no se conserva.
+	- `Google Gemini API:` Modelo de IA generativa al que el servidor envía, a través del pipeline de IA del módulo compartido, la foto de la comida y los datos seudonimizados que necesitan el análisis de la foto, las ideas de comida, las sugerencias de diagnóstico y de plan, y los resúmenes semanales. La IA está apagada por defecto en la configuración del código (`Ai:Enabled=false`) y encendida en el servidor de producción (`Ai__Enabled=true`); aun encendida, solo procesa los datos de un paciente que dio su consentimiento para la IA. La foto se procesa en memoria y no se conserva.
 	- `Nutritional Data Providers:` Fuentes externas de catálogo nutricional (Open Food Facts, USDA FoodData Central) consultadas a través del Anticorruption Layer de Food Catalog.
 	- `SMTP Mail Server:` Servidor de correo por el que el backend envía los códigos de recuperación de contraseña y los recordatorios de consulta al paciente y al nutricionista.
 
@@ -3075,7 +3075,7 @@ Módulo transversal (`core`) usado por todos los Bounded Contexts. No contiene l
 
 <div class="hoja-horizontal">
 
-- **Monitoring & Adherence:** Gestiona el indicador de cumplimiento diario, el índice de constancia, el resumen semanal, las consultas programadas con su check-in previo y sus avisos, la agenda del nutricionista y las derivaciones.
+- **Monitoring & Adherence:** Gestiona el indicador de cumplimiento diario, el índice de consistencia, el resumen semanal, las consultas programadas con su check-in previo y sus avisos, la agenda del nutricionista y las derivaciones.
 
 <p class="caption"><strong>Figura 44</strong><br><em>Diagrama de componentes del bounded context Monitoring &amp; Adherence en la aplicación Android</em></p>
 
@@ -3416,7 +3416,7 @@ El Deployment Diagram (diagrama suplementario del modelo C4) muestra la distribu
    - **Docker Engine:** Entorno de contenedores orquestado con Docker Compose, con dos contenedores:
       - **healthify-api:** Imagen `mcr.microsoft.com/dotnet/aspnet:10.0` en el puerto 8080, que aloja el `Healthify Platform API` (ASP.NET Core 10) con su API REST `/api/v1` y Swagger.
       - **healthify-mysql:** Imagen `mysql:8.4` con el volumen persistente `healthify-mysql-data`, que aloja la base de datos `healthify`.
-- **Sistemas externos:** Google Gemini API (en Google Cloud; funciones de IA, apagadas por defecto), Open Food Facts y USDA FoodData Central (catálogos de alimentos) y un servidor SMTP (correo de recuperación de contraseña y recordatorios de consulta).
+- **Sistemas externos:** Google Gemini API (en Google Cloud; funciones de IA apagadas por defecto en la configuración, encendidas en producción y sujetas al consentimiento del paciente), Open Food Facts y USDA FoodData Central (catálogos de alimentos) y un servidor SMTP (correo de recuperación de contraseña y recordatorios de consulta).
 
 **Relaciones:**
 
