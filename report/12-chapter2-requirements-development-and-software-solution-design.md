@@ -610,9 +610,11 @@ Del análisis lingüístico surgieron además cinco expresiones que el equipo de
 |---|---|---|
 | `Weight` | Designa dos realidades con autoridad clínica distinta | `Clinical Measurement` o `Self Weigh In` |
 | `Food` | Confunde el ítem del catálogo con el evento de consumo | `Reference Food` o `Diary Entry` |
-| `Plan` del lado del paciente | El paciente nunca recibe el plan clínico completo | `Active Targets` |
+| `Plan` del lado del paciente | El paciente nunca recibe el plan clínico completo. En la interfaz en español sí se permite la palabra «plan» para nombrar las `Active Targets` (ver nota debajo de la tabla) | `Active Targets` |
 | `Compliance` sin granularidad | El día y el tratamiento son escalas distintas | `Daily Compliance` o `Treatment Adherence` |
 | `Cheat`, `Fail`, `Violation` | Vocabulario de castigo, contrario a las decisiones éticas del producto | `Off Plan Entry` |
+
+**Nota sobre la interfaz.** Las expresiones prohibidas rigen para el modelo, la documentación y el código, donde `Plan` es siempre el plan clínico versionado. En los textos en español de la app se permite la palabra «plan» del lado del paciente («Mi plan», «¿Esta comida estaba en tu plan?»), porque es la que usan los pacientes entrevistados. Esas pantallas muestran solo las `Active Targets` (metas, pautas y restricciones vigentes) y nunca el diagnóstico ni la base de cálculo.
 
 ## 2.4. Requirements Specification
 
@@ -2740,7 +2742,7 @@ Esta sección documenta el proceso de diseño estratégico (Evans, 2004; Vernon,
 
 ### 2.5.1. EventStorming
 
-Esta sección documenta la segunda sesión de EventStorming (Brandolini, 2021), realizada por el equipo en Miro con una duración aproximada de dos horas, orientada a alcanzar el mayor nivel de detalle posible sobre el dominio ya explorado. Mientras que la sesión de Big Picture se limitó a actores, eventos, políticas y algunos read models, esta sesión incorporó los elementos que permiten pasar del relato del negocio a un modelo accionable. Después de implementar el backend, el equipo actualizó el tablero para alinearlo con la versión 1.6.0 del código: cada comando, agregado, evento y política del tablero corresponde a un elemento del backend, y las reglas de negocio se derivan de los errores de dominio que validan los agregados.
+Esta sección documenta la segunda sesión de EventStorming (Brandolini, 2021), realizada por el equipo en Miro con una duración aproximada de dos horas, orientada a alcanzar el mayor nivel de detalle posible sobre el dominio ya explorado. Mientras que la sesión de Big Picture se limitó a actores, eventos, políticas y algunos read models, esta sesión incorporó los elementos que permiten pasar del relato del negocio a un modelo accionable. Después de implementar el backend, el equipo actualizó el tablero para alinearlo con la versión 1.6.0 del código: cada agregado y cada política del tablero corresponde a un elemento del backend, cada evento publicado por el backend tiene su nota, y las reglas de negocio se derivan de los errores de dominio que validan los agregados. Los únicos eventos sin contraparte en el código son los eventos implícitos que se explican más abajo.
 
 El trabajo consistió en recorrer la línea de tiempo del tablero anterior y, para cada evento de dominio, reconstruir hacia atrás la cadena completa que lo produce. Para cada hecho el equipo se preguntó qué intención humana o automática lo desencadenó, lo que dio origen a los comandos en notas azules; qué pieza del modelo es responsable de aceptarlo o rechazarlo, lo que dio origen a los agregados en notas amarillo intenso; qué regla protege ese agregado, lo que dio origen a las reglas de negocio en notas rosadas; y qué vista necesita alguien para tomar la siguiente decisión, lo que dio origen a los read models en notas verdes. Adicionalmente se marcaron en notas rosa claro los servicios externos, que en el tablero son cinco: el proveedor de autenticación, la API de Gemini, Open Food Facts y USDA Food Data Central como fuentes del catálogo, y el servidor SMTP que envía los códigos de recuperación de contraseña. El proveedor de autenticación se conserva en el tablero como registro de la sesión original, pero no se integró como un servicio de terceros: quedó resuelto dentro de `IAM` mediante hashing con BCrypt y emisión propia de tokens JWT. La estimación de porción tampoco se hace en el dispositivo, como se planteó en la sesión; la foto se envía al servidor, donde Gemini la analiza en memoria sin guardarla, y la cámara se reservó para leer el código QR de invitación. Los servicios externos de la solución son, por tanto, Open Food Facts, USDA Food Data Central, la API de Gemini y el servidor SMTP.
 
@@ -2775,7 +2777,7 @@ El modelo resultante quedó organizado en cuarenta y ocho subflujos distribuidos
 | `Food Catalog` | 1 | 6 | 11 | 7 | 4 |
 | **Total** | **24** | **89** | **188** | **96** | **44** |
 
-La tabla cuenta las notas del tablero, alineado con la versión 1.6.0 del backend. El código de la versión 2.0.2 tiene dos aggregate roots más que el tablero (sección 2.6): `MealPhotoAnalysis`, en `Intake & Body Response`, que el tablero no registra como agregado, y `FollowUpReminderLog`, en `Monitoring & Adherence`, que se agregó en el Sprint 3, después de alinear el tablero.
+La tabla cuenta las notas del tablero, alineado con la versión 1.6.0 del backend. Los 96 eventos del tablero son los 82 eventos de dominio que publica el backend más 14 eventos implícitos con los que el tablero cierra los comandos que cambian el estado de un agregado sin publicar un evento (convención descrita más arriba): 3 en `IAM`, 6 en `Nutritional Care`, 3 en `Intake & Body Response` y 2 en `Monitoring & Adherence`. Por eso el Context Map (sección 2.5.2) y las conclusiones hablan de 82 eventos implementados. El código de la versión 2.0.2 tiene dos aggregate roots más que el tablero (sección 2.6): `MealPhotoAnalysis`, en `Intake & Body Response`, que el tablero no registra como agregado, y `FollowUpReminderLog`, en `Monitoring & Adherence`, que se agregó en el Sprint 3, después de alinear el tablero.
 
 <p class="caption"><strong>Figura 22</strong><br><em>Detalle de un subflujo del Design Level EventStorming</em></p>
 
@@ -2826,7 +2828,7 @@ La sesión también descartó explícitamente siete contextos candidatos, decisi
 |---|---|
 | `Patient Record` | Es un read model compuesto que une tres contextos y se compone en el módulo `ReadModels` de la API; confundir una vista con un contexto es uno de los errores más frecuentes en DDD |
 | `Assessment` como contexto propio | Acoplamiento máximo con diagnóstico e intervención y ninguna ambigüedad lingüística en la frontera |
-| `Portion Estimation / AI` | Es una capacidad técnica, no un lenguaje distinto. En la implementación quedó como un módulo técnico de IA en `Shared`, desactivado por defecto, que los contextos invocan; `Intake & Body Response` lo usa para reconocer el plato |
+| `Portion Estimation / AI` | Es una capacidad técnica, no un lenguaje distinto. En la implementación quedó como un módulo técnico de IA en `Shared`, apagado por defecto en la configuración y encendido en producción, que los contextos invocan; `Intake & Body Response` lo usa para reconocer el plato |
 | `Target Calculation` | Es aritmética determinista con parámetros elegidos por un humano; son reglas del agregado `Nutrition Plan` |
 | `Notifications` | Infraestructura genérica frente a la cual el sistema es conformista |
 | `Scheduling` | Demasiado delgado; se absorbe como el agregado `Scheduled Follow Up` |
