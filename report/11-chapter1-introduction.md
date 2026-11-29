@@ -2,7 +2,7 @@
 
 ## 1.1. Startup Profile
 
-### 1.1.1. Descripción del Startup
+### 1.1.1. Descripción de la startup
 
 NutriSync es una startup tecnológica que busca resolver una falta de información concreta dentro del proceso de tratamiento nutricional: lo que sucede entre una consulta y la siguiente. El nutricionista ya cuenta con un lugar donde almacenar la evaluación, el diagnóstico y el plan de alimentación de su paciente. Sin embargo, no tiene una forma confiable de conocer qué comió realmente durante las semanas en que no hay contacto directo. Actualmente, esa información depende principalmente de lo que el paciente recuerda y decide contar en la siguiente cita, un registro que puede verse afectado por dos problemas: la omisión de ciertos alimentos que el paciente puede preferir no reportar y la estimación imprecisa de las porciones consumidas. 
 NutriSync nace para cerrar esa brecha sin sustituir el criterio profesional, y lo hace a través de su producto Healthify. 
@@ -10,8 +10,6 @@ NutriSync nace para cerrar esa brecha sin sustituir el criterio profesional, y l
 Nuestra misión es dar al nutricionista visibilidad real sobre cómo su paciente sigue el plan nutricional durante el periodo entre consultas, y darle al paciente una forma simple y práctica de registrar su alimentación diaria, manteniendo las decisiones clínicas exclusivamente en manos del profesional. 
 
 Nuestra visión es convertirnos en la startup de referencia para el seguimiento nutricional continuo en Latinoamérica, reconocida por ofrecer, a través de Healthify, información confiable sobre el seguimiento del plan nutricional al profesional de la salud y al paciente una experiencia de registro diario que no juzga y no exige detalles innecesarios.
-
-<div style="page-break-after: always"></div>
 
 ### 1.1.2. Perfiles de integrantes del equipo
 
@@ -24,8 +22,6 @@ Nuestra visión es convertirnos en la startup de referencia para el seguimiento 
 | <img src="../assets/img/chapter1/mora.jpeg" alt="Joel" width="113" height="150" style="width:113px;height:150px;object-fit:cover" /> | **Nombres y Apellidos:** Joel Fernando Mora Rivera<br> **Código:** U20241B227<br> **Carrera:** Ingeniería de Software<br> Soy una persona responsable, organizada y comprometida, con una actitud competitiva positiva que me impulsa a superar retos con constancia. Cuento con formación en C++, Python, Java y gestión de bases de datos relacionales y no relacionales, enfocándome en la innovación y optimización de procesos tecnológicos. Me apasiona el aprendizaje continuo y resolver desafíos técnicos que pongan a prueba mis habilidades. Además, priorizo el trabajo en equipo y la comunicación efectiva como motores fundamentales para alcanzar el éxito en cualquier proyecto. |
 | <img src="../assets/img/chapter1/vergaray.png" alt="Rose" width="113" height="150" style="width:113px;height:150px;object-fit:cover" /> | **Nombres y Apellidos:** Rose Almendra Vergaray Calderon<br> **Código:** U20241D159<br> **Carrera:** Ingeniería de Software<br> Soy una persona responsable, creativa y detallista, cualidades que me impulsan a dar lo mejor de mí en cada proyecto. Cuento con conocimientos en Python, HTML, Java y un nivel intermedio en C++, además de experiencia en el diseño y programación de páginas web y en el manejo de bases de datos relacionales y no relacionales. Me motiva el aprendizaje constante, la exploración de nuevas herramientas y el desarrollo de soluciones innovadoras. Además, considero que el trabajo en equipo y la comunicación son esenciales para alcanzar metas y crecer tanto en lo personal como en lo profesional. |
 | <img src="../assets/img/chapter1/villarreal.png" alt="Angel" width="113" height="150" style="width:113px;height:150px;object-fit:cover" /> |**Nombres y Apellidos:** Angel Martin Villarreal Bazan<br> **Código:** U202417857<br> **Carrera:** Ingeniería de Software<br>Soy una persona proactiva y dedicada, enfocada en la mejora continua y el cumplimiento de objetivos. Cuento con sólidos conocimientos en C++ y Java, además de una fuerte base en lógica de programación para resolver problemas complejos. Me motiva el aprendizaje constante de nuevas tecnologías y el desafío de proyectos innovadores. Gracias a mi capacidad de organización y liderazgo, logro optimizar procesos y fomentar un entorno de trabajo colaborativo y eficiente.|
-
-<div style="page-break-after: always"></div>
 
 ## 1.2. Solution Profile
 
@@ -49,7 +45,7 @@ Aplicamos la técnica de las 5W's y 2H's (Who, What, When, Where, Why, How, How 
 
 #### 1.2.2.1. Lean UX Problem Statements
 
-De acuerdo con el curso, se elabora un único Problem Statement para todo el proyecto, considerando ambos segmentos dentro del mismo enunciado.
+El equipo siguió el proceso Lean UX de Gothelf y Seiden (2021). De acuerdo con el curso, se elabora un único Problem Statement para todo el proyecto, considerando ambos segmentos dentro del mismo enunciado.
 <br>
 
 **Problem Statement**
@@ -60,9 +56,13 @@ La brecha que buscamos abordar frente a los productos y servicios utilizados act
 
 Nuestro producto, Healthify, busca abordar esta brecha mediante un vínculo digital entre el paciente y el nutricionista que facilite el registro cotidiano de la alimentación y el progreso del paciente durante el periodo entre consultas, y permita al profesional consultar esta información de manera organizada para apoyar el seguimiento, manteniendo las decisiones clínicas exclusivamente bajo su criterio.
 
-Nuestro enfoque inicial estará puesto en pacientes que se encuentran en tratamiento nutricional activo para bajar de peso y en nutricionistas de clínicas o centros de salud que realizan seguimiento a sus pacientes durante el periodo entre consultas.
+Nuestro enfoque inicial estará puesto en pacientes que se encuentran en tratamiento nutricional activo para bajar de peso y en nutricionistas de clínicas, centros de salud o consulta privada que realizan seguimiento a sus pacientes durante el periodo entre consultas.
 
-Sabremos que hemos tenido éxito cuando observemos que los pacientes mantienen un registro frecuente de su alimentación durante el periodo entre consultas, que los nutricionistas consultan la información registrada antes de la siguiente consulta y que utilizan los datos proporcionados por Healthify para sustentar sus decisiones de seguimiento y ajuste del tratamiento.
+Sabremos que hemos tenido éxito cuando, en un piloto de 14 días con pacientes y nutricionistas reales, se cumplan estos tres criterios:
+
+- **Registro frecuente:** al menos el 60 % de los pacientes registra una comida o más en el 70 % de los días del periodo.
+- **Consulta antes de la cita:** en al menos el 80 % de las consultas, el nutricionista abre el expediente del paciente en las 48 horas previas.
+- **Uso para decidir:** el nutricionista resuelve al menos el 70 % de los ítems de su bandeja de revisión en 7 días o menos.
 
 #### 1.2.2.2. Lean UX Assumptions
 
@@ -82,21 +82,21 @@ e) Creemos que como equipo contamos con las capacidades técnicas y organizativa
 
 ***Business Outcome Assumptions:***
 
-a) Creemos que Healthify estará teniendo éxito si logra mantener una tasa sostenida de retención de pacientes a lo largo de varios periodos entre consultas.
+a) Creemos que Healthify estará teniendo éxito si logra mantener una tasa sostenida de retención de pacientes durante el periodo entre consultas del piloto. Meta: en el piloto de 14 días, al menos el 60 % de los pacientes registra una comida o más en el 70 % de los días.
 
-b) Creemos que Healthify estará teniendo éxito si una proporción creciente de nutricionistas incorpora la plataforma de manera recurrente en el seguimiento de sus pacientes.
+b) Creemos que Healthify estará teniendo éxito si los nutricionistas incorporan la plataforma de manera recurrente en el seguimiento de sus pacientes. Meta: en al menos el 80 % de las consultas del piloto, el nutricionista abre el expediente del paciente en las 48 horas previas.
 
-c) Creemos que Healthify estará aportando valor si los nutricionistas utilizan de manera recurrente la información registrada en la plataforma como apoyo para el seguimiento y los ajustes del tratamiento.
+c) Creemos que Healthify estará aportando valor si los nutricionistas utilizan de manera recurrente la información registrada en la plataforma como apoyo para el seguimiento y los ajustes del tratamiento. Meta: el nutricionista resuelve al menos el 70 % de los ítems de su bandeja de revisión en 7 días o menos.
 
-d) Creemos que Healthify estará mostrando potencial de crecimiento si aumenta progresivamente la cantidad de pacientes y nutricionistas activos en la plataforma.
+d) Creemos que Healthify estará mostrando potencial de crecimiento si aumenta la cantidad de pacientes y nutricionistas activos en la plataforma. Meta: al cierre del piloto, al menos 5 nutricionistas y 25 pacientes activos, con 1 o más registros en los últimos 7 días.
 
 ---
 
 ***User Assumptions:***
 
-a) Creemos que uno de nuestros principales segmentos de usuario está conformado por pacientes adultos que se encuentran en tratamiento nutricional activo para bajar de peso y siguen un plan de alimentación indicado por un nutricionista.
+a) Creemos que nuestro primer segmento de usuario está conformado por nutricionistas que realizan seguimiento a pacientes en tratamiento nutricional para bajar de peso.
 
-b) Creemos que nuestro segundo segmento de usuario está conformado por nutricionistas que realizan seguimiento a pacientes en tratamiento nutricional para bajar de peso.
+b) Creemos que nuestro segundo segmento de usuario está conformado por pacientes adultos que se encuentran en tratamiento nutricional activo para bajar de peso y siguen un plan de alimentación indicado por un nutricionista.
 
 c) Creemos que el paciente utilizará Healthify principalmente durante el periodo entre consultas, como parte de su vida cotidiana, para registrar información relacionada con su alimentación y peso.
 
@@ -144,42 +144,66 @@ Se elabora un Hypothesis Statement por cada Feature Assumption, siguiendo la pla
 
 Creemos que el uso recurrente de Healthify por parte de los pacientes durante el periodo entre consultas se logrará si los pacientes en tratamiento nutricional activo para bajar de peso logran registrar su alimentación de manera sencilla y práctica, con una función que permita registrar las comidas mediante fotografías o de forma manual.
 
+- **Sabremos que es cierta si** en un piloto de 14 días, al menos el 60 % de los pacientes registra una comida o más en el 70 % de los días, y la mediana entre el análisis de la foto y la confirmación del registro es de 30 segundos o menos.
+- **La descartamos si** menos del 40 % de los pacientes registra en la mitad de los días.
+- **Fuente del dato:** eventos `MealLogged` y `DailyComplianceComputed`; el tiempo sale de la hora de creación del `MealPhotoAnalysis` y la hora de confirmación de la entrada del diario.
+
 **Hypothesis Statement 2**
 
 Creemos que la continuidad de uso de Healthify por parte de los pacientes a lo largo del tratamiento se logrará si los pacientes en tratamiento nutricional activo para bajar de peso logran conocer cómo evoluciona su peso y contar con una referencia de su progreso, con una función que permita registrar el peso y visualizar su evolución a lo largo del tiempo.
+
+- **Sabremos que es cierta si** al menos el 60 % de los pacientes registra dos o más autopesajes válidos en 14 días y sigue registrando comidas en la segunda semana.
+- **La descartamos si** menos del 30 % de los pacientes registra un segundo autopesaje.
+- **Fuente del dato:** eventos `SelfWeighInRecorded` y `MealLogged`.
 
 **Hypothesis Statement 3**
 
 Creemos que la incorporación recurrente de Healthify en el seguimiento nutricional se logrará si los nutricionistas logran disponer de información continua y organizada sobre la alimentación y la evolución del peso de sus pacientes durante el periodo entre consultas, con una función que presente de manera organizada los registros realizados por cada paciente.
 
+- **Sabremos que es cierta si** en al menos el 80 % de las consultas del piloto, el nutricionista abrió el expediente del paciente en las 48 horas previas.
+- **La descartamos si** lo abre en menos del 50 % de las consultas.
+- **Fuente del dato:** el backend todavía no registra cuándo se abre el expediente; ese registro debe agregarse antes del piloto.
+
 **Hypothesis Statement 4**
 
 Creemos que el uso recurrente de la información de Healthify como apoyo para el seguimiento y los ajustes del tratamiento se logrará si los nutricionistas logran revisar con mayor facilidad lo ocurrido durante el periodo entre consultas e identificar situaciones que requieran mayor atención, con una función que proporcione indicadores derivados de la información registrada sobre la alimentación y la evolución del peso, sin realizar ajustes automáticos al tratamiento.
+
+- **Sabremos que es cierta si** el nutricionista resuelve el 70 % o más de los ítems de su bandeja en 7 días o menos.
+- **La descartamos si** resuelve menos del 40 %.
+- **Fuente del dato:** evento `ReviewItemResolved` y fecha de creación del ítem.
 
 **Hypothesis Statement 5**
 
 Creemos que el uso de la información registrada en Healthify para apoyar el seguimiento y los ajustes del tratamiento se logrará si los nutricionistas logran relacionar con mayor facilidad lo ocurrido durante el periodo entre consultas con el plan de alimentación indicado al paciente, con una función que permita registrar, consultar y mantener organizados el plan de alimentación y sus ajustes.
 
+- **Sabremos que es cierta si** cada paciente activo tiene al menos un plan publicado o ajustado dentro de Healthify durante el piloto.
+- **La descartamos si** menos de la mitad de los nutricionistas publica un plan en la aplicación.
+- **Fuente del dato:** eventos `NutritionPlanPublished` y `NutritionPlanAdjusted`.
+
 **Hypothesis Statement 6**
 
 Creemos que la adopción y el uso continuo de Healthify por parte de pacientes y nutricionistas se logrará si ambos usuarios logran interactuar dentro de un mismo proceso de tratamiento nutricional manteniendo claramente diferenciadas sus funciones, con una función de vínculo digital que permita asociar al paciente con el nutricionista responsable de su seguimiento.
 
-<div style="page-break-after: always"></div>
+- **Sabremos que es cierta si** el 80 % o más de las invitaciones se canjea en 24 horas o menos y termina con el consentimiento del paciente.
+- **La descartamos si** se canjea menos del 50 % de las invitaciones.
+- **Fuente del dato:** evento `CareLinkEstablished` y fecha de emisión de la invitación.
 
 #### 1.2.2.4. Lean UX Canvas
+
+<div class="hoja-completa">
 
 <p class="caption"><strong>Figura 5</strong><br><em>Lean UX Canvas de Healthify</em></p>
 
 ![Lean UX Canvas](../assets/img/chapter1/LeanUXCanvas.png)
 
-<div style="page-break-after: always"></div>
+</div>
 
 <p class="caption"><strong>Tabla 15</strong><br><em>Lean UX Canvas de Healthify en formato de tabla</em></p>
 
 | #     | Sección | Contenido |
 | ----- | ------- | --------- |
 | **1** | **Problema de negocio** | Healthify busca resolver la dificultad de contar con información continua, organizada y confiable sobre la alimentación del paciente durante el periodo entre consultas nutricionales. Actualmente, el seguimiento puede depender de lo que el paciente registra, recuerda o comunica al nutricionista, por lo que la información puede ser incompleta, imprecisa o encontrarse distribuida en distintos medios. Esto dificulta que el nutricionista tenga una visión clara de lo ocurrido durante ese periodo para evaluar el progreso del paciente y determinar los ajustes que considere necesarios. |
-| **2** | **Resultados comerciales** | • Mantener una tasa sostenida de retención de pacientes a lo largo de varios periodos entre consultas.<br>• Lograr que una proporción creciente de nutricionistas incorpore Healthify de manera recurrente en el seguimiento de sus pacientes.<br>• Incrementar el uso recurrente de la información registrada en Healthify como apoyo para el seguimiento y los ajustes del tratamiento.<br>• Aumentar progresivamente la cantidad de pacientes y nutricionistas activos en la plataforma. |
+| **2** | **Resultados comerciales** | • Mantener una tasa sostenida de retención de pacientes durante el periodo entre consultas del piloto (meta: en el piloto de 14 días, al menos el 60 % de los pacientes registra una comida o más en el 70 % de los días).<br>• Lograr que los nutricionistas incorporen Healthify de manera recurrente en el seguimiento de sus pacientes (meta: en al menos el 80 % de las consultas del piloto, el nutricionista abre el expediente del paciente en las 48 horas previas).<br>• Incrementar el uso recurrente de la información registrada en Healthify como apoyo para el seguimiento y los ajustes del tratamiento (meta: el nutricionista resuelve al menos el 70 % de los ítems de su bandeja de revisión en 7 días o menos).<br>• Aumentar la cantidad de pacientes y nutricionistas activos en la plataforma (meta: al cierre del piloto, al menos 5 nutricionistas y 25 pacientes activos, con 1 o más registros en los últimos 7 días). |
 | **3** | **Usuarios y clientes** | **Paciente:** Adultos que se encuentran en tratamiento nutricional activo para bajar de peso y siguen un plan de alimentación indicado por un nutricionista. Utilizan Healthify principalmente durante el periodo entre consultas para registrar información relacionada con su alimentación y peso.<br><br>**Nutricionista:** Profesionales que realizan seguimiento a pacientes en tratamiento nutricional para bajar de peso. Utilizan Healthify durante el periodo entre consultas para consultar y revisar la información registrada por sus pacientes. |
 | **4** | **Beneficios para el usuario** | **Paciente:**<br>• Registrar su alimentación de manera sencilla y práctica.<br>• Dedicar poco tiempo y esfuerzo al registro cotidiano.<br>• Disponer de un registro organizado de su alimentación.<br>• Conocer cómo evoluciona su peso a lo largo del tratamiento.<br><br>**Nutricionista:**<br>• Disponer de información continua y organizada sobre la alimentación y la evolución del peso de sus pacientes.<br>• Revisar con mayor facilidad lo ocurrido durante el periodo entre consultas.<br>• Contar con información que apoye la evaluación del progreso del paciente.<br>• Mantener el control sobre las decisiones clínicas y los ajustes del tratamiento. |
 | **5** | **Ideas de las soluciones**  | • Registro de comidas mediante fotografías o de forma manual.<br>• Registro del peso y visualización de su evolución a lo largo del tiempo.<br>• Visualización organizada de los registros de alimentación y peso para el nutricionista.<br>• Indicadores derivados de la información sobre alimentación y evolución del peso para facilitar la identificación de situaciones que requieran revisión.<br>• Registro y consulta del plan de alimentación y de los ajustes realizados por el nutricionista.<br>• Vínculo digital entre paciente y nutricionista para asociar los registros con el profesional responsable del seguimiento. |
@@ -187,37 +211,11 @@ Creemos que la adopción y el uso continuo de Healthify por parte de pacientes y
 | **7** | **¿Qué es lo más importante que necesitamos evaluar primero?** | La hipótesis más riesgosa es que los pacientes estén dispuestos a registrar su alimentación de manera frecuente durante el periodo entre consultas, incluso si el proceso requiere poco tiempo y esfuerzo. Necesitamos evaluar primero si un mecanismo de registro sencillo, como fotografías o registro manual, reduce suficientemente el esfuerzo necesario para mantener ese hábito. Si esto no ocurre, la propuesta de valor de Healthify se debilita porque el nutricionista no contará con información suficiente para el seguimiento. |
 | **8** | **¿Cuál es la menor cantidad de trabajo que necesitamos hacer para resolver los supuestos?** | Diseñar un prototipo del flujo de registro de comidas mediante fotografía y registro manual. Probarlo con pacientes del segmento objetivo mediante tareas de uso y un piloto corto de varios días, evaluando la facilidad de uso, el tiempo requerido para completar cada registro y la disposición de los pacientes a mantener este registro de forma cotidiana durante el periodo entre consultas. También recopilar retroalimentación cualitativa sobre qué tendría que cambiar para que confíen en la función de forma constante. |
 
-<div style="page-break-after: always"></div>
-
 ## 1.3. Segmentos Objetivo
 
-### Segmento Objetivo 1: Paciente en tratamiento nutricional para bajar de peso
+### Segmento Objetivo 1: Nutricionista
 
-Nuestro primer segmento objetivo está conformado por personas adultas que se encuentran en tratamiento nutricional profesional con el objetivo de bajar de peso. Estos pacientes cuentan con un nutricionista, siguen un plan de alimentación y asisten a consultas periódicas, pero durante el periodo entre consultas deben aplicar dicho plan en su vida cotidiana. En este contexto, pueden presentar dificultades para registrar de manera constante y organizada lo que consumen y comunicar posteriormente esta información al profesional encargado de su seguimiento.
-
-***Aspectos demográficos:***
-
-- Sexo: Masculino y femenino
-- Edades: 18 a 59 años
-- Nivel socioeconómico: B y C (medio-alto y medio)
-
-***Aspectos geográficos:***
-
-- Nacionalidad: Peruana
-- Zona geográfica: Urbana
-- Departamentos: Lima - Loreto
-
-***Aspectos psicográficos:***
-
-- Valores: interés por mejorar su salud, compromiso con el tratamiento indicado y disposición a seguir las recomendaciones de un profesional.
-- Estilos de vida: rutinas variables, actividades laborales o académicas y consumo de alimentos tanto dentro como fuera del hogar.
-- Intereses: conocer su progreso, mantener un registro de su alimentación y seguir de manera adecuada el plan indicado por su nutricionista.
-- Comportamiento: utilizan habitualmente dispositivos móviles y pueden recurrir a distintos medios para registrar o comunicar información relacionada con su alimentación.
-- Frustraciones: olvidar lo consumido durante días anteriores, tener registros incompletos o desorganizados y dedicar demasiado tiempo o esfuerzo a registrar su alimentación.
-
-### Segmento Objetivo 2: Nutricionista
-
-Nuestro segundo segmento objetivo está conformado por profesionales de la nutrición que realizan seguimiento a pacientes en tratamiento nutricional activo para bajar de peso. Su necesidad principal es disponer de información continua, organizada y confiable sobre la alimentación y evolución del paciente durante el periodo entre consultas, de manera que puedan revisar lo ocurrido y utilizar dicha información como apoyo para evaluar el progreso y realizar los ajustes que consideren necesarios, manteniendo siempre el control sobre las decisiones clínicas.
+Nuestro primer segmento objetivo está conformado por profesionales de la nutrición que realizan seguimiento a pacientes en tratamiento nutricional activo para bajar de peso. Su necesidad principal es disponer de información continua, organizada y confiable sobre la alimentación y evolución del paciente durante el periodo entre consultas, de manera que puedan revisar lo ocurrido y utilizar dicha información como apoyo para evaluar el progreso y realizar los ajustes que consideren necesarios, manteniendo siempre el control sobre las decisiones clínicas.
 
 ***Aspectos demográficos:***
 
@@ -229,7 +227,7 @@ Nuestro segundo segmento objetivo está conformado por profesionales de la nutri
 
 - Nacionalidad: Peruana
 - Zona geográfica: Urbana
-- Departamentos: Lima - Loreto
+- Departamentos: Lima y Loreto
 
 ***Aspectos psicográficos:***
 
@@ -238,3 +236,27 @@ Nuestro segundo segmento objetivo está conformado por profesionales de la nutri
 - Intereses: disponer de información clara sobre lo ocurrido entre consultas, reducir el tiempo necesario para revisar registros y contar con herramientas que apoyen el seguimiento del paciente.
 - Personalidad: metódicos, organizados y orientados al análisis de información para sustentar sus decisiones profesionales.
 - Frustraciones: recibir información incompleta o imprecisa por parte del paciente, tener que reconstruir lo ocurrido durante varios días o semanas y encontrar la información distribuida entre diferentes medios de registro y comunicación.
+
+### Segmento Objetivo 2: Paciente en tratamiento nutricional para bajar de peso
+
+Nuestro segundo segmento objetivo está conformado por personas adultas que se encuentran en tratamiento nutricional profesional con el objetivo de bajar de peso. Estos pacientes cuentan con un nutricionista, siguen un plan de alimentación y asisten a consultas periódicas, pero durante el periodo entre consultas deben aplicar dicho plan en su vida cotidiana. En este contexto, pueden presentar dificultades para registrar de manera constante y organizada lo que consumen y comunicar posteriormente esta información al profesional encargado de su seguimiento.
+
+***Aspectos demográficos:***
+
+- Sexo: Masculino y femenino
+- Edades: 18 a 59 años
+- Nivel socioeconómico: B y C (medio-alto y medio)
+
+***Aspectos geográficos:***
+
+- Nacionalidad: Peruana
+- Zona geográfica: Urbana
+- Departamentos: Lima y Loreto
+
+***Aspectos psicográficos:***
+
+- Valores: interés por mejorar su salud, compromiso con el tratamiento indicado y disposición a seguir las recomendaciones de un profesional.
+- Estilos de vida: rutinas variables, actividades laborales o académicas y consumo de alimentos tanto dentro como fuera del hogar.
+- Intereses: conocer su progreso, mantener un registro de su alimentación y seguir de manera adecuada el plan indicado por su nutricionista.
+- Comportamiento: utilizan habitualmente dispositivos móviles y pueden recurrir a distintos medios para registrar o comunicar información relacionada con su alimentación.
+- Frustraciones: olvidar lo consumido durante días anteriores, tener registros incompletos o desorganizados y dedicar demasiado tiempo o esfuerzo a registrar su alimentación.

@@ -8,8 +8,18 @@ venv/
 *.pdf
 !assets/**/*.pdf
 
+# Runtime de Structurizr Lite (logs, indice Lucene, miniaturas)
+.structurizr/
+
 # Sistema operativo
 Thumbs.db
 desktop.ini
 .DS_Store
 *:Zone.Identifier
+
+# Archivos generados por tools/ (vistas reducidas, PDF unico) y el jar de PlantUML
+build/
+tools/plantuml.jar
+
+# Informe unico generado por tools/build_md.py
+informe-completo.md

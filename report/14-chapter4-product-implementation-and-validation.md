@@ -23,7 +23,8 @@ La solución de Healthify tiene cuatro productos digitales: el **landing page** 
 | Producto | Tipo | Propósito en el proyecto | Referencia |
 |---|---|---|---|
 | Miro | SaaS | Sesiones de EventStorming (Big Picture y Design Level) y Domain Message Flows. | [miro.com](https://miro.com) |
-| PlantUML (con C4-PlantUML) | Línea de comandos / extensión de IDE | Diagramas C4 (incluido el de despliegue), Bounded Context Canvas, diagramas de clases y de base de datos, versionados como archivos `.puml` en la carpeta `docs/` del repositorio del informe. | [plantuml.com](https://plantuml.com) |
+| Structurizr (DSL y Lite) | Herramienta de modelado C4 | Diagramas C4 de contexto, contenedores, componentes y despliegue, escritos en un único modelo (`docs/c4-diagrams/structurizr/workspace.dsl`) y exportados a PNG. | [structurizr.com](https://structurizr.com) |
+| PlantUML | Línea de comandos / extensión de IDE | Bounded Context Canvas, diagramas de clases y de base de datos, versionados como archivos `.puml` en la carpeta `docs/` del repositorio del informe. | [plantuml.com](https://plantuml.com) |
 | UXPressia | SaaS | User Personas y User Journey Mapping. | [uxpressia.com](https://uxpressia.com) |
 
 **Product UX/UI Design**
@@ -143,11 +144,11 @@ Las versiones usan Semantic Versioning 2.0.0 con el formato `vMAJOR.MINOR.PATCH`
 
 | Producto | Tags publicados | Dónde se define la versión |
 |---|---|---|
-| Backend | `v0.1.0`, `v0.5.0`, `v1.0.0`, `v1.1.0`, `v1.1.1`, de `v1.2.0` a `v1.6.0`, `v2.0.0` y `v2.0.1` | Elemento `<Version>` de `Healthify.Platform.csproj`. El flujo `Release` lee ese valor y crea el tag `v<versión>` con las notas de la versión. |
-| Landing Page | `v1.0.0`, `v1.0.1`, `v2.0.0`, `v2.1.0` y `v2.2.0` | Tag en `main`. La versión `v2.0.0` corresponde al rediseño del sitio. |
+| Backend | `v0.1.0`, `v0.5.0`, `v1.0.0`, `v1.1.0`, `v1.1.1`, de `v1.2.0` a `v1.6.0`, `v2.0.0`, `v2.0.1` y `v2.0.2` | Elemento `<Version>` de `Healthify.Platform.csproj`. El flujo `Release` lee ese valor y crea el tag `v<versión>` con las notas de la versión. |
+| Landing Page | `v1.0.0`, `v1.0.1`, `v2.0.0`, `v2.1.0`, `v2.2.0` y `v3.0.0` | Tag en `main`. La versión `v2.0.0` corresponde al rediseño del sitio, y la `v3.0.0` agrega el costo, la disponibilidad para iOS y los términos actualizados. |
 | Aplicación nativa | De `v1.0.0` a `v2.2.0` (15 versiones, entre ellas `v1.4.1`, `v1.5.1` y `v1.7.1`) | `versionName` de `app/build.gradle.kts`. El `versionCode` lo asigna el flujo `Distribute` con el número de ejecución. |
 | Aplicación Flutter | `v1.0.0`, `v1.1.0`, `v1.2.0`, `v1.3.0`, `v1.3.1` y `v1.4.0` | Campo `version` de `pubspec.yaml` (`1.4.0+12`). El número de compilación lo asigna el flujo `Distribute` con el número de ejecución. |
-| Informe | `1.0.0` (AV1), `2.0.0` (TB1), `3.0.0` (AV2) y `4.0.0` (TB2) | Registro de versiones del `README.md`. |
+| Informe | `v2.0.0` (TB1), `v3.0.0` (AV2) y `v4.0.0` (TB2) | Registro de versiones del `README.md`. |
 
 **Conventional Commits**
 
@@ -253,7 +254,7 @@ Cada producto digital tiene su propio proceso de publicación a partir de su rep
 El landing page es un sitio estático (HTML, CSS y JavaScript) que se publica con **GitHub Pages** desde la rama `main` del repositorio `healthify-website`, con el dominio propio `landing.healthify.lat` definido en un archivo `CNAME`. Sus botones de descarga ofrecen dos opciones, «Nutricionista» y «Paciente», y cada una lleva a la invitación de Firebase App Distribution de su aplicación: la Flutter y la nativa.
 
 1. El cambio se integra en `develop` mediante un pull request.
-2. Se integra `develop` en `main` con otro pull request y se crea el tag de la versión (la última es `v2.2.0`).
+2. Se integra `develop` en `main` con otro pull request y se crea el tag de la versión (la última es `v3.0.0`).
 3. GitHub Pages publica el contenido de `main` en el dominio configurado.
 4. Para revisarlo en local: `npx serve -l 4173 .`
 
@@ -275,12 +276,12 @@ El backend se empaqueta en una imagen de Docker de dos etapas (`Dockerfile`): la
    | `REMINDERS_ENABLED`, `REMINDERS_LEAD_HOURS`, `REMINDERS_NOTIFY_PRACTITIONER` | Recordatorios de consulta por correo: activación (`true` por defecto), horas de aviso antes de la consulta (`24,1` por defecto) y copia al nutricionista (`false` por defecto). |
    | `REMINDERS_PRACTICE_ADDRESS`, `REMINDERS_VIDEO_CALL_URL` | Dirección del consultorio y enlace de videollamada que muestra el correo de recordatorio; el enlace solo se muestra si usa `https`. |
    | `ASPNETCORE_ENVIRONMENT` | Entorno de ejecución. `Production` carga `appsettings.Production.json` (zona horaria clínica `America/Lima`, bloqueo de cuenta y vigencia de los códigos de recuperación). |
-   | `Ai__Enabled`, `Ai__Gemini__ApiKey` | Activan las funciones con IA. En `appsettings.Production.json` la IA está apagada (`Ai:Enabled=false`) y configurada con el modelo `gemini-3.5-flash`. |
+   | `Ai__Enabled`, `Ai__Gemini__ApiKey` | Activan las funciones con IA. `appsettings.Production.json` la deja apagada por defecto (`Ai:Enabled=false`), con el modelo `gemini-3.5-flash`; en el servidor de producción se activa con `Ai__Enabled=true`, que reemplaza ese valor. |
 
 3. Se ejecuta `docker compose up --build -d`.
 4. El API queda disponible en `https://platform.healthify.lat` y su documentación en `/swagger`.
 
-Además, el flujo de GitHub Actions `Release` (`.github/workflows/release.yml`) se ejecuta con cada push a `main`: restaura y compila la solución en *Release*, lee `<Version>` de `Healthify.Platform.csproj` (hoy `2.0.1`) y crea el release `v<versión>` con las notas generadas automáticamente.
+Además, el flujo de GitHub Actions `Release` (`.github/workflows/release.yml`) se ejecuta con cada push a `main`: restaura y compila la solución en *Release*, lee `<Version>` de `Healthify.Platform.csproj` (hoy `2.0.2`) y crea el release `v<versión>` con las notas generadas automáticamente. Desde la versión 2.0.2, el flujo `CI` (`.github/workflows/ci.yml`) corre todas las pruebas, incluidas las de integración contra un servicio `mysql:8.4`, en cada pull request hacia `develop` y `main`.
 
 **Mobile Applications (Android nativa y Flutter)**
 
@@ -306,11 +307,15 @@ La aplicación nativa (`pe.edu.upc.healthify`, versión 2.2.0) se instala en And
 
 **Deployment Diagram (C4 Model)**
 
-El diagrama de despliegue muestra los nodos donde se ejecuta cada artefacto. GitHub Pages sirve el landing page y GitHub Actions compila las aplicaciones y sube sus APK a Firebase App Distribution, desde donde se instalan en los dispositivos Android: la aplicación nativa en el del paciente o del nutricionista, y la aplicación Flutter en el del nutricionista. La máquina virtual de Oracle Cloud ejecuta Docker Engine con los contenedores del API (ASP.NET Core 10) y de la base de datos (MySQL 8.4). Las dos aplicaciones consumen el API por JSON sobre HTTPS; el API se conecta a la base de datos por la red interna de Docker y llama a Gemini, a Open Food Facts, a USDA FoodData Central y al servidor SMTP. El fuente del diagrama está en `docs/c4-diagrams/deployment.puml`.
+El diagrama de despliegue muestra los nodos donde se ejecuta cada artefacto. GitHub Pages sirve el landing page y GitHub Actions compila las aplicaciones y sube sus APK a Firebase App Distribution, desde donde se instalan en los dispositivos Android: la aplicación nativa en el del paciente o del nutricionista, y la aplicación Flutter en el del nutricionista. La máquina virtual de Oracle Cloud ejecuta Docker Engine con los contenedores del API (ASP.NET Core 10) y de la base de datos (MySQL 8.4). Las dos aplicaciones consumen el API por JSON sobre HTTPS; el API se conecta a la base de datos por la red interna de Docker y llama a Gemini, a Open Food Facts, a USDA FoodData Central y al servidor SMTP. El diagrama se genera desde la vista de despliegue `Production` de `docs/c4-diagrams/structurizr/workspace.dsl`, el mismo modelo de la sección 2.5.3.
 
-<p class="caption"><strong>Figura 145</strong><br><em>Diagrama de despliegue de Healthify</em></p>
+<div class="hoja-completa">
 
-![Deployment Diagram](../assets/img/artifacts/healthify-DeploymentDiagram-tb2.png)
+<p class="caption"><strong>Figura 141</strong><br><em>Diagrama de despliegue de Healthify</em></p>
+
+![Deployment Diagram](../assets/img/artifacts/healthify-DeploymentDiagram.png)
+
+</div>
 
 ## 4.2. Landing Page & Mobile Application Implementation
 
@@ -318,7 +323,7 @@ El diagrama de despliegue muestra los nodos donde se ejecuta cada artefacto. Git
 
 #### 4.2.1.1. Sprint Planning 1
 
-El Sprint 1 es el primer sprint de implementación. Se desarrolló entre el 27/09/2026 y el 09/10/2026 y cubre los tres productos digitales: el **landing page**, los **RESTful Web Services** (backend) y la **aplicación móvil Android**. Las historias incluidas son las ocho historias de usuario del épico EP10 (Landing Page), las diez historias técnicas del épico EP_TS (RESTful API) y las 37 historias de usuario de la aplicación (US01 a US31 y US39 a US44), definidas en la sección 2.4.1. Al cierre del sprint, el Product Owner aceptó 45 de las 55 historias comprometidas (197 de 236 Story Points); las otras diez quedaron con escenarios de aceptación pendientes y volvieron al Product Backlog para el Sprint 2 (sección 4.2.1.6).
+El Sprint 1 es el primer sprint de implementación. Se desarrolló entre el 27/09/2026 y el 09/10/2026 y cubre los tres productos digitales: el **landing page**, los **RESTful Web Services** (backend) y la **aplicación móvil Android**. Las historias incluidas son las ocho historias de usuario del épico EP10 (Landing Page), las diez historias técnicas del épico EP_TS (RESTful API) y las 37 historias de usuario de la aplicación (US01 a US31 y US39 a US44), definidas en la sección 2.4.1, además de tres spike stories (SS01, SS02 y SS04), cuya investigación se aplicó desde el inicio del sprint. Al cierre del sprint, el Product Owner aceptó 48 de los 58 elementos comprometidos (206 de 245 Story Points); las otras diez historias quedaron con escenarios de aceptación pendientes y volvieron al Product Backlog para el Sprint 2 (sección 4.2.1.6).
 
 <p class="caption"><strong>Tabla 231</strong><br><em>Datos de la reunión de Sprint Planning 1</em></p>
 
@@ -359,11 +364,11 @@ El Sprint 1 es el primer sprint de implementación. Se desarrolló entre el 27/0
   </tr>
   <tr>
     <td colspan="2">Sprint 1 Velocity</td>
-    <td colspan="2">236 Story Points</td>
+    <td colspan="2">245 Story Points</td>
   </tr>
   <tr>
     <td colspan="2">Sum of Story Points</td>
-    <td colspan="2">236 Story Points (17 del landing page, 62 del backend y 157 de la aplicación móvil)</td>
+    <td colspan="2">245 Story Points (17 del landing page, 62 del backend, 157 de la aplicación móvil y 9 de las spike stories)</td>
   </tr>
 </table>
 
@@ -391,6 +396,9 @@ Historias incluidas en el Sprint 1:
 | EP_TS | TS08 | Sincronización de registros offline | 8 |
 | EP_TS | TS09 | Servicios de asistencia con IA | 8 |
 | EP_TS | TS10 | Servicios de agenda y respuesta previa a la consulta | 5 |
+| EP_SS | SS01 | Investigación de tecnologías para el reconocimiento de alimentos | 3 |
+| EP_SS | SS02 | Investigación de Open Food Facts y USDA para el catálogo de alimentos | 3 |
+| EP_SS | SS04 | Investigación de los controles de uso de la IA generativa | 3 |
 | EP01 | US01 | Vinculación mediante invitación QR | 5 |
 | EP01 | US02 | Otorgamiento de consentimiento para compartir información | 3 |
 | EP01 | US03 | Revocación del consentimiento | 2 |
@@ -428,7 +436,7 @@ Historias incluidas en el Sprint 1:
 | EP11 | US42 | Resumen semanal, ideas de comidas y preguntas sugeridas con IA | 8 |
 | EP08 | US43 | Preferencias de la cuenta: idioma y recordatorios | 3 |
 | EP02 | US44 | Alimentos locales del catálogo | 2 |
-| | | **Total** | **236** |
+| | | **Total** | **245** |
 
 #### 4.2.1.2. Aspect Leaders and Collaborators
 
@@ -497,7 +505,7 @@ Las marcas **C** de la app siguen sus dependencias. Todas las pantallas usan el 
 
 El objetivo del Sprint 1 es publicar el landing page, completar el backend con las pruebas y la documentación de sus endpoints, y construir la aplicación móvil que lo consume. Los user stories del landing page pertenecen al épico EP10, los technical stories al épico EP_TS y los user stories de la aplicación a los épicos EP01 a EP09 y EP11. Las tareas sin historia asociada corresponden a trabajo que sostiene a varias historias: estructura de los repositorios, núcleo compartido, sistema de diseño, contenedores y publicación. El board del sprint y la tabla de work-items se presentan a continuación.
 
-<p class="caption"><strong>Figura 146</strong><br><em>Tablero de Trello del Sprint 1</em></p>
+<p class="caption"><strong>Figura 142</strong><br><em>Tablero de Trello del Sprint 1</em></p>
 
 ![Board Sprint 1](../assets/img/chapter4/sprint1/trello.png)
 
@@ -649,15 +657,15 @@ El trabajo siguió GitFlow: cada bloque de trabajo se hizo en una rama `feature/
 | Landing Page | `healthify-website` | 8 (#1 a #8) | `v1.0.0`, `v1.0.1` |
 | Mobile Application | `healthify-android-app` | 6 (#1 a #6) | `v1.0.0` |
 
-<p class="caption"><strong>Figura 147</strong><br><em>Captura de GitHub: pull requests del backend</em></p>
+<p class="caption"><strong>Figura 143</strong><br><em>Captura de GitHub: pull requests del backend</em></p>
 
 ![Pull requests del backend](../assets/img/chapter4/sprint1/gh-platform-pulls.png)
 
-<p class="caption"><strong>Figura 148</strong><br><em>Captura de GitHub: pull requests del landing page</em></p>
+<p class="caption"><strong>Figura 144</strong><br><em>Captura de GitHub: pull requests del landing page</em></p>
 
 ![Pull requests del landing page](../assets/img/chapter4/sprint1/gh-website-pulls.png)
 
-<p class="caption"><strong>Figura 149</strong><br><em>Captura de GitHub: pull requests de la aplicación móvil</em></p>
+<p class="caption"><strong>Figura 145</strong><br><em>Captura de GitHub: pull requests de la aplicación móvil</em></p>
 
 ![Pull requests de la aplicación móvil](../assets/img/chapter4/sprint1/gh-android-pulls.png)
 
@@ -988,7 +996,7 @@ En el Sprint 1 se publicó el landing page, se desplegó el backend completo y s
 
 Tres elementos del landing page quedan pendientes de conectar con productos que aún no se publican: el enlace «Iniciar sesión» apunta a un marcador interno hasta que exista la dirección de inicio de sesión de la aplicación, las diapositivas de video del carrusel se activan al configurar el identificador de YouTube de cada video, y el formulario de contacto valida los datos y muestra la confirmación en el navegador sin enviarlos a un servidor.
 
-En la revisión del sprint, el Product Owner aceptó 45 de las 55 historias. Las diez restantes tenían implementada la mayor parte de su alcance, pero no cumplían todos sus escenarios de aceptación, por lo que volvieron al Product Backlog y se incluyeron en el Sprint 2 (sección 4.2.2.1):
+En la revisión del sprint, el Product Owner aceptó 48 de los 58 elementos del sprint, entre ellos las tres spike stories. Las diez historias restantes tenían implementada la mayor parte de su alcance, pero no cumplían todos sus escenarios de aceptación, por lo que volvieron al Product Backlog y se incluyeron en el Sprint 2 (sección 4.2.2.1):
 
 - **US11 y TS05:** falta la sugerencia de respuesta a «¿Esta comida estaba en tu plan?» (escenario «Sugerencia de respuesta» y «Sugerencia de adherencia»).
 - **US14:** el cumplimiento del día se evaluaba con la fecha UTC y no con el calendario del paciente, de modo que un registro hecho de noche en Lima podía contarse en el día siguiente.
@@ -1002,89 +1010,89 @@ En la revisión del sprint, el Product Owner aceptó 45 de las 55 historias. Las
 
 Hero con carrusel de cuatro diapositivas (nutricionistas, pacientes, video del producto y video del equipo) y botones de acceso según el rol (US32, US36).
 
-<p class="caption"><strong>Figura 150</strong><br><em>Captura del landing page: sección Hero</em></p>
+<p class="caption"><strong>Figura 146</strong><br><em>Captura del landing page: sección Hero</em></p>
 
 ![Hero](../assets/img/chapter4/sprint1/landing-hero.png)
 
 Sección del problema (US32).
 
-<p class="caption"><strong>Figura 151</strong><br><em>Captura del landing page: sección Problema</em></p>
+<p class="caption"><strong>Figura 147</strong><br><em>Captura del landing page: sección Problema</em></p>
 
 ![Problema](../assets/img/chapter4/sprint1/landing-problem.png)
 
 Funciones para el paciente, con la lista de diez funciones y la pantalla de cada una (US33).
 
-<p class="caption"><strong>Figura 152</strong><br><em>Captura del landing page: sección Para el paciente</em></p>
+<p class="caption"><strong>Figura 148</strong><br><em>Captura del landing page: sección Para el paciente</em></p>
 
 ![Para el paciente](../assets/img/chapter4/sprint1/landing-patient.png)
 
 Funciones para el nutricionista, con once funciones agrupadas por momento (US33).
 
-<p class="caption"><strong>Figura 153</strong><br><em>Captura del landing page: sección Para el nutricionista</em></p>
+<p class="caption"><strong>Figura 149</strong><br><em>Captura del landing page: sección Para el nutricionista</em></p>
 
 ![Para el nutricionista](../assets/img/chapter4/sprint1/landing-nutritionist.png)
 
 Cómo funciona: consulta guiada en cuatro pasos y ciclo entre consultas (US36).
 
-<p class="caption"><strong>Figura 154</strong><br><em>Captura del landing page: sección Cómo funciona</em></p>
+<p class="caption"><strong>Figura 150</strong><br><em>Captura del landing page: sección Cómo funciona</em></p>
 
 ![Cómo funciona](../assets/img/chapter4/sprint1/landing-how-it-works.png)
 
 Preguntas frecuentes con acordeón y filtros por tema (US45).
 
-<p class="caption"><strong>Figura 155</strong><br><em>Captura del landing page: preguntas frecuentes</em></p>
+<p class="caption"><strong>Figura 151</strong><br><em>Captura del landing page: preguntas frecuentes</em></p>
 
 ![Preguntas frecuentes](../assets/img/chapter4/sprint1/landing-faq.png)
 
 Página «Nosotros»: hero, misión y visión, y equipo (US34).
 
-<p class="caption"><strong>Figura 156</strong><br><em>Captura del landing page: página Nosotros</em></p>
+<p class="caption"><strong>Figura 152</strong><br><em>Captura del landing page: página Nosotros</em></p>
 
 ![Nosotros](../assets/img/chapter4/sprint1/landing-about-hero.png)
 
-<p class="caption"><strong>Figura 157</strong><br><em>Captura del landing page: misión y visión</em></p>
+<p class="caption"><strong>Figura 153</strong><br><em>Captura del landing page: misión y visión</em></p>
 
 ![Misión y visión](../assets/img/chapter4/sprint1/landing-about-purpose.png)
 
-<p class="caption"><strong>Figura 158</strong><br><em>Captura del landing page: equipo</em></p>
+<p class="caption"><strong>Figura 154</strong><br><em>Captura del landing page: equipo</em></p>
 
 ![Equipo](../assets/img/chapter4/sprint1/landing-about-team.png)
 
 Página de contacto y formulario con los mensajes de validación por campo (US37).
 
-<p class="caption"><strong>Figura 159</strong><br><em>Captura del landing page: página Contacto</em></p>
+<p class="caption"><strong>Figura 155</strong><br><em>Captura del landing page: página Contacto</em></p>
 
 ![Contacto](../assets/img/chapter4/sprint1/landing-contact.png)
 
-<p class="caption"><strong>Figura 160</strong><br><em>Captura del landing page: validación del formulario de contacto</em></p>
+<p class="caption"><strong>Figura 156</strong><br><em>Captura del landing page: validación del formulario de contacto</em></p>
 
 ![Validación del formulario](../assets/img/chapter4/sprint1/landing-contact-validation.png)
 
 Confirmación al enviar el formulario con datos válidos (US37).
 
-<p class="caption"><strong>Figura 161</strong><br><em>Captura del landing page: confirmación del formulario</em></p>
+<p class="caption"><strong>Figura 157</strong><br><em>Captura del landing page: confirmación del formulario</em></p>
 
 ![Confirmación del formulario](../assets/img/chapter4/sprint1/landing-contact-success.png)
 
 Términos y condiciones, con tabla de contenido y una cláusula por pantalla, en inglés (US35, US38).
 
-<p class="caption"><strong>Figura 162</strong><br><em>Captura del landing page: términos y condiciones</em></p>
+<p class="caption"><strong>Figura 158</strong><br><em>Captura del landing page: términos y condiciones</em></p>
 
 ![Términos y condiciones](../assets/img/chapter4/sprint1/landing-terms-body.png)
 
 Footer con navegación, enlaces legales, redes, contacto y selector de idioma.
 
-<p class="caption"><strong>Figura 163</strong><br><em>Captura del landing page: footer</em></p>
+<p class="caption"><strong>Figura 159</strong><br><em>Captura del landing page: footer</em></p>
 
 ![Footer](../assets/img/chapter4/sprint1/landing-footer.png)
 
 Cambio de idioma a inglés (US35).
 
-<p class="caption"><strong>Figura 164</strong><br><em>Captura del landing page en inglés: hero</em></p>
+<p class="caption"><strong>Figura 160</strong><br><em>Captura del landing page en inglés: hero</em></p>
 
 ![Hero en inglés](../assets/img/chapter4/sprint1/landing-hero-en.png)
 
-<p class="caption"><strong>Figura 165</strong><br><em>Captura del landing page en inglés: sección del nutricionista</em></p>
+<p class="caption"><strong>Figura 161</strong><br><em>Captura del landing page en inglés: sección del nutricionista</em></p>
 
 ![Nutricionista en inglés](../assets/img/chapter4/sprint1/landing-nutritionist-en.png)
 
@@ -1092,7 +1100,7 @@ Cambio de idioma a inglés (US35).
 
 Las capturas corresponden a la aplicación ejecutada en un emulador Android con una sesión de paciente vinculada a su nutricionista, conectada al backend publicado. La app está disponible en español e inglés, con selector de idioma en los ajustes; las capturas están en inglés. Las pantallas del nutricionista (consulta guiada, agenda, bandeja de revisión) están cubiertas por las pruebas de ViewModel de la sección 4.2.1.5.
 
-<p class="caption"><strong>Figura 166</strong><br><em>Capturas de la aplicación móvil en ejecución en un emulador Android</em></p>
+<p class="caption"><strong>Figura 162</strong><br><em>Capturas de la aplicación móvil en ejecución en un emulador Android</em></p>
 
 <table>
   <tr>
@@ -1137,25 +1145,25 @@ Las capturas corresponden a la aplicación ejecutada en un emulador Android con 
 
 La documentación de Swagger del backend publicado agrupa las operaciones por recurso. La primera captura muestra la cabecera del documento, el botón **Authorize** para el esquema Bearer y los primeros recursos.
 
-<p class="caption"><strong>Figura 167</strong><br><em>Captura de Swagger: vista general de los servicios</em></p>
+<p class="caption"><strong>Figura 163</strong><br><em>Captura de Swagger: vista general de los servicios</em></p>
 
 ![Swagger: vista general](../assets/img/chapter4/sprint1/swagger-overview.png)
 
 Consulta guiada del nutricionista, de la medición a la publicación del plan en cuatro pasos (TS03, TS04).
 
-<p class="caption"><strong>Figura 168</strong><br><em>Captura de Swagger: servicios de consultas</em></p>
+<p class="caption"><strong>Figura 164</strong><br><em>Captura de Swagger: servicios de consultas</em></p>
 
 ![Swagger: consultas](../assets/img/chapter4/sprint1/swagger-consultations.png)
 
 Ingesta y respuesta corporal del paciente: diario, estimaciones, sincronización, autopesaje, tendencia, ideas de comida y análisis de foto (TS05, TS06, TS08).
 
-<p class="caption"><strong>Figura 169</strong><br><em>Captura de Swagger: servicios de ingesta</em></p>
+<p class="caption"><strong>Figura 165</strong><br><em>Captura de Swagger: servicios de ingesta</em></p>
 
 ![Swagger: ingesta](../assets/img/chapter4/sprint1/swagger-intake.png)
 
 Monitoreo y adherencia: seguimientos, resumen, índice de consistencia, derivaciones y agenda (TS07, TS10).
 
-<p class="caption"><strong>Figura 170</strong><br><em>Captura de Swagger: servicios de monitoreo</em></p>
+<p class="caption"><strong>Figura 166</strong><br><em>Captura de Swagger: servicios de monitoreo</em></p>
 
 ![Swagger: monitoreo](../assets/img/chapter4/sprint1/swagger-monitoring.png)
 
@@ -1396,7 +1404,7 @@ Respuesta `200 OK`. `token` es el token de acceso; `refreshToken` se usa en `POS
 }
 ```
 
-<p class="caption"><strong>Figura 171</strong><br><em>Captura de Swagger: operación de inicio de sesión</em></p>
+<p class="caption"><strong>Figura 167</strong><br><em>Captura de Swagger: operación de inicio de sesión</em></p>
 
 ![Swagger: iniciar sesión](../assets/img/chapter4/sprint1/swagger-sign-in.png)
 
@@ -1476,13 +1484,13 @@ Solicitudes ejecutadas desde Swagger contra el servicio publicado:
 
 La búsqueda de alimentos es anónima y consulta primero el catálogo propio y, si hay pocos resultados, las bases externas. La respuesta `200` devuelve para cada alimento su identificador, nombre, energía y macronutrientes por 100 g. Las cabeceras de la respuesta muestran que el dominio se sirve a través de Cloudflare.
 
-<p class="caption"><strong>Figura 172</strong><br><em>Captura de Swagger: búsqueda en el catálogo de alimentos</em></p>
+<p class="caption"><strong>Figura 168</strong><br><em>Captura de Swagger: búsqueda en el catálogo de alimentos</em></p>
 
 ![Swagger: búsqueda en el catálogo](../assets/img/chapter4/sprint1/swagger-reference-foods.png)
 
 Una operación protegida sin token responde `401` con un Problem Details cuyo código es `AuthenticationRequired`.
 
-<p class="caption"><strong>Figura 173</strong><br><em>Captura de Swagger: solicitud sin autenticación</em></p>
+<p class="caption"><strong>Figura 169</strong><br><em>Captura de Swagger: solicitud sin autenticación</em></p>
 
 ![Swagger: solicitud sin autenticación](../assets/img/chapter4/sprint1/swagger-unauthorized.png)
 
@@ -1516,13 +1524,13 @@ Durante el Sprint 1 se desplegaron el landing page y el backend, y se generó la
 
 *Repositorio y ramas.* Se creó el repositorio público `healthify-website` en la organización del curso, con las ramas `main` (publicación) y `develop` (integración). Las cinco ramas de funcionalidad se integraron en `develop` mediante los pull requests #1 a #5, y la corrección de fuentes mediante el pull request #7.
 
-<p class="caption"><strong>Figura 174</strong><br><em>Captura de GitHub: repositorio del landing page</em></p>
+<p class="caption"><strong>Figura 170</strong><br><em>Captura de GitHub: repositorio del landing page</em></p>
 
 ![Repositorio del landing page](../assets/img/chapter4/sprint1/gh-website-repo.png)
 
 *Releases.* Se integró `develop` en `main` con el pull request #6 (`Release/1.0.0`) y se publicó la versión `v1.0.0`. Antes de la versión siguiente se restauraron, en la rama `fix/restore-sources` (pull request #7), la estructura de `index.html`, el arranque y las funciones de `main.js`, el objeto de traducciones y el orden de las reglas de la hoja de estilos. La versión `v1.0.1` se publicó con el pull request #8.
 
-<p class="caption"><strong>Figura 175</strong><br><em>Captura de GitHub: tags del landing page</em></p>
+<p class="caption"><strong>Figura 171</strong><br><em>Captura de GitHub: tags del landing page</em></p>
 
 ![Tags del landing page](../assets/img/chapter4/sprint1/gh-website-tags.png)
 
@@ -1534,17 +1542,17 @@ Durante el Sprint 1 se desplegaron el landing page y el backend, y se generó la
 
 *Repositorio, ramas y versiones.* Se creó el repositorio público `healthify-platform`. Cada bounded context se desarrolló en una rama `feature/*` y se integró en `develop` mediante los pull requests #1, #3, #4, #5, #6 y #8. Los pull requests #2, #7 y #9 integraron `develop` en `main` y corresponden a las versiones `v0.1.0`, `v0.5.0` y `v1.0.0`.
 
-<p class="caption"><strong>Figura 176</strong><br><em>Captura de GitHub: repositorio del backend</em></p>
+<p class="caption"><strong>Figura 172</strong><br><em>Captura de GitHub: repositorio del backend</em></p>
 
 ![Repositorio del backend](../assets/img/chapter4/sprint1/gh-platform-repo.png)
 
 *Release automático.* El flujo `Release` (`.github/workflows/release.yml`) se ejecuta con cada push a `main`: restaura y compila la solución en *Release*, lee `<Version>` de `Healthify.Platform.csproj` y crea el release `v<versión>` con notas generadas a partir de los pull requests. La primera ejecución (versión 0.1.0) falló en la compilación porque `Program.cs` de la base ya registraba el contexto IAM, que se integró en el pull request siguiente; las ejecuciones de las versiones 0.5.0 y 1.0.0 terminaron correctamente.
 
-<p class="caption"><strong>Figura 177</strong><br><em>Captura de GitHub Actions: ejecuciones del flujo Release</em></p>
+<p class="caption"><strong>Figura 173</strong><br><em>Captura de GitHub Actions: ejecuciones del flujo Release</em></p>
 
 ![Ejecuciones del flujo Release](../assets/img/chapter4/sprint1/gh-platform-actions.png)
 
-<p class="caption"><strong>Figura 178</strong><br><em>Captura de GitHub: releases del backend</em></p>
+<p class="caption"><strong>Figura 174</strong><br><em>Captura de GitHub: releases del backend</em></p>
 
 ![Releases del backend](../assets/img/chapter4/sprint1/gh-platform-releases.png)
 
@@ -1567,11 +1575,11 @@ Durante el Sprint 1 se desplegaron el landing page y el backend, y se generó la
 
 *Repositorio, ramas y versión.* Se creó el repositorio público `healthify-android-app`. Cada módulo se desarrolló en una rama `feature/*` y se integró en `develop` con los pull requests #1 a #5. El pull request #6 integró `develop` en `main` y corresponde a la versión `v1.0.0` (`versionName` 1.0, `versionCode` 1).
 
-<p class="caption"><strong>Figura 179</strong><br><em>Captura de GitHub: repositorio de la aplicación móvil</em></p>
+<p class="caption"><strong>Figura 175</strong><br><em>Captura de GitHub: repositorio de la aplicación móvil</em></p>
 
 ![Repositorio de la aplicación móvil](../assets/img/chapter4/sprint1/gh-android-repo.png)
 
-<p class="caption"><strong>Figura 180</strong><br><em>Captura de GitHub: release de la aplicación móvil</em></p>
+<p class="caption"><strong>Figura 176</strong><br><em>Captura de GitHub: release de la aplicación móvil</em></p>
 
 ![Release de la aplicación móvil](../assets/img/chapter4/sprint1/gh-android-releases.png)
 
@@ -1585,23 +1593,21 @@ Los cinco integrantes participaron en la implementación de los tres productos d
 
 Backend (`healthify-platform`):
 
-<p class="caption"><strong>Figura 181</strong><br><em>Captura de GitHub: contribuyentes del backend</em></p>
+<p class="caption"><strong>Figura 177</strong><br><em>Captura de GitHub: contribuyentes del backend</em></p>
 
 ![Contribuyentes del backend](../assets/img/chapter4/sprint1/gh-platform-contributors.png)
 
 Landing page (`healthify-website`):
 
-<p class="caption"><strong>Figura 182</strong><br><em>Captura de GitHub: contribuyentes del landing page</em></p>
+<p class="caption"><strong>Figura 178</strong><br><em>Captura de GitHub: contribuyentes del landing page</em></p>
 
 ![Contribuyentes del landing page](../assets/img/chapter4/sprint1/gh-website-contributors.png)
 
 Aplicación móvil (`healthify-android-app`):
 
-<p class="caption"><strong>Figura 183</strong><br><em>Captura de GitHub: contribuyentes de la aplicación móvil</em></p>
+<p class="caption"><strong>Figura 179</strong><br><em>Captura de GitHub: contribuyentes de la aplicación móvil</em></p>
 
 ![Contribuyentes de la aplicación móvil](../assets/img/chapter4/sprint1/gh-android-contributors.png)
-
-<div style="page-break-after: always"></div>
 
 ### 4.2.2. Sprint 2
 
@@ -1640,7 +1646,7 @@ El Sprint 2 se desarrolló entre el 10/10/2026 y el 04/11/2026. Abarca cuatro pr
   </tr>
   <tr>
     <td colspan="2">Sprint 1 Review Summary</td>
-    <td colspan="2">Se publicó el landing page en https://landing.healthify.lat, se desplegó el backend con sus seis bounded contexts en https://platform.healthify.lat y se generó la versión 1.0 de la app Android. El Product Owner aceptó 45 de las 55 historias (197 de 236 Story Points). Las diez restantes quedaron con escenarios pendientes: la sugerencia de respuesta al registrar una comida (US11, TS05), la evaluación del día con el calendario del paciente (US14), la descarga de datos (US18, TS07), el cierre de derivaciones en la app (US19), la recuperación de contraseña (US29, TS01), los testimonios (US32) y el enlace de descarga de la app (US36).</td>
+    <td colspan="2">Se publicó el landing page en https://landing.healthify.lat, se desplegó el backend con sus seis bounded contexts en https://platform.healthify.lat y se generó la versión 1.0 de la app Android. El Product Owner aceptó 48 de los 58 elementos (206 de 245 Story Points), entre ellos las tres spike stories. Las diez restantes quedaron con escenarios pendientes: la sugerencia de respuesta al registrar una comida (US11, TS05), la evaluación del día con el calendario del paciente (US14), la descarga de datos (US18, TS07), el cierre de derivaciones en la app (US19), la recuperación de contraseña (US29, TS01), los testimonios (US32) y el enlace de descarga de la app (US36).</td>
   </tr>
   <tr>
     <td colspan="2">Sprint 1 Retrospective Summary</td>
@@ -1663,7 +1669,7 @@ El Sprint 2 se desarrolló entre el 10/10/2026 y el 04/11/2026. Abarca cuatro pr
   </tr>
 </table>
 
-La velocidad baja de 236 a 106 Story Points porque el Sprint 1 comprometió más de lo que el equipo pudo cerrar (197 puntos aceptados) y porque la app Flutter parte de cero. Historias incluidas en el Sprint 2:
+La velocidad baja de 245 a 106 Story Points porque el Sprint 1 comprometió más de lo que el equipo pudo cerrar (206 puntos aceptados) y porque la app Flutter parte de cero. Historias incluidas en el Sprint 2:
 
 <p class="caption"><strong>Tabla 257</strong><br><em>Historias de usuario incluidas en el Sprint 2</em></p>
 
@@ -1782,7 +1788,7 @@ En la app Flutter, cada módulo de los cinco primeros aspectos lo escribió su l
 
 El objetivo del Sprint 2 es entregar la app Flutter del nutricionista, cerrar las historias pendientes del Sprint 1 y distribuir las apps firmadas. Las tareas sin historia asociada sostienen a varias historias: el rediseño V10 del landing page, el núcleo de la app Flutter, los menús laterales, el CI/CD, la traducción de comentarios, el retiro de los endpoints obsoletos y los ajustes que pidieron las entrevistas de validación.
 
-<p class="caption"><strong>Figura 184</strong><br><em>Tablero de Trello del Sprint 2</em></p>
+<p class="caption"><strong>Figura 180</strong><br><em>Tablero de Trello del Sprint 2</em></p>
 
 ![Board Sprint 2](../assets/img/chapter4/sprint2/trello.png)
 
@@ -1931,22 +1937,22 @@ El trabajo siguió GitFlow como en el Sprint 1: cada bloque se hizo en una rama 
 |---|---|:---:|---|
 | Web Services | `healthify-platform` | 14 (#10 a #23) | `v1.1.0`, `v1.1.1`, `v1.2.0`, `v1.3.0`, `v1.4.0`, `v1.5.0`, `v1.6.0` |
 | Landing Page | `healthify-website` | 6 (#9 a #14) | `v2.0.0`, `v2.1.0`, `v2.2.0` |
-| Mobile Application (Android) | `healthify-android-app` | 29 (#7 a #35; #29 se cerró sin integrar) | `v1.4.0` a `v2.1.0` (11 versiones) |
+| Mobile Application (Android) | `healthify-android-app` | 29 (#7 a #35; #29 se cerró sin integrar) | `v1.1.0` a `v2.1.0` (14 versiones) |
 | Mobile Application (Flutter) | `healthify-flutter-app` | 22 (#1 a #22) | `v1.0.0`, `v1.1.0`, `v1.2.0`, `v1.3.0`, `v1.3.1` |
 
-<p class="caption"><strong>Figura 185</strong><br><em>Captura de GitHub: pull requests del backend</em></p>
+<p class="caption"><strong>Figura 181</strong><br><em>Captura de GitHub: pull requests del backend</em></p>
 
 ![Pull requests del backend](../assets/img/chapter4/sprint2/gh-platform-pulls.png)
 
-<p class="caption"><strong>Figura 186</strong><br><em>Captura de GitHub: pull requests del landing page</em></p>
+<p class="caption"><strong>Figura 182</strong><br><em>Captura de GitHub: pull requests del landing page</em></p>
 
 ![Pull requests del landing page](../assets/img/chapter4/sprint2/gh-website-pulls.png)
 
-<p class="caption"><strong>Figura 187</strong><br><em>Captura de GitHub: pull requests de la aplicación Android</em></p>
+<p class="caption"><strong>Figura 183</strong><br><em>Captura de GitHub: pull requests de la aplicación Android</em></p>
 
 ![Pull requests de la aplicación Android](../assets/img/chapter4/sprint2/gh-android-pulls.png)
 
-<p class="caption"><strong>Figura 188</strong><br><em>Captura de GitHub: pull requests de la aplicación Flutter</em></p>
+<p class="caption"><strong>Figura 184</strong><br><em>Captura de GitHub: pull requests de la aplicación Flutter</em></p>
 
 ![Pull requests de la aplicación Flutter](../assets/img/chapter4/sprint2/gh-flutter-pulls.png)
 
@@ -2532,43 +2538,43 @@ En el Sprint 2 se publicó el landing page V10, se desplegaron las versiones 1.1
 
 Hero V10 con capturas reales de la app y los botones de descarga «Nutricionista» (app Flutter) y «Paciente» (app nativa), cada uno con su invitación de Firebase App Distribution (US36).
 
-<p class="caption"><strong>Figura 189</strong><br><em>Captura del landing page V10: hero</em></p>
+<p class="caption"><strong>Figura 185</strong><br><em>Captura del landing page V10: hero</em></p>
 
 ![Hero V10](../assets/img/chapter4/sprint2/landing-v10-hero.png)
 
 En pantallas anchas, el botón «Descargar» del header abre un panel con las dos apps; se cierra con Escape, al elegir una opción o al hacer clic fuera (US36).
 
-<p class="caption"><strong>Figura 190</strong><br><em>Captura del landing page V10: panel de descarga del header</em></p>
+<p class="caption"><strong>Figura 186</strong><br><em>Captura del landing page V10: panel de descarga del header</em></p>
 
 ![Panel de descarga del header](../assets/img/chapter4/sprint2/landing-v10-download-menu.png)
 
 La segunda y la tercera diapositiva del hero muestran los videos del equipo y del producto, con la miniatura de YouTube como póster (US32).
 
-<p class="caption"><strong>Figura 191</strong><br><em>Captura del landing page V10: video del producto en el hero</em></p>
+<p class="caption"><strong>Figura 187</strong><br><em>Captura del landing page V10: video del producto en el hero</em></p>
 
 ![Video del producto en el hero](../assets/img/chapter4/sprint2/landing-v10-video.png)
 
 La consulta paso a paso, con las cuatro pantallas de la consulta guiada.
 
-<p class="caption"><strong>Figura 192</strong><br><em>Captura del landing page V10: la consulta paso a paso</em></p>
+<p class="caption"><strong>Figura 188</strong><br><em>Captura del landing page V10: la consulta paso a paso</em></p>
 
 ![La consulta paso a paso](../assets/img/chapter4/sprint2/landing-v10-steps.png)
 
-Prueba social con un testimonio de nutricionista y uno de paciente, que aparecen como mensajes al llegar a la sección (US32). Los dos textos son un borrador pendiente de confirmar con sus autoras, como indica el README del repositorio.
+Prueba social con un testimonio de nutricionista y uno de paciente, que aparecen como mensajes al llegar a la sección (US32). Las autoras confirmaron los dos textos.
 
-<p class="caption"><strong>Figura 193</strong><br><em>Captura del landing page V10: testimonios</em></p>
+<p class="caption"><strong>Figura 189</strong><br><em>Captura del landing page V10: testimonios</em></p>
 
 ![Testimonios](../assets/img/chapter4/sprint2/landing-v10-testimonials.png)
 
 Cierre para nutricionistas con los tres pasos para empezar y el enlace de descarga de la app Flutter en Firebase App Distribution (US36).
 
-<p class="caption"><strong>Figura 194</strong><br><em>Captura del landing page V10: descarga y footer</em></p>
+<p class="caption"><strong>Figura 190</strong><br><em>Captura del landing page V10: descarga y footer</em></p>
 
 ![Descarga y footer](../assets/img/chapter4/sprint2/landing-v10-download.png)
 
 Contacto con el selector de caso y el resumen de errores al enviar el formulario vacío; cada error enlaza a su campo.
 
-<p class="caption"><strong>Figura 195</strong><br><em>Captura del landing page V10: resumen de errores del contacto</em></p>
+<p class="caption"><strong>Figura 191</strong><br><em>Captura del landing page V10: resumen de errores del contacto</em></p>
 
 ![Resumen de errores del contacto](../assets/img/chapter4/sprint2/landing-v10-contact-errors.png)
 
@@ -2576,7 +2582,7 @@ Contacto con el selector de caso y el resumen de errores al enviar el formulario
 
 Las capturas corresponden a la app 2.1.0 en un emulador Android, con la sesión de un paciente vinculado a su nutricionista y conectada al backend publicado.
 
-<p class="caption"><strong>Figura 196</strong><br><em>Capturas de la aplicación Android del paciente en el Sprint 2</em></p>
+<p class="caption"><strong>Figura 192</strong><br><em>Capturas de la aplicación Android del paciente en el Sprint 2</em></p>
 
 <table>
   <tr>
@@ -2609,7 +2615,7 @@ Las capturas corresponden a la app 2.1.0 en un emulador Android, con la sesión 
 
 Las capturas corresponden a la app Flutter 1.3.0 en el mismo emulador, con la sesión de una nutricionista que tiene tres pacientes vinculados. La franja de la esquina superior derecha es el aviso `DEBUG` de Flutter, porque se ejecutó la build de depuración.
 
-<p class="caption"><strong>Figura 197</strong><br><em>Capturas de la aplicación Flutter del nutricionista en el Sprint 2</em></p>
+<p class="caption"><strong>Figura 193</strong><br><em>Capturas de la aplicación Flutter del nutricionista en el Sprint 2</em></p>
 
 <table>
   <tr>
@@ -2728,7 +2734,7 @@ Respuesta `200 OK`. El código correcto se canjea por un token que fija la contr
 
 Respuesta `204 No Content`. La contraseña sigue las reglas del registro y debe ser distinta de la actual; si se rechaza, el token no se gasta. Al cambiarla se cierran todas las sesiones abiertas de la cuenta y se levanta el bloqueo, si lo había.
 
-<p class="caption"><strong>Figura 198</strong><br><em>Captura de Swagger: operaciones de autenticación con el restablecimiento de contraseña</em></p>
+<p class="caption"><strong>Figura 194</strong><br><em>Captura de Swagger: operaciones de autenticación con el restablecimiento de contraseña</em></p>
 
 ![Swagger: restablecimiento de contraseña](../assets/img/chapter4/sprint2/swagger-password-reset.png)
 
@@ -2746,7 +2752,7 @@ Respuesta `200 OK`. La sugerencia se calcula sin IA: el alimento se revisa contr
 }
 ```
 
-<p class="caption"><strong>Figura 199</strong><br><em>Captura de Swagger: operación de sugerencia de plan</em></p>
+<p class="caption"><strong>Figura 195</strong><br><em>Captura de Swagger: operación de sugerencia de plan</em></p>
 
 ![Swagger: sugerencia de plan](../assets/img/chapter4/sprint2/swagger-plan-fit.png)
 
@@ -2778,7 +2784,7 @@ Respuesta `200 OK`. Devuelve lo registrado en el día, las metas publicadas y lo
 
 Respuesta `200 OK` con un archivo `healthify-mis-datos-2026-11-03.zip`. Trae seis CSV: `perfil.csv`, `diario.csv`, `autopesajes.csv`, `metas.csv`, `consultas.csv` y `vinculos.csv`, en UTF-8 con BOM, separados por comas, escapados según RFC 4180, con fechas ISO 8601 y encabezados en el idioma del paciente. No incluye diagnóstico, fundamento clínico, base de cálculo ni IMC. Si otra cuenta pide la copia de este paciente, el servicio responde `403`.
 
-<p class="caption"><strong>Figura 200</strong><br><em>Captura de Swagger: operación de descarga de datos</em></p>
+<p class="caption"><strong>Figura 196</strong><br><em>Captura de Swagger: operación de descarga de datos</em></p>
 
 ![Swagger: descarga de datos](../assets/img/chapter4/sprint2/swagger-data-export.png)
 
@@ -2821,11 +2827,11 @@ Durante el Sprint 2 se republicó el landing page, se desplegaron siete versione
 
 *Releases.* Cada pull request de `develop` a `main` (#11, #13, #15, #17, #19, #21 y #23) disparó el flujo `Release`, que compila la solución, lee `<Version>` de `Healthify.Platform.csproj` y publica `v1.1.0`, `v1.1.1`, `v1.2.0`, `v1.3.0`, `v1.4.0`, `v1.5.0` y `v1.6.0`. Las siete ejecuciones terminaron correctamente.
 
-<p class="caption"><strong>Figura 201</strong><br><em>Captura de GitHub Actions: ejecuciones del flujo Release del backend en el Sprint 2</em></p>
+<p class="caption"><strong>Figura 197</strong><br><em>Captura de GitHub Actions: ejecuciones del flujo Release del backend en el Sprint 2</em></p>
 
 ![Ejecuciones del flujo Release](../assets/img/chapter4/sprint2/gh-platform-actions.png)
 
-<p class="caption"><strong>Figura 202</strong><br><em>Captura de GitHub: release v1.6.0 del backend</em></p>
+<p class="caption"><strong>Figura 198</strong><br><em>Captura de GitHub: release v1.6.0 del backend</em></p>
 
 ![Releases del backend](../assets/img/chapter4/sprint2/gh-platform-releases.png)
 
@@ -2854,11 +2860,11 @@ Durante el Sprint 2 se republicó el landing page, se desplegaron siete versione
 
 El `applicationId` es `pe.edu.upc.healthify` y la versión al cierre del sprint es `2.1.0`. Las ejecuciones de `CI` y `Distribute` de las versiones 1.8.0 a 2.1.0 terminaron en verde, salvo una ejecución cancelada de la rama `feature/sign-up-terms-acceptance`.
 
-<p class="caption"><strong>Figura 203</strong><br><em>Captura de GitHub Actions: flujos CI y Distribute de la aplicación Android</em></p>
+<p class="caption"><strong>Figura 199</strong><br><em>Captura de GitHub Actions: flujos CI y Distribute de la aplicación Android</em></p>
 
 ![Actions de la aplicación Android](../assets/img/chapter4/sprint2/gh-android-actions.png)
 
-<p class="caption"><strong>Figura 204</strong><br><em>Captura de GitHub: release v2.1.0 de la aplicación Android con el APK</em></p>
+<p class="caption"><strong>Figura 200</strong><br><em>Captura de GitHub: release v2.1.0 de la aplicación Android con el APK</em></p>
 
 ![Releases de la aplicación Android](../assets/img/chapter4/sprint2/gh-android-releases.png)
 
@@ -2870,11 +2876,11 @@ El `applicationId` es `pe.edu.upc.healthify` y la versión al cierre del sprint 
 
 *Firma y distribución.* `distribute.yml` se ejecuta con cada push a `main`: comprueba que la versión de `pubspec.yaml` sea nueva, compila el APK firmado, lo sube a Firebase App Distribution para el grupo `qa` y crea el release en GitHub con el APK. Usa los mismos nombres de secretos que la app Android. La primera ejecución (`Release/0.6.0`) falló; desde `v1.0.0` todas terminaron correctamente. El `applicationId` es `pe.edu.upc.healthify.practitioner`, distinto del de la app Android, de modo que las dos apps se pueden instalar en el mismo teléfono.
 
-<p class="caption"><strong>Figura 205</strong><br><em>Captura de GitHub Actions: flujos CI y Distribute de la aplicación Flutter</em></p>
+<p class="caption"><strong>Figura 201</strong><br><em>Captura de GitHub Actions: flujos CI y Distribute de la aplicación Flutter</em></p>
 
 ![Actions de la aplicación Flutter](../assets/img/chapter4/sprint2/gh-flutter-actions.png)
 
-<p class="caption"><strong>Figura 206</strong><br><em>Captura de GitHub: release v1.3.1 de la aplicación Flutter con el APK</em></p>
+<p class="caption"><strong>Figura 202</strong><br><em>Captura de GitHub: release v1.3.1 de la aplicación Flutter con el APK</em></p>
 
 ![Releases de la aplicación Flutter](../assets/img/chapter4/sprint2/gh-flutter-releases.png)
 
@@ -2886,35 +2892,33 @@ Los cinco integrantes tienen commits en los cuatro repositorios. En el backend y
 
 Backend (`healthify-platform`):
 
-<p class="caption"><strong>Figura 207</strong><br><em>Captura de GitHub: contribuyentes del backend en el Sprint 2</em></p>
+<p class="caption"><strong>Figura 203</strong><br><em>Captura de GitHub: contribuyentes del backend en el Sprint 2</em></p>
 
 ![Contribuyentes del backend](../assets/img/chapter4/sprint2/gh-platform-contributors.png)
 
 Landing page (`healthify-website`):
 
-<p class="caption"><strong>Figura 208</strong><br><em>Captura de GitHub: contribuyentes del landing page en el Sprint 2</em></p>
+<p class="caption"><strong>Figura 204</strong><br><em>Captura de GitHub: contribuyentes del landing page en el Sprint 2</em></p>
 
 ![Contribuyentes del landing page](../assets/img/chapter4/sprint2/gh-website-contributors.png)
 
 Aplicación Android (`healthify-android-app`):
 
-<p class="caption"><strong>Figura 209</strong><br><em>Captura de GitHub: contribuyentes de la aplicación Android en el Sprint 2</em></p>
+<p class="caption"><strong>Figura 205</strong><br><em>Captura de GitHub: contribuyentes de la aplicación Android en el Sprint 2</em></p>
 
 ![Contribuyentes de la aplicación Android](../assets/img/chapter4/sprint2/gh-android-contributors.png)
 
 Aplicación Flutter (`healthify-flutter-app`):
 
-<p class="caption"><strong>Figura 210</strong><br><em>Captura de GitHub: contribuyentes de la aplicación Flutter en el Sprint 2</em></p>
+<p class="caption"><strong>Figura 206</strong><br><em>Captura de GitHub: contribuyentes de la aplicación Flutter en el Sprint 2</em></p>
 
 ![Contribuyentes de la aplicación Flutter](../assets/img/chapter4/sprint2/gh-flutter-contributors.png)
-
-<div style="page-break-after: always"></div>
 
 ### 4.2.3. Sprint 3
 
 #### 4.2.3.1. Sprint Planning 3
 
-El Sprint 3 se desarrolló entre el 05/11/2026 y el 28/11/2026. Abarca tres productos: los **RESTful Web Services**, la **aplicación móvil Android** y la **aplicación Flutter** del nutricionista. El landing page no tuvo cambios. El sprint atiende dos problemas de la evaluación heurística (sección 4.3.3): la invitación QR que solo se podía mostrar en pantalla (problema #8) y la pestaña Seguimiento con demasiados bloques para un celular pequeño (problema #10). También agrega el recordatorio de cada consulta por correo.
+El Sprint 3 se desarrolló entre el 05/11/2026 y el 28/11/2026. Abarca cuatro productos: el **landing page**, los **RESTful Web Services**, la **aplicación móvil Android** y la **aplicación Flutter** del nutricionista. El sprint atiende dos problemas de la evaluación heurística (sección 4.3.3): la invitación QR que solo se podía mostrar en pantalla (problema #8) y la pestaña Seguimiento con demasiados bloques para un celular pequeño (problema #10). También agrega el recordatorio de cada consulta por correo, y el landing page publica la versión 3.0.0, que informa el costo y la compatibilidad de la app (problemas #7 y #9).
 
 <p class="caption"><strong>Tabla 279</strong><br><em>Datos de la reunión de Sprint Planning 3</em></p>
 <table>
@@ -2947,7 +2951,7 @@ El Sprint 3 se desarrolló entre el 05/11/2026 y el 28/11/2026. Abarca tres prod
   </tr>
   <tr>
     <td colspan="2">Sprint 2 Review Summary</td>
-    <td colspan="2">Se publicaron el landing page V10, las versiones 1.1.0 a 1.6.0 del backend, la app Android 2.1.0 y la app Flutter 1.3.1, las dos últimas firmadas y distribuidas por Firebase App Distribution. El Product Owner aceptó las 26 historias del sprint (106 Story Points), entre ellas las diez que habían quedado pendientes del Sprint 1. La evaluación heurística de las entrevistas de validación registró once problemas; los problemas #8 y #10 quedaron para este sprint.</td>
+    <td colspan="2">Se publicaron el landing page V10, las versiones 1.1.0 a 1.6.0 del backend, la app Android 2.1.0 y la app Flutter 1.3.1, las dos últimas firmadas y distribuidas por Firebase App Distribution. El Product Owner aceptó las 26 historias del sprint (106 Story Points), entre ellas las diez que habían quedado pendientes del Sprint 1. La evaluación heurística de las entrevistas de validación registró diez problemas; los problemas #8 y #10 quedaron para este sprint.</td>
   </tr>
   <tr>
     <td colspan="2">Sprint 2 Retrospective Summary</td>
@@ -2962,15 +2966,15 @@ El Sprint 3 se desarrolló entre el 05/11/2026 y el 28/11/2026. Abarca tres prod
   </tr>
   <tr>
     <td colspan="2">Sprint 3 Velocity</td>
-    <td colspan="2">30 Story Points</td>
+    <td colspan="2">33 Story Points</td>
   </tr>
   <tr>
     <td colspan="2">Sum of Story Points</td>
-    <td colspan="2">30 Story Points (seis historias aceptadas en sprints anteriores que suman un escenario nuevo)</td>
+    <td colspan="2">33 Story Points (seis historias aceptadas en sprints anteriores que suman un escenario nuevo y la spike story SS03)</td>
   </tr>
 </table>
 
-La velocidad baja de 106 a 30 Story Points porque el sprint retoma seis historias que el Product Owner ya había aceptado. Cada una suma un escenario de aceptación nuevo en la sección 2.4.1. Historias incluidas en el Sprint 3:
+La velocidad baja de 106 a 33 Story Points porque el sprint retoma seis historias que el Product Owner ya había aceptado. Cada una suma un escenario de aceptación nuevo en la sección 2.4.1. El sprint también cierra la spike story SS03, cuya regla de escalamiento se aplicó desde el Sprint 1. Historias incluidas en el Sprint 3:
 
 <p class="caption"><strong>Tabla 280</strong><br><em>Historias de usuario incluidas en el Sprint 3</em></p>
 
@@ -2982,11 +2986,12 @@ La velocidad baja de 106 a 30 Story Points porque el sprint retoma seis historia
 | EP05 | US20 | Acceso al expediente unificado del paciente | Pestañas del expediente en pantallas pequeñas | 5 |
 | EP04 | US39 | Agenda de consultas | Recordatorio de consulta por correo | 5 |
 | EP_TS | TS10 | Servicios de agenda y respuesta previa a la consulta | Recordatorio de consulta por correo | 5 |
-| | | **Total** | | **30** |
+| EP_SS | SS03 | Investigación y definición de la lógica de la señal de consistencia | Investigación previa (aplicada desde el Sprint 1) | 3 |
+| | | **Total** | | **33** |
 
 #### 4.2.3.2. Aspect Leaders and Collaborators
 
-Los aspectos del Sprint 3 siguen la división de los sprints anteriores: en el backend y en las apps, cada aspecto es un bloque de funcionalidad con su propia rama. La columna de un aspecto marca con **L** al líder, que responde por su diseño, sus commits y su pull request, y con **C** a quienes colaboran en él revisando el pull request o escribiendo parte de sus commits.
+Los aspectos del Sprint 3 siguen la división de los sprints anteriores: en el landing page, el backend y las apps, cada aspecto es un bloque de funcionalidad con su propia rama. La columna de un aspecto marca con **L** al líder, que responde por su diseño, sus commits y su pull request, y con **C** a quienes colaboran en él revisando el pull request o escribiendo parte de sus commits.
 
 **Backend (RESTful Web Services)**
 
@@ -3033,19 +3038,33 @@ Los aspectos del Sprint 3 siguen la división de los sprints anteriores: en el b
 | Vergaray Calderon, Rose Almendra | rosealmendra | L | C |
 | Villarreal Bazan, Angel Martin | Nevatrix | C | C |
 
-Cada aspecto lo escribió su líder en una sola rama. En el backend, Mora Rivera escribió el núcleo y Villarreal Bazan la entrega; en la app Android, Del Aguila Del Aguila escribió el código a mano y Villarreal Bazan el Seguimiento compacto. Nevatrix integró las ramas a `develop` y `main` en los tres repositorios.
+**Landing Page**
+
+- **Costo, compatibilidad y términos:** información de costo y de compatibilidad bajo los botones de descarga, pregunta frecuente sobre el costo, términos y condiciones actualizados y versión 3.0.0 (problemas #7 y #9 de la evaluación heurística).
+
+<p class="caption"><strong>Tabla 284</strong><br><em>Líderes y colaboradores del landing page en el Sprint 3</em></p>
+
+| Team Member (Last Name, First Name) | GitHub Username | Costo, compatibilidad y términos |
+|---|---|:---:|
+| Del Aguila Del Aguila, Olenka Priscilla | olenkisha14 | C |
+| Espinoza Cruz, Angela Milagros | Emy127 | C |
+| Mora Rivera, Joel Fernando | xJoelFMRx | C |
+| Vergaray Calderon, Rose Almendra | rosealmendra | C |
+| Villarreal Bazan, Angel Martin | Nevatrix | L |
+
+Cada aspecto lo escribió su líder en una sola rama. En el landing page, Villarreal Bazan escribió los cambios de la versión 3.0.0; en el backend, Mora Rivera escribió el núcleo y Villarreal Bazan la entrega; en la app Android, Del Aguila Del Aguila escribió el código a mano y Villarreal Bazan el Seguimiento compacto. Nevatrix integró las ramas a `develop` y `main` en los cuatro repositorios.
 
 #### 4.2.3.3. Sprint Backlog 3
 
-El objetivo del Sprint 3 es que el paciente pueda vincularse sin escanear el QR, que la pestaña Seguimiento quepa en un celular pequeño y que cada consulta se recuerde por correo. Las tareas sin historia asociada publican las versiones de cada producto.
+El objetivo del Sprint 3 es que el paciente pueda vincularse sin escanear el QR, que la pestaña Seguimiento quepa en un celular pequeño y que cada consulta se recuerde por correo. Las tareas sin historia asociada atienden en el landing page los problemas #7 y #9 de la evaluación heurística y publican las versiones de cada producto.
 
-<p class="caption"><strong>Figura 211</strong><br><em>Tablero de Trello del Sprint 3</em></p>
+<p class="caption"><strong>Figura 207</strong><br><em>Tablero de Trello del Sprint 3</em></p>
 
 ![Board Sprint 3](../assets/img/chapter4/sprint3/trello.png)
 
 URL del Board (Trello): [Enlace del Trello](https://trello.com/b/42wgo6Jo/sprint-backlog-3-healthify)
 
-<p class="caption"><strong>Tabla 284</strong><br><em>Sprint Backlog 3: tareas por historia de usuario</em></p>
+<p class="caption"><strong>Tabla 285</strong><br><em>Sprint Backlog 3: tareas por historia de usuario</em></p>
 
 | US ID | US Title | Task ID | Task Title | Description | Est. (h) | Assigned To | Status |
 |---|---|---|---|---|:---:|---|---|
@@ -3078,38 +3097,44 @@ URL del Board (Trello): [Enlace del Trello](https://trello.com/b/42wgo6Jo/sprint
 | US04 | Generación de invitación QR para un nuevo paciente | T27 | Agrupar el token de invitación | Agregar a `InvitationToken` la forma en bloques de cuatro, que se vuelve a escribir como el mismo token. | 2 | Espinoza Cruz, Angela Milagros | Done |
 | US04 | Generación de invitación QR para un nuevo paciente | T28 | Copiar y compartir el código de invitación | Agregar `share_plus` y los botones Copiar y Compartir, que envían el token real y se desactivan cuando la invitación vence. | 5 | Espinoza Cruz, Angela Milagros | Done |
 | — | — | T29 | Publicar la versión 1.4.0 de la app Flutter | Fijar la versión 1.4.0 en `pubspec.yaml`. | 1 | Espinoza Cruz, Angela Milagros | Done |
+| — | — | T30 | Informar el costo y la compatibilidad en Inicio | Agregar debajo de los botones de descarga del hero y del menú móvil «Gratis para pacientes y nutricionistas» y «Android 7.0 o superior · iOS: próximamente», y «Gratis» en el CTA final, en español e inglés (problemas #7 y #9). | 2 | Villarreal Bazan, Angel Martin | Done |
+| — | — | T31 | Agregar la pregunta frecuente sobre el costo | Agregar a las preguntas frecuentes de «Nosotros» «¿Healthify tiene costo?», con su respuesta en español e inglés, y los requisitos de descarga de la página (problema #7). | 2 | Villarreal Bazan, Angel Martin | Done |
+| — | — | T32 | Informar la compatibilidad en Contacto | Actualizar los requisitos de descarga de `contact.html` con el costo y la disponibilidad para iOS (problemas #7 y #9). | 1 | Villarreal Bazan, Angel Martin | Done |
+| — | — | T33 | Actualizar los términos y condiciones | Aclarar en `terms.html` la disponibilidad de la app y el tratamiento de los datos, y actualizar la fecha de la última modificación en los textos y las metaetiquetas. | 3 | Villarreal Bazan, Angel Martin | Done |
+| — | — | T34 | Publicar la versión 3.0.0 del landing page | Integrar la rama `feature/free-availability-and-terms-update` en `develop` (pull request #15) y publicar `v3.0.0` en `main` (pull request #16). | 1 | Villarreal Bazan, Angel Martin | Done |
 
-La estimación total es de 102 horas en 29 tareas, y las 29 quedaron en Done. Villarreal Bazan tuvo 50 horas; Del Aguila Del Aguila, 16; Mora Rivera, 15; Vergaray Calderon, 13, y Espinoza Cruz, 8.
+La estimación total es de 111 horas en 34 tareas, y las 34 quedaron en Done. Villarreal Bazan tuvo 59 horas; Del Aguila Del Aguila, 16; Mora Rivera, 15; Vergaray Calderon, 13, y Espinoza Cruz, 8.
 
 #### 4.2.3.4. Development Evidence for Sprint Review
 
-En el Sprint 3 el equipo trabajó sobre tres repositorios. En el backend se agregó el recordatorio de consulta por correo, que llegó en las versiones 2.0.0 y 2.0.1. En la app Android, el paciente puede escribir a mano el código de invitación y la pestaña Seguimiento se rediseñó como un panel compacto (versión 2.2.0). En la app Flutter, la nutricionista puede copiar y compartir el código de invitación, y Seguimiento tiene el mismo panel compacto (versión 1.4.0). El landing page no tuvo cambios.
+En el Sprint 3 el equipo trabajó sobre cuatro repositorios. En el backend se agregó el recordatorio de consulta por correo, que llegó en las versiones 2.0.0 y 2.0.1; la versión 2.0.2 agregó el flujo `CI` y corrigió la precisión de las fechas del consentimiento en `care_links`. En la app Android, el paciente puede escribir a mano el código de invitación y la pestaña Seguimiento se rediseñó como un panel compacto (versión 2.2.0). En la app Flutter, la nutricionista puede copiar y compartir el código de invitación, y Seguimiento tiene el mismo panel compacto (versión 1.4.0). En el landing page, la versión 3.0.0 informa que la app es gratuita y que la versión para iOS llegará más adelante, agrega la pregunta frecuente sobre el costo y actualiza los términos.
 
 El trabajo siguió GitFlow como en los sprints anteriores. La columna **Branch** indica la rama en la que se hizo el commit, y las ramas `develop` y `main` solo muestran los merges de pull requests. Cada commit aparece una sola vez.
 
-<p class="caption"><strong>Tabla 285</strong><br><em>Pull requests y releases por producto en el Sprint 3</em></p>
+<p class="caption"><strong>Tabla 286</strong><br><em>Pull requests y releases por producto en el Sprint 3</em></p>
 
 | Producto | Repositorio | Pull requests | Releases |
 |---|---|:---:|---|
-| Web Services | `healthify-platform` | 5 (#24 a #28) | `v2.0.0`, `v2.0.1` |
+| Web Services | `healthify-platform` | 8 (#24 a #31) | `v2.0.0`, `v2.0.1`, `v2.0.2` |
 | Mobile Application (Android) | `healthify-android-app` | 3 (#36 a #38) | `v2.2.0` |
 | Mobile Application (Flutter) | `healthify-flutter-app` | 3 (#23 a #25) | `v1.4.0` |
+| Landing Page | `healthify-website` | 2 (#15 y #16) | `v3.0.0` |
 
-<p class="caption"><strong>Figura 212</strong><br><em>Captura de GitHub: pull requests del backend en el Sprint 3</em></p>
+<p class="caption"><strong>Figura 208</strong><br><em>Captura de GitHub: pull requests del backend en el Sprint 3</em></p>
 
 ![Pull requests del backend](../assets/img/chapter4/sprint3/gh-platform-pulls.png)
 
-<p class="caption"><strong>Figura 213</strong><br><em>Captura de GitHub: pull requests de la aplicación Android en el Sprint 3</em></p>
+<p class="caption"><strong>Figura 209</strong><br><em>Captura de GitHub: pull requests de la aplicación Android en el Sprint 3</em></p>
 
 ![Pull requests de la aplicación Android](../assets/img/chapter4/sprint3/gh-android-pulls.png)
 
-<p class="caption"><strong>Figura 214</strong><br><em>Captura de GitHub: pull requests de la aplicación Flutter en el Sprint 3</em></p>
+<p class="caption"><strong>Figura 210</strong><br><em>Captura de GitHub: pull requests de la aplicación Flutter en el Sprint 3</em></p>
 
 ![Pull requests de la aplicación Flutter](../assets/img/chapter4/sprint3/gh-flutter-pulls.png)
 
 **Web Services (backend)**
 
-<p class="caption"><strong>Tabla 286</strong><br><em>Commits del Sprint 3 del backend</em></p>
+<p class="caption"><strong>Tabla 287</strong><br><em>Commits del Sprint 3 del backend</em></p>
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on |
 |---|---|---|---|---|---|
@@ -3136,10 +3161,19 @@ El trabajo siguió GitFlow como en los sprints anteriores. La columna **Branch**
 | upc-pre-202620-1acc0238-13981-nutrisync/healthify-platform | `feature/follow-up-reminder-delivery` | 290e8a0 | chore(csproj): bump project version to 2.0.1 | — | 16/11/2026 |
 | upc-pre-202620-1acc0238-13981-nutrisync/healthify-platform | `develop` | 66a3828 | Merge pull request #27 from upc-pre-202620-1acc0238-13981-nutrisync/feature/follow-up-reminder-delivery | Feature/follow up reminder delivery | 16/11/2026 |
 | upc-pre-202620-1acc0238-13981-nutrisync/healthify-platform | `main` | eb34372 | Merge pull request #28 from upc-pre-202620-1acc0238-13981-nutrisync/develop | Release/2.0.1 | 16/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-platform | `feature/ci-integration-tests` | bc7eee2 | feat(ci): add CI workflow for testing with MySQL integration | — | 27/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-platform | `feature/ci-integration-tests` | 7fe9fe5 | chore(csproj): bump project version to 2.0.2 | — | 27/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-platform | `develop` | 35be50a | Merge pull request #29 from upc-pre-202620-1acc0238-13981-nutrisync/feature/ci-integration-tests | Feature/ci integration tests | 27/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-platform | `feature/ci-integration-tests` | 5dfa21b | chore: add migration to update precision of consent timestamp columns in care_links table | — | 27/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-platform | `feature/ci-integration-tests` | 502ce18 | fix: update datetime column types for consent properties in CareLink configuration | — | 27/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-platform | `feature/ci-integration-tests` | aee08ad | chore: bump project version to 2.0.3 | — | 27/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-platform | `feature/ci-integration-tests` | d34a1da | Revert "chore: bump project version to 2.0.3" | — | 27/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-platform | `develop` | dfb8ad6 | Merge pull request #30 from upc-pre-202620-1acc0238-13981-nutrisync/feature/ci-integration-tests | Feature/ci integration tests | 27/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-platform | `main` | 7fe526a | Merge pull request #31 from upc-pre-202620-1acc0238-13981-nutrisync/develop | Release/2.0.2 | 27/11/2026 |
 
 **Mobile Application (Android)**
 
-<p class="caption"><strong>Tabla 287</strong><br><em>Commits del Sprint 3 de la aplicación Android</em></p>
+<p class="caption"><strong>Tabla 288</strong><br><em>Commits del Sprint 3 de la aplicación Android</em></p>
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on |
 |---|---|---|---|---|---|
@@ -3157,7 +3191,7 @@ El trabajo siguió GitFlow como en los sprints anteriores. La columna **Branch**
 
 **Mobile Application (Flutter)**
 
-<p class="caption"><strong>Tabla 288</strong><br><em>Commits del Sprint 3 de la aplicación Flutter</em></p>
+<p class="caption"><strong>Tabla 289</strong><br><em>Commits del Sprint 3 de la aplicación Flutter</em></p>
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on |
 |---|---|---|---|---|---|
@@ -3171,6 +3205,21 @@ El trabajo siguió GitFlow como en los sprints anteriores. La columna **Branch**
 | upc-pre-202620-1acc0238-13981-nutrisync/healthify-flutter-app | `develop` | 56a7be0 | Merge pull request #24 from upc-pre-202620-1acc0238-13981-nutrisync/feature/invite-code-share | Feature/invite code share | 16/11/2026 |
 | upc-pre-202620-1acc0238-13981-nutrisync/healthify-flutter-app | `main` | b323fcf | Merge pull request #25 from upc-pre-202620-1acc0238-13981-nutrisync/develop | Release/1.4.0 | 16/11/2026 |
 
+**Landing Page**
+
+<p class="caption"><strong>Tabla 290</strong><br><em>Commits del Sprint 3 del landing page</em></p>
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on |
+|---|---|---|---|---|---|
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-website | `feature/free-availability-and-terms-update` | c108dc4 | feat(about-us): update download requirements and add FAQ about app cost | — | 27/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-website | `feature/free-availability-and-terms-update` | 5906ca5 | feat(contact): update download requirements to include iOS availability and clarify app cost | — | 27/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-website | `feature/free-availability-and-terms-update` | 24d13f6 | feat(index): update download requirements to include iOS availability and clarify app cost | — | 27/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-website | `feature/free-availability-and-terms-update` | 0ac2408 | feat(terms): update terms and conditions to clarify app availability and data handling | — | 27/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-website | `feature/free-availability-and-terms-update` | c2d5b55 | feat(i18n): update terms meta information to reflect new last updated date | — | 27/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-website | `feature/free-availability-and-terms-update` | 766271d | feat(i18n): update patient name in translations to reflect correct information | — | 27/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-website | `develop` | 575f9fa | Merge pull request #15 from upc-pre-202620-1acc0238-13981-nutrisync/feature/free-availability-and-terms-update | Feature/free availability and terms update | 27/11/2026 |
+| upc-pre-202620-1acc0238-13981-nutrisync/healthify-website | `main` | e4f2b4b | Merge pull request #16 from upc-pre-202620-1acc0238-13981-nutrisync/develop | Release/2.3.0 | 27/11/2026 |
+
 #### 4.2.3.5. Testing Suite Evidence for Sprint Review
 
 El Sprint 3 amplía las tres suites automatizadas. Como en los sprints anteriores, los criterios de aceptación están en Gherkin en la sección 2.4.1 y los escenarios se automatizaron como pruebas cuyo nombre describe el comportamiento.
@@ -3179,9 +3228,42 @@ El Sprint 3 amplía las tres suites automatizadas. Como en los sprints anteriore
 
 La suite está en `Healthify.Platform.Tests`, con xUnit y NSubstitute. El sprint agregó cinco clases de prueba con 67 métodos `[Fact]` y `[Theory]`, y una clase de apoyo (`InMemoryFollowUpReminders`) que guarda en memoria la agenda y los recordatorios enviados.
 
-El backend sigue sin un flujo de CI que corra las pruebas, así que el equipo ejecutó `dotnet test healthify-platform.sln` sobre `main` (v2.0.1). El resultado fue de **1553 pruebas: 1517 superadas, 0 con error y 36 omitidas**, frente a las 1472 del cierre del Sprint 2. Las 36 omitidas son las pruebas de integración contra MySQL, que solo corren cuando está definida la variable `HEALTHIFY_IT_MYSQL`.
+Antes de agregar el flujo de CI, el equipo ejecutó `dotnet test healthify-platform.sln` sobre `main` (v2.0.1) y obtuvo **1553 pruebas: 1517 superadas, 0 con error y 36 omitidas**, frente a las 1472 del cierre del Sprint 2. Las 36 omitidas eran las pruebas de integración contra MySQL, que solo corren cuando está definida la variable `HEALTHIFY_IT_MYSQL`.
 
-<p class="caption"><strong>Tabla 289</strong><br><em>Clases de prueba agregadas al backend en el Sprint 3</em></p>
+Para ejecutarlas, el equipo levantó MySQL 8.4 con `docker compose up -d healthify-mysql`, definió `HEALTHIFY_IT_MYSQL` con la cadena de conexión y repitió la ejecución. El resultado fue de **1553 pruebas: 1553 superadas, 0 con error y 0 omitidas**, en 469,6 s. Cada prueba de integración crea su propia base de datos `healthify_it_<guid>` y la borra al terminar, pase o falle.
+
+<p class="caption"><strong>Figura 211</strong><br><em>Ejecución local de las 1553 pruebas del backend con MySQL 8.4, sin pruebas omitidas</em></p>
+
+![Pruebas del backend en local](../assets/img/chapter4/sprint3/backend-tests-local.png)
+
+Después se agregó el flujo `CI` (`.github/workflows/ci.yml`), publicado con la versión 2.0.2 del backend. Se ejecuta en cada pull request hacia `develop` y `main`: levanta un servicio `mysql:8.4`, compila en *Release*, corre las pruebas con `HEALTHIFY_IT_MYSQL` definida y guarda el resultado `.trx` como artefacto. En el pull request #31 (Release/2.0.2) corrió las 1553 pruebas sin errores ni omisiones en 55 s.
+
+<p class="caption"><strong>Figura 212</strong><br><em>Captura de GitHub Actions: el flujo CI del backend corre las 1553 pruebas en el pull request #31</em></p>
+
+![Flujo CI del backend](../assets/img/chapter4/sprint3/backend-ci-run.png)
+
+Las 36 pruebas de integración se reparten así:
+
+<p class="caption"><strong>Tabla 291</strong><br><em>Pruebas de integración del backend contra MySQL</em></p>
+
+| Bounded context | Clase | Pruebas | Qué comprueba |
+| --- | --- | :---: | --- |
+| IAM | `IamSessionMySqlTests` | 5 | La columna de idioma y los tokens de actualización al iniciar sesión, rotarlos, reutilizarlos y cerrar sesión. |
+| IAM | `UsersByIdsFacadeTests` | 1 | Los nombres de una lista de usuarios se leen en una sola consulta. |
+| Intake & Body Response | `MealPhotoMySqlTests` | 5 | Las migraciones del reconocimiento por foto, un solo alimento ante dos análisis simultáneos, el análisis guardado sin imagen y un `clientEntryId` reenviado que no duplica. |
+| Intake & Body Response | `SelfWeighInMySqlTests` | 5 | Las columnas del protocolo, el identificador de cliente único por paciente y el recálculo de la tendencia. |
+| Intake & Body Response | `DiaryRangeMySqlTests` | 1 | El diario de un rango de días se filtra en la base por la hora local declarada. |
+| Intake & Body Response | `MealGroupMySqlTests` | 1 | El grupo de comida y su origen se guardan y se leen. |
+| Monitoring & Adherence | `PreVisitCheckInMySqlTests` | 2 | Las preguntas del check-in en JSON y un solo check-in por consulta. |
+| Monitoring & Adherence | `WeeklySummaryMySqlTests` | 2 | El resumen semanal, uno por paciente y semana, y su purga. |
+| Nutritional Care | `SecondConsultationMySqlTests` | 4 | La primera y la segunda consulta con los repositorios y la transacción reales. |
+| Nutritional Care | `PlanProposalAcceptanceMySqlTests` | 2 | Aceptar una propuesta escribe la nueva versión del plan y resuelve el ítem en una sola transacción. |
+| Nutritional Care | `PlanProposalFollowUpMySqlTests` | 2 | El mensaje del borrador de publicación y la recuperación de la cola de propuestas. |
+| Nutritional Care | `GeneratedTextLanguageMySqlTests` | 2 | El código del motivo de cambio y los dos idiomas de una propuesta, y su migración. |
+| Shared (IA) | `AiPersistenceMySqlTests` | 2 | La auditoría de IA con su cuota y sus purgas, y las preferencias de IA del paciente. |
+| Read Models | `SessionMappingsMySqlTests` | 2 | Las columnas de las migraciones del sprint pasan por los mapeos de EF Core. |
+
+<p class="caption"><strong>Tabla 292</strong><br><em>Clases de prueba agregadas al backend en el Sprint 3</em></p>
 
 | Historia | Clase de prueba (métodos) | Comportamientos verificados |
 |---|---|---|
@@ -3191,7 +3273,7 @@ El backend sigue sin un flujo de CI que corra las pruebas, así que el equipo ej
 | US39 | `FollowUpReminderDeliveryTests` (9) | Sin servidor ni remitente no se envía nada y no se lanza ningún error; el trabajo ejecuta un ciclo al iniciar, un ciclo con error no lo detiene y, desactivado, nunca abre un ámbito. |
 | US39 | `FollowUpReminderEmailTemplateTests` (14) | La hora se escribe en la zona horaria del consultorio, el correo en inglés usa reloj de 12 horas, el enlace de videollamada solo aparece si es `https`, la preparación solo va al paciente y los nombres se codifican como HTML. |
 
-<p class="caption"><strong>Tabla 290</strong><br><em>Commits de pruebas del backend en el Sprint 3</em></p>
+<p class="caption"><strong>Tabla 293</strong><br><em>Commits de pruebas del backend en el Sprint 3</em></p>
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on |
 |---|---|---|---|---|---|
@@ -3202,7 +3284,7 @@ El backend sigue sin un flujo de CI que corra las pruebas, así que el equipo ej
 
 Las pruebas unitarias están en `app/src/test`, con JUnit 4, MockK, Turbine y `kotlinx-coroutines-test`, y el flujo `CI` las ejecuta en cada pull request con `./gradlew lintDebug testDebugUnitTest assembleDebug`. La suite pasó de 652 pruebas en 71 clases a 687 pruebas en 73 clases. Las ejecuciones de `CI` sobre `develop` y la del release 2.2.0 terminaron en verde (sección 4.2.3.8). El sprint también agregó las primeras pruebas de interfaz, con Compose UI Test en `app/src/androidTest`: 34 pruebas en tres clases. Estas necesitan un emulador o un teléfono (`./gradlew connectedDebugAndroidTest`), por lo que el flujo `CI` no las ejecuta.
 
-<p class="caption"><strong>Tabla 291</strong><br><em>Clases de prueba agregadas a la aplicación Android en el Sprint 3</em></p>
+<p class="caption"><strong>Tabla 294</strong><br><em>Clases de prueba agregadas a la aplicación Android en el Sprint 3</em></p>
 
 | Historia | Clase de prueba (pruebas) | Tipo | Comportamientos verificados |
 |---|---|---|---|
@@ -3212,7 +3294,7 @@ Las pruebas unitarias están en `app/src/test`, con JUnit 4, MockK, Turbine y `k
 | US16 | `PatientFollowUpTabTest` (10) | Interfaz | Los indicadores muestran sus valores, el resumen con IA y el Diario de hoy se pliegan y se abren, y un día sin comidas lo indica. |
 | US20 | `PatientTabRowTest` (4) | Interfaz | Las cuatro pestañas caben en una pantalla de 360 dp y el espacio entre etiquetas es parejo. |
 
-<p class="caption"><strong>Tabla 292</strong><br><em>Commits de pruebas de la aplicación Android en el Sprint 3</em></p>
+<p class="caption"><strong>Tabla 295</strong><br><em>Commits de pruebas de la aplicación Android en el Sprint 3</em></p>
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on |
 |---|---|---|---|---|---|
@@ -3227,7 +3309,7 @@ Los tres primeros commits traen la funcionalidad junto con sus pruebas.
 
 La suite está en `test/`, con `flutter_test`, `bloc_test` y `mocktail`. El sprint agregó cuatro archivos de prueba con 33 casos declarados, y la suite pasó de 69 archivos y 869 casos a 73 archivos y 902 casos. Con `flutter test` sobre la versión 1.4.0 pasan las **1032 pruebas**, sin fallas (991 al cierre del Sprint 2). El CI reporta más pruebas que casos declarados porque algunas se generan en bucles.
 
-<p class="caption"><strong>Tabla 293</strong><br><em>Archivos de prueba agregados a la aplicación Flutter en el Sprint 3</em></p>
+<p class="caption"><strong>Tabla 296</strong><br><em>Archivos de prueba agregados a la aplicación Flutter en el Sprint 3</em></p>
 
 | Historia | Archivo de prueba (casos) | Comportamientos verificados |
 |---|---|---|
@@ -3236,7 +3318,7 @@ La suite está en `test/`, con `flutter_test`, `bloc_test` y `mocktail`. El spri
 | US16 | `patient_follow_up_tab_test` (12) | Los indicadores caben en un teléfono pequeño, el resumen con IA y el diario se pliegan y se abren, el encabezado anuncia «Mostrar» u «Ocultar» al lector de pantalla y una medición faltante se muestra con un guion. |
 | US20 | `patient_tab_bar_test` (5) | Las cuatro pestañas caben en 360 de ancho, el espacio entre etiquetas es parejo y, con texto muy grande, las etiquetas se desplazan sin desbordarse. |
 
-<p class="caption"><strong>Tabla 294</strong><br><em>Commits de pruebas de la aplicación Flutter en el Sprint 3</em></p>
+<p class="caption"><strong>Tabla 297</strong><br><em>Commits de pruebas de la aplicación Flutter en el Sprint 3</em></p>
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on |
 |---|---|---|---|---|---|
@@ -3249,13 +3331,13 @@ En la app Flutter cada commit trae la funcionalidad junto con sus pruebas.
 
 #### 4.2.3.6. Execution Evidence for Sprint Review
 
-En el Sprint 3 se desplegaron las versiones 2.0.0 y 2.0.1 del backend, la app Android llegó a la versión 2.2.0 y la app Flutter, a la 1.4.0. Las dos apps siguen distribuyéndose firmadas por Firebase App Distribution y como APK en los releases de GitHub.
+En el Sprint 3 se desplegaron las versiones 2.0.0, 2.0.1 y 2.0.2 del backend, se publicó la versión 3.0.0 del landing page, la app Android llegó a la versión 2.2.0 y la app Flutter, a la 1.4.0. Las dos apps siguen distribuyéndose firmadas por Firebase App Distribution y como APK en los releases de GitHub.
 
 **Mobile Application (Flutter, nutricionista)**
 
 Las capturas corresponden a la app Flutter 1.4.0 en un teléfono Android, con la sesión de una nutricionista y conectada al backend publicado.
 
-<p class="caption"><strong>Figura 215</strong><br><em>Capturas de la aplicación Flutter del nutricionista en el Sprint 3</em></p>
+<p class="caption"><strong>Figura 213</strong><br><em>Capturas de la aplicación Flutter del nutricionista en el Sprint 3</em></p>
 
 <table>
   <tr>
@@ -3264,7 +3346,7 @@ Las capturas corresponden a la app Flutter 1.4.0 en un teléfono Android, con la
   </tr>
   <tr>
     <td valign="top"><strong>Invitar paciente.</strong> Debajo del QR aparece el código para escribir a mano, en bloques de cuatro, con los botones Copiar y Compartir. El código vence en 24 horas y es de un solo uso (US04).</td>
-    <td valign="top"><strong>Seguimiento.</strong> Arriba, el cumplimiento de la semana por día y tres tarjetas: tendencia de peso (−2,8 kg por semana en 4 semanas), días con registro (1 de 7) y última medición (65,0 kg el 12 de noviembre). El Diario de hoy es una sección colapsable (US16, US20).</td>
+    <td valign="top"><strong>Seguimiento.</strong> Arriba, el cumplimiento de la semana por día y tres tarjetas: tendencia de peso (−2,8 kg en 4 semanas), días con registro (1 de 7) y última medición (65,0 kg el 12 de noviembre). El Diario de hoy es una sección colapsable (US16, US20).</td>
   </tr>
 </table>
 
@@ -3272,7 +3354,7 @@ Las capturas corresponden a la app Flutter 1.4.0 en un teléfono Android, con la
 
 La captura corresponde a la app Android 2.2.0 en un teléfono, con la sesión de un paciente que va a vincularse con su nutricionista.
 
-<p class="caption"><strong>Figura 216</strong><br><em>Captura de la aplicación Android del paciente en el Sprint 3</em></p>
+<p class="caption"><strong>Figura 214</strong><br><em>Captura de la aplicación Android del paciente en el Sprint 3</em></p>
 
 <table>
   <tr>
@@ -3285,6 +3367,10 @@ La captura corresponde a la app Android 2.2.0 en un teléfono, con la sesión de
 
 La app Android de la nutricionista muestra el mismo código con Copiar y Compartir, y la misma pestaña Seguimiento compacta que la app Flutter.
 
+**Landing Page**
+
+La versión 3.0.0 del landing page muestra debajo de los botones de descarga que Healthify es gratuito y que funciona en Android 7.0 o superior, con iOS «próximamente», y agrega la pregunta frecuente sobre el costo en «Nosotros». Las capturas son las de la sección 4.3.3 (Figura 237 y Figura 241).
+
 **Web Services**
 
 El recordatorio por correo no tiene pantalla en las apps. Su configuración se describe en la sección 4.2.3.7.
@@ -3295,7 +3381,7 @@ El recordatorio por correo no tiene pantalla en las apps. Su configuración se d
 
 El Sprint 3 no agrega ni retira operaciones. El documento OpenAPI publicado con la versión 2.0.1 sigue describiendo **98 operaciones en 92 rutas**, con 159 esquemas, y las convenciones son las de la sección 4.2.1.7. El recordatorio por correo corre dentro del backend como un trabajo en segundo plano: lee las consultas agendadas que ya crea `POST /api/v1/scheduled-follow-ups` y no necesita que la app llame a ningún endpoint.
 
-<p class="caption"><strong>Tabla 295</strong><br><em>Recursos de documentación de los servicios en el Sprint 3</em></p>
+<p class="caption"><strong>Tabla 298</strong><br><em>Recursos de documentación de los servicios en el Sprint 3</em></p>
 
 | Recurso | Enlace |
 |---|---|
@@ -3305,7 +3391,7 @@ El Sprint 3 no agrega ni retira operaciones. El documento OpenAPI publicado con 
 
 La configuración se documentó en el README del repositorio, junto con las variables de entorno de los sprints anteriores:
 
-<p class="caption"><strong>Tabla 296</strong><br><em>Variables de configuración del recordatorio de consulta</em></p>
+<p class="caption"><strong>Tabla 299</strong><br><em>Variables de configuración del recordatorio de consulta</em></p>
 
 | Variable | Valor por defecto | Uso |
 |---|---|---|
@@ -3322,7 +3408,7 @@ La nutricionista agenda una consulta presencial para el 20/11/2026 a las 10:00 c
 
 Commits relacionados con la documentación de los servicios en el Sprint 3:
 
-<p class="caption"><strong>Tabla 297</strong><br><em>Commits relacionados con la documentación de servicios en el Sprint 3</em></p>
+<p class="caption"><strong>Tabla 300</strong><br><em>Commits relacionados con la documentación de servicios en el Sprint 3</em></p>
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on |
 |---|---|---|---|---|---|
@@ -3332,17 +3418,25 @@ Commits relacionados con la documentación de los servicios en el Sprint 3:
 
 #### 4.2.3.8. Software Deployment Evidence for Sprint Review
 
-Durante el Sprint 3 se desplegaron dos versiones del backend y se distribuyó una versión de cada app. La configuración general de cada producto está en la sección 4.1.4.
+Durante el Sprint 3 se desplegaron tres versiones del backend, se republicó el landing page y se distribuyó una versión de cada app. La configuración general de cada producto está en la sección 4.1.4.
+
+**Landing Page**
+
+*Releases.* El pull request #15 (`feature/free-availability-and-terms-update`) integró en `develop` la información de costo, la disponibilidad para iOS y los términos actualizados, y el pull request #16 los publicó en `main` como `v3.0.0` el 27/11/2026.
+
+*GitHub Pages.* El flujo `pages-build-deployment` publicó `main` en el dominio `landing.healthify.lat` y terminó correctamente.
+
+*URL de despliegue:* https://landing.healthify.lat
 
 **Web Services (backend)**
 
-*Releases.* Los pull requests #26 y #28, de `develop` a `main`, dispararon el flujo `Release`, que publicó `v2.0.0` y `v2.0.1`.
+*Releases.* Los pull requests #26, #28 y #31, de `develop` a `main`, dispararon el flujo `Release`, que publicó `v2.0.0`, `v2.0.1` y `v2.0.2`. La versión 2.0.2 agrega el flujo `CI` (sección 4.2.3.5) y la migración `CareRelationship_ConsentTimestampPrecision`.
 
-<p class="caption"><strong>Figura 217</strong><br><em>Captura de GitHub Actions: ejecuciones del flujo Release del backend en el Sprint 3</em></p>
+<p class="caption"><strong>Figura 215</strong><br><em>Captura de GitHub Actions: ejecuciones del flujo Release del backend en el Sprint 3</em></p>
 
 ![Ejecuciones del flujo Release](../assets/img/chapter4/sprint3/gh-platform-actions.png)
 
-<p class="caption"><strong>Figura 218</strong><br><em>Captura de GitHub: release v2.0.1 del backend</em></p>
+<p class="caption"><strong>Figura 216</strong><br><em>Captura de GitHub: release v2.0.1 del backend</em></p>
 
 ![Releases del backend](../assets/img/chapter4/sprint3/gh-platform-releases.png)
 
@@ -3360,11 +3454,11 @@ Durante el Sprint 3 se desplegaron dos versiones del backend y se distribuyó un
 
 *Integración continua y distribución.* Los flujos `CI` y `Distribute` son los del Sprint 2. Las ejecuciones de `CI` sobre `develop`, tras integrar los pull requests #36 y #37, y la del pull request #38 (`Release/2.2.0`) terminaron en verde. Con el push a `main`, `Distribute` subió la versión 2.2.0 a Firebase App Distribution y creó el release de GitHub con el APK.
 
-<p class="caption"><strong>Figura 219</strong><br><em>Captura de GitHub Actions: flujos CI y Distribute de la aplicación Android en el Sprint 3</em></p>
+<p class="caption"><strong>Figura 217</strong><br><em>Captura de GitHub Actions: flujos CI y Distribute de la aplicación Android en el Sprint 3</em></p>
 
 ![Actions de la aplicación Android](../assets/img/chapter4/sprint3/gh-android-actions.png)
 
-<p class="caption"><strong>Figura 220</strong><br><em>Captura de GitHub: release v2.2.0 de la aplicación Android con el APK</em></p>
+<p class="caption"><strong>Figura 218</strong><br><em>Captura de GitHub: release v2.2.0 de la aplicación Android con el APK</em></p>
 
 ![Releases de la aplicación Android](../assets/img/chapter4/sprint3/gh-android-releases.png)
 
@@ -3372,41 +3466,39 @@ Durante el Sprint 3 se desplegaron dos versiones del backend y se distribuyó un
 
 *Integración continua y distribución.* Las ejecuciones de `CI` de los pull requests #23, #24 y #25 terminaron en verde, igual que las ejecuciones sobre `develop`. El pull request #25 (`Release/1.4.0`) llevó la versión 1.4.0 a `main`. `Distribute` comprobó que la versión de `pubspec.yaml` fuera nueva, compiló el APK firmado, lo subió a Firebase App Distribution y creó el release de GitHub. La versión agrega el paquete `share_plus`, que abre la hoja para compartir de Android.
 
-<p class="caption"><strong>Figura 221</strong><br><em>Captura de GitHub Actions: flujos CI y Distribute de la aplicación Flutter en el Sprint 3</em></p>
+<p class="caption"><strong>Figura 219</strong><br><em>Captura de GitHub Actions: flujos CI y Distribute de la aplicación Flutter en el Sprint 3</em></p>
 
 ![Actions de la aplicación Flutter](../assets/img/chapter4/sprint3/gh-flutter-actions.png)
 
-<p class="caption"><strong>Figura 222</strong><br><em>Captura de GitHub: release v1.4.0 de la aplicación Flutter con el APK</em></p>
+<p class="caption"><strong>Figura 220</strong><br><em>Captura de GitHub: release v1.4.0 de la aplicación Flutter con el APK</em></p>
 
 ![Releases de la aplicación Flutter](../assets/img/chapter4/sprint3/gh-flutter-releases.png)
 
 #### 4.2.3.9. Team Collaboration Insights during Sprint
 
-En el Sprint 3 cada rama la escribió un solo integrante. Mora Rivera escribió el núcleo de los recordatorios en el backend; Del Aguila Del Aguila, el código escrito a mano en la app Android; Vergaray Calderon, el Seguimiento compacto en Flutter, y Espinoza Cruz, el código compartible en Flutter. Villarreal Bazan escribió la entrega de los recordatorios y el Seguimiento compacto de la app Android, y concentró 50 de las 102 horas estimadas. La integración a `develop` y `main` la hizo Nevatrix en los tres repositorios. El landing page no tuvo commits en este sprint.
+En el Sprint 3 cada rama la escribió un solo integrante. Mora Rivera escribió el núcleo de los recordatorios en el backend; Del Aguila Del Aguila, el código escrito a mano en la app Android; Vergaray Calderon, el Seguimiento compacto en Flutter, y Espinoza Cruz, el código compartible en Flutter. Villarreal Bazan escribió la entrega de los recordatorios y el Seguimiento compacto de la app Android, y los cambios del landing page (v3.0.0), y concentró 59 de las 111 horas estimadas. La integración a `develop` y `main` la hizo Nevatrix en los cuatro repositorios.
 
 Backend (`healthify-platform`):
 
-<p class="caption"><strong>Figura 223</strong><br><em>Captura de GitHub: contribuyentes del backend en el Sprint 3</em></p>
+<p class="caption"><strong>Figura 221</strong><br><em>Captura de GitHub: contribuyentes del backend en el Sprint 3</em></p>
 
 ![Contribuyentes del backend](../assets/img/chapter4/sprint3/gh-platform-contributors.png)
 
 Aplicación Android (`healthify-android-app`):
 
-<p class="caption"><strong>Figura 224</strong><br><em>Captura de GitHub: contribuyentes de la aplicación Android en el Sprint 3</em></p>
+<p class="caption"><strong>Figura 222</strong><br><em>Captura de GitHub: contribuyentes de la aplicación Android en el Sprint 3</em></p>
 
 ![Contribuyentes de la aplicación Android](../assets/img/chapter4/sprint3/gh-android-contributors.png)
 
 Aplicación Flutter (`healthify-flutter-app`):
 
-<p class="caption"><strong>Figura 225</strong><br><em>Captura de GitHub: contribuyentes de la aplicación Flutter en el Sprint 3</em></p>
+<p class="caption"><strong>Figura 223</strong><br><em>Captura de GitHub: contribuyentes de la aplicación Flutter en el Sprint 3</em></p>
 
 ![Contribuyentes de la aplicación Flutter](../assets/img/chapter4/sprint3/gh-flutter-contributors.png)
 
-<div style="page-break-after: always"></div>
-
 ## 4.3. Validation Interviews
 
-En esta sección se registran las entrevistas de validación realizadas con usuarios de los dos segmentos objetivo de Healthify: nutricionistas y pacientes en tratamiento nutricional activo para bajar de peso. En cada sesión, el entrevistado revisó el Landing Page y luego completó un conjunto de tareas en el prototipo de la aplicación móvil, que fue el foco principal de la validación. A partir de lo observado se realizó una evaluación según heurísticas de usabilidad, arquitectura de información y diseño inclusivo.
+En esta sección se registran las entrevistas de validación realizadas con usuarios de los dos segmentos objetivo de Healthify: nutricionistas y pacientes en tratamiento nutricional activo para bajar de peso. Las dos sesiones se hicieron el 30/10/2026. En cada una, el entrevistado revisó el Landing Page y luego completó un conjunto de tareas en la aplicación real, que fue el foco principal de la validación: la nutricionista usó la app Flutter 1.1.0 y la paciente, la app Android nativa 1.8.0. La sesión con la nutricionista no cubrió el shell de nutricionista de la app Android. A partir de lo observado se realizó una evaluación según heurísticas de usabilidad, arquitectura de información y diseño inclusivo.
 
 ### 4.3.1. Diseño de Entrevistas
 
@@ -3414,7 +3506,7 @@ Cada entrevista se realizó de forma individual y se grabó en video con el cons
 
 1. **Apertura:** presentación de Healthify y datos del entrevistado (nombre, edad y distrito).
 2. **Landing Page:** revisión libre de la página y preguntas sobre la propuesta de valor y cómo empezar a usar la aplicación.
-3. **Aplicación móvil:** tareas sobre el prototipo navegable de Figma, con una pregunta al terminar cada una.
+3. **Aplicación móvil:** tareas en la aplicación instalada en un celular Android, con una pregunta al terminar cada una.
 4. **Cierre:** preguntas sobre legibilidad, facilidad de uso y lo que más le gustó al entrevistado.
 
 Para no influir en el resultado, el entrevistador planteó cada tarea como una meta (por ejemplo, "registra tu almuerzo con una foto") y no indicó dónde tocar. Solo si el entrevistado no encontraba la opción en unos 15 segundos se le indicaba el botón, y esa dificultad quedaba anotada como insumo para la evaluación heurística (4.3.3). También se pidió al entrevistado que pensara en voz alta mientras navegaba.
@@ -3423,7 +3515,7 @@ Para no influir en el resultado, el entrevistador planteó cada tarea como una m
 
 **Elementos incluidos en la sesión**
 
-<p class="caption"><strong>Tabla 298</strong><br><em>Elementos incluidos en la sesión de validación con el segmento nutricionista</em></p>
+<p class="caption"><strong>Tabla 301</strong><br><em>Elementos incluidos en la sesión de validación con el segmento nutricionista</em></p>
 
 | Elemento | Secciones o pantallas |
 | --- | --- |
@@ -3432,18 +3524,18 @@ Para no influir en el resultado, el entrevistador planteó cada tarea como una m
 
 **User flows a validar**
 
-<p class="caption"><strong>Tabla 299</strong><br><em>User flows a validar con el segmento nutricionista</em></p>
+<p class="caption"><strong>Tabla 302</strong><br><em>User flows a validar con el segmento nutricionista</em></p>
 
-| # | User flow | Recorrido en el prototipo | User Stories |
+| # | User flow | Recorrido en la aplicación | User Stories |
 | --- | --- | --- | --- |
 | UF-N1 | Invitar a un paciente nuevo | Desde Mis pacientes, botón Invitar paciente, que muestra el código QR | US04 |
 | UF-N2 | Revisar el seguimiento entre consultas | Ficha de Fernando Trevejo, pestaña Seguimiento | US05, US16 |
-| UF-N3 | Realizar la consulta y publicar el plan | Ficha de Fernando Trevejo -> Iniciar consulta, luego los 4 pasos: Medición, Diagnóstico, Metas e Indicaciones y publicación | US21, US22, US25, US26 |
+| UF-N3 | Realizar la consulta y publicar el plan | Ficha de Fernando Trevejo -> Nueva consulta, luego los 4 pasos: Medición, Diagnóstico, Metas e Indicaciones y publicación | US21, US22, US25, US26 |
 | UF-N4 | Revisar y resolver una señal | Bandeja -> aviso de Fernando Trevejo -> Resolver | US17 |
 
 **Guion de la sesión**
 
-<p class="caption"><strong>Tabla 300</strong><br><em>Guion de la sesión de validación con el segmento nutricionista</em></p>
+<p class="caption"><strong>Tabla 303</strong><br><em>Guion de la sesión de validación con el segmento nutricionista</em></p>
 
 | Momento | Indicación del entrevistador | Pregunta |
 | --- | --- | --- |
@@ -3458,7 +3550,7 @@ Para no influir en el resultado, el entrevistador planteó cada tarea como una m
 
 **Elementos incluidos en la sesión**
 
-<p class="caption"><strong>Tabla 301</strong><br><em>Elementos incluidos en la sesión de validación con el segmento paciente en tratamiento nutricional activo</em></p>
+<p class="caption"><strong>Tabla 304</strong><br><em>Elementos incluidos en la sesión de validación con el segmento paciente en tratamiento nutricional activo</em></p>
 
 | Elemento | Secciones o pantallas |
 | --- | --- |
@@ -3467,9 +3559,9 @@ Para no influir en el resultado, el entrevistador planteó cada tarea como una m
 
 **User flows a validar**
 
-<p class="caption"><strong>Tabla 302</strong><br><em>User flows a validar con el segmento paciente en tratamiento nutricional activo</em></p>
+<p class="caption"><strong>Tabla 305</strong><br><em>User flows a validar con el segmento paciente en tratamiento nutricional activo</em></p>
 
-| # | User flow | Recorrido en el prototipo | User Stories |
+| # | User flow | Recorrido en la aplicación | User Stories |
 | --- | --- | --- | --- |
 | UF-P1 | Consultar las metas del día | Pantalla de Inicio: "Lo que te queda para hoy" y "Cómo voy hoy" | US14, US23 |
 | UF-P2 | Registrar una comida por foto y ajustar la porción | Diario -> Registrar comida, luego foto, estimación propuesta y Ajustar gramos | US08, US09 |
@@ -3479,7 +3571,7 @@ Para no influir en el resultado, el entrevistador planteó cada tarea como una m
 
 **Guion de la sesión**
 
-<p class="caption"><strong>Tabla 303</strong><br><em>Guion de la sesión de validación con el segmento paciente en tratamiento nutricional activo</em></p>
+<p class="caption"><strong>Tabla 306</strong><br><em>Guion de la sesión de validación con el segmento paciente en tratamiento nutricional activo</em></p>
 
 | Momento | Indicación del entrevistador | Pregunta |
 | --- | --- | --- |
@@ -3490,11 +3582,9 @@ Para no influir en el resultado, el entrevistador planteó cada tarea como una m
 | UF-P5 | "Hoy te pesaste en ayunas y marcaste 68,4 kilos. Registra tu peso." | "¿Qué te dice esta gráfica sobre tu progreso?" |
 | Cierre | — | "¿Pudiste leer bien los textos y los números? ¿Algún botón te pareció pequeño o difícil de tocar?", "Del 1 al 5, ¿qué tan fácil te pareció registrar tus comidas? ¿Usarías esta app en lugar de mandarle fotos por WhatsApp a tu nutricionista?" y "¿Qué es lo que más te gustó de la app?" |
 
-<div style="page-break-after: always"></div>
-
 ### 4.3.2. Registro de Entrevistas
 
-<p class="caption"><strong>Tabla 304</strong><br><em>Registro de la entrevista de validación al segmento nutricionista</em></p>
+<p class="caption"><strong>Tabla 307</strong><br><em>Registro de la entrevista de validación al segmento nutricionista</em></p>
 
 | Segmento: Nutricionista | Entrevista |
 | --- | --- |
@@ -3503,16 +3593,19 @@ Para no influir en el resultado, el entrevistador planteó cada tarea como una m
 | Distrito | Iquitos, Loreto |
 | Ocupación | Nutricionista (Hospital Regional de Loreto y consulta particular) |
 | Entrevistador | Olenka Del Aguila |
+| Fecha | 30/10/2026 |
+| Aplicación y versión | App Flutter para el nutricionista, versión 1.1.0 |
+| Dispositivo | Xiaomi Redmi Note 15 |
 | Timing | 0:02 - 5:20 |
 | Duración | 5:18 minutos |
 | URL | [Video entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202411669_upc_edu_pe/IQCnNkCaYT30S6gZMsa5J7AmAVF4NkGrnCEyjn200FyN5Hk?e=lpqc1V&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifSwicGxheWJhY2tPcHRpb25zIjp7InN0YXJ0VGltZUluU2Vjb25kcyI6MS44fX0%3D) |
 | Screenshot | ![Entrevista Seg1](../assets/img/chapter4/validation-interviews/Entrevista-seg1.png) |
-| Resumen | Tatiana tiene 28 años y trabaja en el Hospital Regional de Loreto. Al revisar el Landing Page entendió que Healthify sirve para que el paciente registre lo que come entre citas y que ella lo revise antes de la consulta. También identificó sin ayuda los tres pasos para empezar (descargar, crear la cuenta como nutricionista y generar el QR), aunque echó en falta información sobre el costo. En la aplicación encontró de inmediato el botón **Invitar paciente** y valoró que el código QR sea de un solo uso y venza en 24 horas, aunque sugirió poder enviarlo por mensaje cuando el paciente no tiene el celular a mano. En la ficha de Fernando Trevejo revisó primero la pestaña Resumen y luego encontró el diario en **Seguimiento**. Comentó que esa vista le ahorraría reconstruir de memoria lo que comió el paciente cada día, pero no supo si debía tomar en cuenta las comidas marcadas como "Por confirmar" y le gustaría ver la foto del plato para validar la estimación. Para iniciar la consulta buscó primero en la pestaña Expediente antes de encontrar **Iniciar consulta** en Resumen. Recorrió los cuatro pasos sin dificultad y señaló que siguen el orden de una consulta real (evaluación, diagnóstico y plan). Le dio tranquilidad que el paciente no vea el diagnóstico y que las metas muestren la fórmula utilizada, aunque en pacientes con alguna condición clínica, como el hipotiroidismo, preferiría ajustarlas ella misma. Encontró la señal de Fernando en **Bandeja** y la resolvió marcando que no ajustó el plan. Consideró muy útiles estos avisos para pacientes que ve una vez al mes y valoró que la aplicación no cambie el plan por sí sola. Calificó la facilidad de uso con un 4 de 5. Como mejora propuso que **Iniciar consulta** sea más visible, y mencionó que la pestaña Seguimiento concentra mucha información. Lo que más le gustó fue llegar a la consulta sabiendo qué comió el paciente cada día. |
+| Resumen | Tatiana tiene 28 años y trabaja en el Hospital Regional de Loreto. Al revisar el Landing Page entendió que Healthify sirve para que el paciente registre lo que come entre citas y que ella lo revise antes de la consulta. También identificó sin ayuda los tres pasos para empezar (descargar, crear la cuenta como nutricionista y generar el QR), aunque echó en falta información sobre el costo. En la aplicación encontró de inmediato el botón **Invitar paciente** y valoró que el código QR sea de un solo uso y venza en 24 horas, aunque sugirió poder enviarlo por mensaje cuando el paciente no tiene el celular a mano. En la ficha de Fernando Trevejo revisó primero la pestaña Resumen y luego encontró el diario en **Seguimiento**. Comentó que esa vista le ahorraría reconstruir de memoria lo que comió el paciente cada día, pero no supo si debía tomar en cuenta las comidas marcadas como "Por confirmar" y le gustaría ver la foto del plato para validar la estimación. Para iniciar la consulta buscó primero en la pestaña Historia antes de encontrar **Nueva consulta** en Resumen. Recorrió los cuatro pasos sin dificultad y señaló que siguen el orden de una consulta real (evaluación, diagnóstico y plan). Le dio tranquilidad que el paciente no vea el diagnóstico y que las metas muestren la fórmula utilizada, aunque en pacientes con alguna condición clínica, como el hipotiroidismo, preferiría ajustarlas ella misma. Encontró en **Bandeja** la señal «Desviación sostenida» de Fernando (registró 40 % menos de su meta en cinco de nueve días) y la resolvió marcando que no ajustó el plan. Consideró muy útiles estos avisos para pacientes que ve una vez al mes y valoró que la aplicación no cambie el plan por sí sola. Calificó la facilidad de uso con un 4 de 5. Como mejora propuso que **Nueva consulta** sea más visible, y mencionó que la pestaña Seguimiento concentra mucha información. Lo que más le gustó fue llegar a la consulta sabiendo qué comió el paciente cada día. |
 
 
 <div style="page-break-after: always"></div>
 
-<p class="caption"><strong>Tabla 305</strong><br><em>Registro de la entrevista de validación al segmento paciente en tratamiento nutricional activo</em></p>
+<p class="caption"><strong>Tabla 308</strong><br><em>Registro de la entrevista de validación al segmento paciente en tratamiento nutricional activo</em></p>
 
 | Segmento: Paciente en tratamiento nutricional activo | Entrevista |
 | --- | --- |
@@ -3521,11 +3614,16 @@ Para no influir en el resultado, el entrevistador planteó cada tarea como una m
 | Distrito | San Miguel, Lima |
 | Ocupación | Estudiante de Administración y Marketing (UPC) |
 | Entrevistador | Olenka Del Aguila |
+| Fecha | 30/10/2026 |
+| Aplicación y versión | App Android nativa, versión 1.8.0 |
+| Dispositivo | Samsung Galaxy A57 |
 | Timing | 5:23 - 12:08 |
 | Duración | 6:45 minutos |
 | URL | [Video entrevista](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202411669_upc_edu_pe/IQCnNkCaYT30S6gZMsa5J7AmAVF4NkGrnCEyjn200FyN5Hk?e=L6saAZ&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifSwicGxheWJhY2tPcHRpb25zIjp7InN0YXJ0VGltZUluU2Vjb25kcyI6MzIxLjQ2fX0%3D) |
 | Screenshot | ![Entrevista Seg2](../assets/img/chapter4/validation-interviews/Entrevista-seg2.png) |
-| Resumen | Larisa tiene 19 años y vive en San Miguel. Al revisar el Landing Page entendió de inmediato que la aplicación le permite tomar foto a lo que come para que su nutricionista lo vea, y comentó que es justo lo que necesita, porque hoy le envía todo por WhatsApp y las fotos se pierden entre los mensajes. Encontró sin ayuda la sección para pacientes y entendió los pasos para empezar: descargar la aplicación, crear su cuenta como paciente y escanear el código de su nutricionista. Le dio confianza que el acceso sea por invitación y valoró que los días por debajo de la meta no se marquen en rojo. En la pantalla de Inicio interpretó correctamente cuántas kilocalorías le quedaban y que su registro estaba dentro de sus metas. Para registrar su almuerzo con una foto buscó primero la opción en Inicio y la encontró después en **Diario**. La estimación de "Lomo saltado, 320 g aprox." le pareció rápida y cercana a lo que comió. Corrigió la porción con **Ajustar gramos** y marcó que la comida no estaba en su plan. Dijo que confía en la estimación porque es fácil corregirla, y que no se sintió juzgada al declarar una comida fuera del plan; al contrario, le resulta más cómodo que escribirle a su nutricionista. En el Diario entendió que "Por confirmar" significa que la comida aún no cuenta para sus metas. Para registrar su peso buscó primero en Expediente y necesitó ayuda para llegar a **Registrar autopesaje**, dentro de la pestaña **Progreso**, aunque después completó el registro sin problema. Le gustó ver su peso como tendencia y no día por día, porque eso le genera estrés, pero el resumen escrito debajo de la gráfica le resultó confuso y el texto pequeño le costó leerlo. Calificó la facilidad de registro con un 4 de 5 y dijo que usaría Healthify en lugar de WhatsApp. Lo que más le gustó fue registrar todo con una foto y que la aplicación no la haga sentir mal cuando come algo fuera del plan. |
+| Resumen | Larisa tiene 19 años y vive en San Miguel. Al revisar el Landing Page entendió de inmediato que la aplicación le permite tomar foto a lo que come para que su nutricionista lo vea, y comentó que es justo lo que necesita, porque hoy le envía todo por WhatsApp y las fotos se pierden entre los mensajes. En la entrevista de descubrimiento (sección 2.2.2) había dicho que no registraba lo que comía y que solo escribía a su nutricionista cuando tenía dudas. Encontró sin ayuda la sección para pacientes y entendió los pasos para empezar: descargar la aplicación, crear su cuenta como paciente y escanear el código de su nutricionista. Le dio confianza que el acceso sea por invitación y valoró que los días por debajo de la meta no se marquen en rojo. En la pantalla de Inicio interpretó correctamente cuántas kilocalorías le quedaban y que su registro estaba dentro de sus metas. Para registrar su almuerzo con una foto buscó primero la opción en Inicio; luego preguntó si estaba en **Diario**, la entrevistadora se lo confirmó y ahí encontró «Registrar comida». La estimación de "Lomo saltado, 320 g aprox." le pareció rápida y cercana a lo que comió. Corrigió la porción con **Ajustar gramos** y marcó que la comida no estaba en su plan. Dijo que confía en la estimación porque es fácil corregirla, y que no se sintió juzgada al declarar una comida fuera del plan; al contrario, le resulta más cómodo que escribirle a su nutricionista. En el Diario entendió que "Por confirmar" significa que la comida aún no cuenta para sus metas. Para registrar su peso, aunque la entrevistadora ya había nombrado la pestaña **Progreso**, dudó primero con Expediente y necesitó la indicación de tocar **Progreso** y luego **Registrar autopesaje**; después completó el registro sin problema. Le gustó ver su peso como tendencia y no día por día, porque eso le genera estrés, pero el resumen escrito debajo de la gráfica le resultó confuso y el texto pequeño le costó leerlo. Calificó la facilidad de registro con un 4 de 5 y dijo que usaría Healthify en lugar de WhatsApp. Lo que más le gustó fue registrar todo con una foto y que la aplicación no la haga sentir mal cuando come algo fuera del plan. |
+
+Entre la entrevista de descubrimiento y la validación cambió la forma en que Larisa reporta lo que come. Antes no lo registraba y escribía a su nutricionista solo cuando tenía dudas; en la validación contó que le envía fotos de todo por WhatsApp y que se pierden entre los mensajes. Ahora comparte más, pero por un canal que no ordena la información, que es el problema que Healthify busca resolver.
 
 
 <div style="page-break-after: always"></div>
@@ -3535,7 +3633,7 @@ Para no influir en el resultado, el entrevistador planteó cada tarea como una m
 **UX Heuristics & Principles Evaluation**
 **Usability · Inclusive Design · Information Architecture**
 
-<p class="caption"><strong>Tabla 306</strong><br><em>Datos generales de la evaluación heurística</em></p>
+<p class="caption"><strong>Tabla 309</strong><br><em>Datos generales de la evaluación heurística</em></p>
 
 | | |
 | --- | --- |
@@ -3548,7 +3646,7 @@ Para no influir en el resultado, el entrevistador planteó cada tarea como una m
 
 **SITE o APP A EVALUAR:**
 
-Healthify: Landing Page y aplicación móvil (perfiles nutricionista y paciente).
+Healthify: Landing Page, app Flutter 1.1.0 (nutricionista) y app Android nativa 1.8.0 (paciente).
 
 **TAREAS A EVALUAR:**
 
@@ -3579,7 +3677,7 @@ No están incluidas en esta versión de la evaluación las siguientes tareas:
 
 Los errores serán puntuados tomando en cuenta la siguiente escala de severidad:
 
-<p class="caption"><strong>Tabla 307</strong><br><em>Escala de severidad de la evaluación heurística</em></p>
+<p class="caption"><strong>Tabla 310</strong><br><em>Escala de severidad de la evaluación heurística</em></p>
 
 | Nivel | Descripción |
 | --- | --- |
@@ -3590,23 +3688,22 @@ Los errores serán puntuados tomando en cuenta la siguiente escala de severidad:
 
 **TABLA RESUMEN:**
 
-<p class="caption"><strong>Tabla 308</strong><br><em>Resumen de los problemas identificados en la evaluación heurística</em></p>
+<p class="caption"><strong>Tabla 311</strong><br><em>Resumen de los problemas identificados en la evaluación heurística</em></p>
 
-| # | Problema | Escala de severidad | Heurística/Principio violada(o) |
-| --- | --- | --- | --- |
-| 1 | La tendencia de peso muestra valores distintos al paciente y al nutricionista | 3 | Usability: Consistencia y estándares |
-| 2 | La opción para registrar una comida no está disponible desde Inicio | 2 | Information Architecture: Is it findable? |
-| 3 | La pestaña "Progreso" no se asocia con el registro del peso | 2 | Information Architecture: Is it findable? |
-| 4 | "Iniciar consulta" solo aparece en la pestaña Resumen de la ficha del paciente | 2 | Information Architecture: Is it findable? |
-| 5 | El nutricionista no sabe cómo interpretar las comidas "Por confirmar" | 2 | Usability: Coincidencia entre el sistema y el mundo real |
-| 6 | El texto secundario de la tendencia de peso es pequeño y difícil de leer | 2 | Inclusive Design: Proporciona experiencias comparables |
-| 7 | El Landing Page no informa si Healthify tiene costo | 2 | Information Architecture: Is it findable? |
-| 8 | La invitación QR solo puede mostrarse en pantalla y no compartirse | 2 | Usability: Flexibilidad y eficiencia de uso |
-| 9 | La aplicación solo se ofrece para Android | 2 | Inclusive Design: Ofrece opciones |
-| 10 | La pestaña Seguimiento concentra mucha información en una sola vista | 1 | Usability: Diseño estético y minimalista |
-| 11 | No se explica al nutricionista por qué no puede ver la foto del plato | 1 | Usability: Ayuda y documentación |
+| # | Problema | Escala de severidad | Heurística/Principio violada(o) | Estado | Aplicación y versión | Verificación con usuarios |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | La tendencia de peso muestra valores distintos al paciente y al nutricionista | 3 | Usability: Consistencia y estándares | Implementado | App Android 2.0.0 | Implementado, sin verificar con usuarios debido a tiempo |
+| 2 | La opción para registrar una comida no está disponible desde Inicio | 2 | Information Architecture: Is it findable? | Implementado | App Android 2.0.0 | Implementado, sin verificar con usuarios debido a tiempo |
+| 3 | La pestaña "Progreso" no se asocia con el registro del peso | 2 | Information Architecture: Is it findable? | Implementado | App Android 2.0.0 | Implementado, sin verificar con usuarios debido a tiempo |
+| 4 | "Nueva consulta" solo aparece en la pestaña Resumen de la ficha del paciente | 2 | Information Architecture: Is it findable? | Implementado | App Flutter 1.2.0 y app Android 2.0.0 | Implementado, sin verificar con usuarios debido a tiempo |
+| 5 | El nutricionista no sabe cómo interpretar las comidas "Por confirmar" | 2 | Usability: Coincidencia entre el sistema y el mundo real | Implementado | App Android 2.0.0 y app Flutter 1.2.0 | Implementado, sin verificar con usuarios debido a tiempo |
+| 6 | El texto secundario de la tendencia de peso es pequeño y difícil de leer | 2 | Inclusive Design: Proporciona experiencias comparables | Implementado | App Android 2.0.0 | Implementado, sin verificar con usuarios debido a tiempo |
+| 7 | El Landing Page no informa si Healthify tiene costo | 2 | Information Architecture: Is it findable? | Implementado | Landing Page 3.0.0 | Implementado, sin verificar con usuarios debido a tiempo |
+| 8 | La invitación QR solo puede mostrarse en pantalla y no compartirse | 2 | Usability: Flexibilidad y eficiencia de uso | Implementado | App Flutter 1.4.0 y app Android 2.2.0 | Implementado, sin verificar con usuarios debido a tiempo |
+| 9 | La aplicación solo se ofrece para Android | 2 | Inclusive Design: Ofrece opciones | Pendiente (app iOS); compatibilidad informada | Landing Page 3.0.0 | Sin verificar con usuarios debido a tiempo (la app iOS sigue pendiente) |
+| 10 | La pestaña Seguimiento concentra mucha información en una sola vista | 1 | Usability: Diseño estético y minimalista | Implementado | App Flutter 1.4.0 y app Android 2.2.0 | Implementado, sin verificar con usuarios debido a tiempo |
 
-<div style="page-break-after: always"></div>
+La columna «Estado» indica si el cambio ya está en la versión publicada de cada aplicación, y la columna «Verificación con usuarios» indica si ese cambio se volvió a probar con los entrevistados. Por falta de tiempo, ninguna de las soluciones se ha vuelto a probar con usuarios: las capturas de cada problema muestran el cambio implementado, no un resultado de validación. Esa comprobación queda para el piloto recomendado en las conclusiones.
 
 **DESCRIPCIÓN DE PROBLEMAS:**
 
@@ -3618,9 +3715,9 @@ Heurística violada: Usability - Consistencia y estándares
 
 Problema:
 
-Para el mismo paciente, cada pantalla calcula la tendencia de peso de forma distinta. En Tu tendencia, el paciente lee "Resumen: bajó 2.8 kg en 4 semanas", escrito en letra pequeña debajo de la gráfica. En la pestaña Seguimiento, la nutricionista ve una tendencia de −1.8 kg/sem, y el resumen con IA de esa misma pestaña habla de un cambio de −1.4 kg con una pendiente de −1.9 kg por semana. La paciente entrevistada no supo cuánto había bajado realmente, y la nutricionista no tendría claro qué valor comentar en consulta, lo que afecta la confianza en el dato central del progreso.
+Para el mismo paciente, cada pantalla calcula la tendencia de peso de forma distinta. En Tu tendencia, el paciente lee "Resumen: bajó 2,8 kg en 4 semanas", escrito en letra pequeña debajo de la gráfica. En la pestaña Seguimiento, la nutricionista ve una tendencia de −1,8 kg/sem, y el resumen con IA de esa misma pestaña habla de un cambio de −1,4 kg con una pendiente de −1,9 kg por semana. La paciente entrevistada no supo cuánto había bajado realmente, y la nutricionista no tendría claro qué valor comentar en consulta, lo que afecta la confianza en el dato central del progreso.
 
-<p class="caption"><strong>Figura 226</strong><br><em>Problema #1: valores distintos de tendencia de peso en las vistas del paciente y del nutricionista</em></p>
+<p class="caption"><strong>Figura 224</strong><br><em>Problema #1: valores distintos de tendencia de peso en las vistas del paciente y del nutricionista</em></p>
 
 ![Problema 1](../assets/img/chapter4/heuristics/problema1.png)
 
@@ -3630,9 +3727,9 @@ Generar el texto del resumen a partir del mismo cálculo que alimenta la gráfic
 
 Solución:
 
-El resumen de la tendencia ahora se genera a partir del mismo cálculo que alimenta la gráfica y el expediente, y se muestra como texto principal de la tarjeta en lenguaje simple, por ejemplo "En las últimas 4 semanas, tu promedio subió 0.6 kg". En Mi expediente, el indicador Mi tendencia (+0.2 kg/sem en las últimas 4 semanas) es coherente con ese resumen y con la dirección de la gráfica, por lo que el paciente y la nutricionista leen el mismo dato.
+El resumen de la tendencia ahora se genera a partir del mismo cálculo que alimenta la gráfica y el expediente, y se muestra como texto principal de la tarjeta en lenguaje simple, por ejemplo "En las últimas 4 semanas, tu promedio subió 0,6 kg". En Mi expediente, el indicador Mi tendencia (+0,2 kg/sem en las últimas 4 semanas) es coherente con ese resumen y con la dirección de la gráfica, por lo que el paciente y la nutricionista leen el mismo dato.
 
-<p class="caption"><strong>Figura 227</strong><br><em>Solución al problema #1: resumen de la tendencia coherente con la gráfica y el expediente</em></p>
+<p class="caption"><strong>Figura 225</strong><br><em>Solución al problema #1: resumen de la tendencia coherente con la gráfica y el expediente</em></p>
 
 ![Solución 1](../assets/img/chapter4/heuristics/solucion1.png)
 
@@ -3646,7 +3743,7 @@ Problema:
 
 La acción más frecuente del paciente, registrar una comida, solo aparece con texto en la pestaña Diario, mediante el botón "Registrar comida". En la pantalla de Inicio, donde se muestran sus metas del día, la única opción es un ícono de cámara sin etiqueta en la barra inferior, que la paciente no reconoció como la forma de registrar. Por eso tardó en encontrar cómo hacerlo.
 
-<p class="caption"><strong>Figura 228</strong><br><em>Problema #2: ícono de registro sin etiqueta en Inicio y botón con texto solo en Diario</em></p>
+<p class="caption"><strong>Figura 226</strong><br><em>Problema #2: ícono de registro sin etiqueta en Inicio y botón con texto solo en Diario</em></p>
 
 ![Problema 2](../assets/img/chapter4/heuristics/problema2.png)
 
@@ -3658,7 +3755,7 @@ Solución:
 
 La barra de navegación inferior ahora muestra el botón central con la etiqueta "Registrar". Así, la acción para registrar una comida queda visible e identificable desde Inicio y desde todas las pestañas principales.
 
-<p class="caption"><strong>Figura 229</strong><br><em>Solución al problema #2: botón «Registrar» con etiqueta en la barra inferior</em></p>
+<p class="caption"><strong>Figura 227</strong><br><em>Solución al problema #2: botón «Registrar» con etiqueta en la barra inferior</em></p>
 
 ![Solución 2](../assets/img/chapter4/heuristics/solucion2.png)
 
@@ -3672,7 +3769,7 @@ Problema:
 
 Para registrar su peso, la paciente buscó primero en Expediente y necesitó ayuda para llegar a "Registrar autopesaje", dentro de la pestaña Progreso. La etiqueta "Progreso" no comunica que en esa pestaña se registra el peso, solo que se consulta.
 
-<p class="caption"><strong>Figura 230</strong><br><em>Problema #3: pestaña «Progreso» para registrar el autopesaje</em></p>
+<p class="caption"><strong>Figura 228</strong><br><em>Problema #3: pestaña «Progreso» para registrar el autopesaje</em></p>
 
 ![Problema 3](../assets/img/chapter4/heuristics/problema3.png)
 
@@ -3684,11 +3781,11 @@ Solución:
 
 La pestaña "Progreso" pasó a llamarse "Peso", y el botón de esa pantalla ahora dice "Registrar mi peso". La paciente puede asociar directamente la pestaña con la tarea de registrar su peso, y no solo con consultarlo.
 
-<p class="caption"><strong>Figura 231</strong><br><em>Solución al problema #3: pestaña «Peso» y botón «Registrar mi peso»</em></p>
+<p class="caption"><strong>Figura 229</strong><br><em>Solución al problema #3: pestaña «Peso» y botón «Registrar mi peso»</em></p>
 
 ![Solución 3](../assets/img/chapter4/heuristics/solucion3.png)
 
-**PROBLEMA #4: "Iniciar consulta" solo aparece en la pestaña Resumen de la ficha del paciente**
+**PROBLEMA #4: "Nueva consulta" solo aparece en la pestaña Resumen de la ficha del paciente**
 
 Severidad: 2
 
@@ -3696,21 +3793,21 @@ Heurística violada: Information Architecture - Is it findable?
 
 Problema:
 
-La nutricionista buscó la opción para iniciar la consulta en la pestaña Expediente, porque asoció la consulta con el historial clínico. El botón "Iniciar consulta" solo está al final de la pestaña Resumen, por lo que no lo encontró al primer intento. Es la acción que más usará en cada cita.
+La nutricionista buscó la opción para iniciar la consulta en la pestaña Historia, porque asoció la consulta con el historial clínico. El botón "Nueva consulta" solo está al final de la pestaña Resumen, por lo que no lo encontró al primer intento. Es la acción que más usará en cada cita.
 
-<p class="caption"><strong>Figura 232</strong><br><em>Problema #4: pestaña Expediente sin acceso para iniciar la consulta</em></p>
+<p class="caption"><strong>Figura 230</strong><br><em>Problema #4: pestaña Historia sin acceso para iniciar la consulta</em></p>
 
 ![Problema 4](../assets/img/chapter4/heuristics/problema4.png)
 
 Recomendación:
 
-Mostrar "Iniciar consulta" como botón fijo en la parte inferior de la ficha del paciente, visible desde cualquiera de sus pestañas (Resumen, Seguimiento, Expediente y Plan).
+Mostrar "Nueva consulta" como botón fijo en la parte inferior de la ficha del paciente, visible desde cualquiera de sus pestañas (Resumen, Seguimiento, Historia y Plan).
 
 Solución:
 
-La pestaña Expediente pasó a llamarse "Historia", y en ella se agregó el botón fijo "Nueva consulta" en la parte inferior de la pantalla. La nutricionista encuentra la acción justo donde la buscó, sin tener que volver a la pestaña Resumen.
+En la app Flutter 1.2.0, la pestaña Historia también muestra el botón fijo "Nueva consulta" en la parte inferior de la pantalla. La nutricionista encuentra la acción justo donde la buscó, sin tener que volver a la pestaña Resumen. La app Android 2.0.0 aplicó el mismo cambio en su pestaña Expediente.
 
-<p class="caption"><strong>Figura 233</strong><br><em>Solución al problema #4: pestaña Historia con el botón fijo «Nueva consulta»</em></p>
+<p class="caption"><strong>Figura 231</strong><br><em>Solución al problema #4: pestaña Historia con el botón fijo «Nueva consulta»</em></p>
 
 ![Solución 4](../assets/img/chapter4/heuristics/solucion4.png)
 
@@ -3724,7 +3821,7 @@ Problema:
 
 En la pestaña Seguimiento, algunas comidas aparecen con la etiqueta "Por confirmar". La nutricionista no supo si debía considerarlas en su evaluación, porque la vista no explica que aún no suman al cumplimiento del paciente.
 
-<p class="caption"><strong>Figura 234</strong><br><em>Problema #5: estados de las comidas sin explicación en la pestaña Seguimiento</em></p>
+<p class="caption"><strong>Figura 232</strong><br><em>Problema #5: estados de las comidas sin explicación en la pestaña Seguimiento</em></p>
 
 ![Problema 5](../assets/img/chapter4/heuristics/problema5.png)
 
@@ -3736,7 +3833,7 @@ Solución:
 
 La tarjeta Diario de hoy de la pestaña Seguimiento incluye ahora un texto de apoyo: «Por confirmar»: el paciente aún no confirmó la porción. No suma a su cumplimiento hasta que la confirme. Además, la etiqueta "Por confirmar" usa un color ámbar y un ícono de reloj que la distinguen de las comidas confirmadas.
 
-<p class="caption"><strong>Figura 235</strong><br><em>Solución al problema #5: explicación del estado «Por confirmar» en el Diario de hoy</em></p>
+<p class="caption"><strong>Figura 233</strong><br><em>Solución al problema #5: explicación del estado «Por confirmar» en el Diario de hoy</em></p>
 
 ![Solución 5](../assets/img/chapter4/heuristics/solucion5.png)
 
@@ -3750,7 +3847,7 @@ Problema:
 
 La paciente entrevistada comentó que le costó leer los textos pequeños debajo de la gráfica de tendencia y tuvo que acercar el teléfono. Ese texto contiene la explicación del cálculo y el aviso sobre los registros fuera de protocolo, por lo que quien tiene dificultades visuales pierde información relevante.
 
-<p class="caption"><strong>Figura 236</strong><br><em>Problema #6: texto secundario pequeño bajo la gráfica de tendencia</em></p>
+<p class="caption"><strong>Figura 234</strong><br><em>Problema #6: texto secundario pequeño bajo la gráfica de tendencia</em></p>
 
 ![Problema 6](../assets/img/chapter4/heuristics/problema6.png)
 
@@ -3762,7 +3859,7 @@ Solución:
 
 El dato más importante de la tendencia ya no depende del texto pequeño: el resumen se muestra como texto principal de la tarjeta, sobre la gráfica y con mayor tamaño. El texto secundario queda solo para la explicación del cálculo y el aviso de registros fuera de protocolo.
 
-<p class="caption"><strong>Figura 237</strong><br><em>Solución al problema #6: resumen de la tendencia como texto principal</em></p>
+<p class="caption"><strong>Figura 235</strong><br><em>Solución al problema #6: resumen de la tendencia como texto principal</em></p>
 
 ![Solución 6](../assets/img/chapter4/heuristics/solucion6.png)
 
@@ -3776,7 +3873,7 @@ Problema:
 
 Al revisar el Landing Page, la nutricionista indicó que lo primero que preguntaría antes de descargar la aplicación es si tiene costo, y no encontró esa información en ninguna sección.
 
-<p class="caption"><strong>Figura 238</strong><br><em>Problema #7: sección principal del Landing Page sin información de costo</em></p>
+<p class="caption"><strong>Figura 236</strong><br><em>Problema #7: sección principal del Landing Page sin información de costo</em></p>
 
 ![Problema 7](../assets/img/chapter4/heuristics/problema7.png)
 
@@ -3786,7 +3883,11 @@ Indicar de forma visible, cerca del botón "Descargar para Android" y en el CTA 
 
 Solución:
 
-No se modificó el Landing Page. En ningún punto del recorrido se solicita un pago, una suscripción ni datos de tarjeta, y la descarga para nutricionistas y pacientes es directa desde la sección principal, por lo que se sobreentiende que Healthify es de uso gratuito.
+Se agregó la información de costo al Landing Page. Debajo de los botones de descarga de la sección principal y del menú móvil ahora dice «Gratis para pacientes y nutricionistas», y el CTA final dice «Gratis». La página Nosotros suma la pregunta frecuente «¿Healthify tiene costo?», con su respuesta en español e inglés. El cambio se publicó en landing.healthify.lat con la versión 3.0.0 del landing.
+
+<p class="caption"><strong>Figura 237</strong><br><em>Solución al problema #7: pregunta frecuente sobre el costo en la página Nosotros</em></p>
+
+![Solución 7](../assets/img/chapter4/heuristics/solucion7.png)
 
 **PROBLEMA #8: La invitación QR solo puede mostrarse en pantalla y no compartirse**
 
@@ -3798,7 +3899,7 @@ Problema:
 
 La pantalla Invitar paciente solo permite mostrar el código QR para que el paciente lo escanee en consulta. La nutricionista señaló que a veces el paciente no tiene el celular disponible y no hay otra forma de hacerle llegar la invitación.
 
-<p class="caption"><strong>Figura 239</strong><br><em>Problema #8: invitación QR disponible solo para mostrarse en pantalla</em></p>
+<p class="caption"><strong>Figura 238</strong><br><em>Problema #8: invitación QR disponible solo para mostrarse en pantalla</em></p>
 
 ![Problema 8](../assets/img/chapter4/heuristics/problema8.png)
 
@@ -3810,7 +3911,7 @@ Solución:
 
 En el Sprint 3 (sección 4.2.3), debajo del código QR, la pantalla Invitar paciente pasó a mostrar un código para escribir a mano, con los botones Copiar y Compartir. Si el paciente no puede escanear en consulta, la nutricionista le envía ese código por WhatsApp o correo, y el paciente lo escribe en la hoja "Escribe tu código" de la pantalla de escaneo para vincularse. El código sigue venciendo en 24 horas y es de un solo uso.
 
-<p class="caption"><strong>Figura 240</strong><br><em>Solución al problema #8: código de invitación para compartir y escribir a mano</em></p>
+<p class="caption"><strong>Figura 239</strong><br><em>Solución al problema #8: código de invitación para compartir y escribir a mano</em></p>
 
 ![Solución 8](../assets/img/chapter4/heuristics/solucion8.png)
 
@@ -3824,7 +3925,7 @@ Problema:
 
 El Landing Page solo ofrece el botón "Descargar para Android". Los pacientes y nutricionistas que usan iPhone no tienen una forma de acceder al producto ni información sobre cuándo podrán hacerlo, lo que los excluye del seguimiento.
 
-<p class="caption"><strong>Figura 241</strong><br><em>Problema #9: descarga ofrecida solo para Android en el Landing Page</em></p>
+<p class="caption"><strong>Figura 240</strong><br><em>Problema #9: descarga ofrecida solo para Android en el Landing Page</em></p>
 
 ![Problema 9](../assets/img/chapter4/heuristics/problema9.png)
 
@@ -3834,7 +3935,11 @@ Mientras no exista una versión para iOS, indicarlo de forma explícita en el La
 
 Solución:
 
-La versión para iOS está planificada como parte de la hoja de ruta del producto, para una etapa posterior. En esta versión, Healthify se mantiene disponible solo para Android 7.0 o superior, que es la plataforma sobre la que se validó el producto con los usuarios.
+Queda pendiente. La versión para iOS sigue en la hoja de ruta del producto y no se agregó el formulario para avisar a los interesados. Lo que sí cambió es que el Landing Page ahora informa la compatibilidad debajo de cada botón de descarga: «Android 7.0 o superior · iOS: próximamente». Este cambio también se publicó con la versión 3.0.0.
+
+<p class="caption"><strong>Figura 241</strong><br><em>Solución parcial al problema #9: compatibilidad informada debajo de los botones de descarga</em></p>
+
+![Solución 9](../assets/img/chapter4/heuristics/solucion9.png)
 
 **PROBLEMA #10: La pestaña Seguimiento concentra mucha información en una sola vista**
 
@@ -3862,24 +3967,48 @@ Desde el Sprint 3 (sección 4.2.3), la pestaña Seguimiento muestra arriba los i
 
 ![Solución 10](../assets/img/chapter4/heuristics/solucion10.png)
 
-**PROBLEMA #11: No se explica al nutricionista por qué no puede ver la foto del plato**
+### 4.3.4. Evaluación del reconocimiento de alimentos
 
-Severidad: 1
+El equipo midió qué tan bien reconoce la app un plato y estima su porción a partir de una foto. La prueba se hizo el 27/11/2026 con la app Android nativa 2.2.0 conectada al backend en producción, con Gemini activo. Se fotografiaron en pantalla 14 imágenes: 13 de Nutrition5k (Thames et al., 2021), un dataset de platos de cafetería pesados en balanza que publica la masa y las calorías de cada plato, y una foto de arroz chaufa de la web, de 380 g. De cada resultado se anotó el plato propuesto, los gramos estimados y la confianza que muestra la app. El archivo con los datos está en `docs/evaluation/meal-photo-results.csv` y las métricas se calculan con `tools/eval_photos.py`.
 
-Heurística violada: Usability - Ayuda y documentación
+Antes de la prueba se fijó el umbral de aceptación: la estimación es aceptable si el error en gramos es de 25 % o menos en al menos el 70 % de las fotos. Se mide en gramos porque la app muestra la porción en todos los casos, pero las kilocalorías solo cuando marca la comida como fuera del plan.
 
-Problema:
+<p class="caption"><strong>Tabla 312</strong><br><em>Resultado del reconocimiento por foto en cada imagen evaluada</em></p>
 
-La nutricionista quiso ver la foto de una comida para validar la estimación de la porción. Por diseño, las fotos se procesan en el teléfono del paciente y no se envían, pero la pestaña Seguimiento no lo explica, por lo que puede parecer una función faltante.
+| # | Alimento real | Propuesta de la app | Identificación | Referencia (g) | App (g) | Error (g) | Error (%) | Confianza |
+| :---: | --- | --- | --- | :---: | :---: | :---: | :---: | :---: |
+| 1 | Melón, almendras, uvas, salchicha de pollo | Almendras y frutas | Parcial | 276 | 150 | -126 | 46 % | 75 % |
+| 2 | Aceitunas | Aceitunas negras | Correcta | 55 | 40 | -15 | 27 % | 70 % |
+| 3 | Manzana | APPLE MANZANA SODA, APPLE MANZANA | Parcial | 180 | 180 | +0 | 0 % | 95 % |
+| 4 | Tocino cocido | Canadian bacon, cooked, pan-fried | Correcta | 25 | 25 | +0 | 0 % | 85 % |
+| 5 | Frambuesas | Laffy Taffy (caramelo) / alternativa: ciruelas | Incorrecta | 20 | 90 | +70 | 350 % | 85 % |
+| 6 | Coles de Bruselas, apio, aceitunas | Ensalada de verduras con mayonesa | Parcial | 175 | 120 | -55 | 31 % | 85 % |
+| 7 | Tocino cocido | Tocino frito | Correcta | 30 | 35 | +5 | 17 % | 90 % |
+| 8 | Manzana, almendras, uvas, salchicha, espinaca | Plato de frutas y frutos secos | Parcial | 396 | 300 | -96 | 24 % | 85 % |
+| 9 | Salchicha de pollo | Salchicha frita | Correcta | 150 | 150 | +0 | 0 % | 85 % |
+| 10 | Melón verde | Manzana verde trozada / alternativa: melón verde picado | Incorrecta (correcta entre las alternativas) | 170 | 150 | -20 | 12 % | 85 % |
+| 11 | Almendras | Almendras | Correcta | 55 | 100 | +45 | 82 % | 95 % |
+| 12 | Pepino | Pepino verde picado | Correcta | 60 | 80 | +20 | 33 % | 85 % |
+| 13 | Sandía | Sandía | Correcta | 140 | 150 | +10 | 7 % | 92 % |
+| 14 | Arroz chaufa (foto de la web) | Arroz chaufa de pollo | Correcta | 380 | 400 | +20 | 5 % | 90 % |
 
-<p class="caption"><strong>Figura 244</strong><br><em>Problema #11: comida registrada por foto sin explicación sobre la imagen</em></p>
+<p class="caption"><strong>Tabla 313</strong><br><em>Resumen de la evaluación del reconocimiento por foto</em></p>
 
-![Problema 11](../assets/img/chapter4/heuristics/problema11.png)
+| Indicador | Resultado |
+| --- | --- |
+| Identificación del alimento | 8 correctas, 4 parciales y 2 incorrectas, de 14 |
+| Error absoluto en gramos | Media de 34,4 g y mediana de 20 g |
+| Error porcentual | Mediana de 20,5 % y media de 45,3 % |
+| Fotos con error de 25 % o menos | 8 de 14 (57 %), por debajo de la meta del 70 % |
+| Confianza media mostrada | 86 % en las correctas, 85 % en las parciales y 85 % en las incorrectas |
 
-Recomendación:
+<p class="caption"><strong>Figura 244</strong><br><em>Resultados de la app para seis de las fotos evaluadas, con la masa de referencia de cada plato</em></p>
 
-Agregar una nota breve en las comidas registradas por foto, por ejemplo "Por privacidad, la foto se queda en el teléfono del paciente", con un enlace al alcance del consentimiento.
+![Capturas de la evaluación del reconocimiento por foto](../assets/img/chapter4/validation-interviews/photo-evaluation-mosaic.png)
 
-Solución:
+La app acierta cuando el plato tiene un solo alimento de tamaño medio: la salchicha, el tocino, la manzana y el chaufa quedaron a 20 g o menos de la referencia. Los errores siguen dos patrones. En los platos mixtos subestima la porción (plato 1: −126 g; plato 8: −96 g) y nombra solo una parte de lo que hay, como «Almendras y frutas» en un plato que también tiene salchicha. En las porciones pequeñas sobreestima: 100 g en lugar de 55 g de almendras y 80 g en lugar de 60 g de pepino.
 
-En las comidas registradas por foto se agrega una nota breve: "Por privacidad, la foto se queda en el teléfono del paciente". La nota incluye un enlace al alcance del consentimiento, para que la nutricionista entienda que se trata de una decisión de diseño y no de una función faltante.
+En las dos identificaciones incorrectas el error vino de pasos distintos. En el melón, la primera propuesta fue «Manzana verde trozada», pero «Melón verde picado» aparecía en la lista de alternativas, así que el paciente lo corrige con un toque. En las frambuesas, el catálogo resolvió el plato como un caramelo con sabor a fruta, y en la manzana entera devolvió un registro de bebida con el nombre «Apple manzana soda». En los dos casos el problema está en el paso que busca el plato reconocido en el catálogo de alimentos, no en la foto.
+
+La confianza que muestra la app no separa los aciertos de los errores: las propuestas incorrectas tuvieron la misma confianza promedio (85 %) que las correctas (86 %). Por eso el paciente no puede usarla para saber cuándo revisar, y la confirmación o el ajuste de gramos sigue siendo necesaria en cada registro.
+

@@ -105,6 +105,18 @@ TABLE(scheduled_follow_ups, "scheduled_follow_ups") {
   INDEX ix_scheduled_follow_ups_practitioner_id (practitioner_id)
 }
 
+TABLE(follow_up_reminder_logs, "follow_up_reminder_logs") {
+  PK(id) : INT AUTO_INCREMENT
+  --
+  FK(follow_up_id) : INT NOT NULL
+  recipient : VARCHAR(15) NOT NULL
+  lead_minutes : INT NOT NULL
+  visit_moment : DATETIME NOT NULL
+  sent_at : DATETIME NOT NULL
+  --
+  UNIQUE ux_follow_up_reminder_logs_reminder (follow_up_id, recipient, lead_minutes, visit_moment)
+}
+
 TABLE(pre_visit_check_ins, "pre_visit_check_ins") {
   PK(id) : INT AUTO_INCREMENT
   --
@@ -174,6 +186,7 @@ users ||..o{ referrals : "patient_id / issued_by"
 users ||..o{ scheduled_follow_ups : "patient_id / practitioner_id"
 
 scheduled_follow_ups ||..o| pre_visit_check_ins : "follow_up_id (one per visit)"
+scheduled_follow_ups ||..o{ follow_up_reminder_logs : "follow_up_id"
 users ||..o{ pre_visit_check_ins : "patient_id / practitioner_id"
 users ||..o{ weekly_summaries : "patient_id"
 ai_generations ||..o{ weekly_summaries : "ai_generation_id"
