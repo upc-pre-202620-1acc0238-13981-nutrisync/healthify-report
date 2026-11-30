@@ -1927,7 +1927,7 @@ La estimación total es de 519 horas en 124 tareas. Las 124 tareas quedaron en D
 
 #### 4.2.2.4. Development Evidence for Sprint Review
 
-En el Sprint 2 el equipo trabajó sobre cuatro repositorios. En el landing page se rehízo el sitio sobre el diseño V10 de Figma y se agregaron los testimonios, los videos del hero y la descarga separada de la app del nutricionista y la del paciente. En el backend se agregaron la exportación de datos, la evaluación del día con el calendario del paciente, la recuperación de contraseña, la sugerencia de plan y la ingesta del día, y se retiraron los ocho endpoints obsoletos. En la app Android se completaron las historias pendientes del paciente, se agregaron los menús laterales y se automatizaron la compilación y la distribución. La app Flutter del nutricionista se creó en este sprint y llegó a la versión 1.3.0.
+En el Sprint 2 el equipo trabajó sobre cuatro repositorios. En el landing page se rehízo el sitio sobre el diseño V10 de Figma y se agregaron los testimonios, los videos del hero y la descarga separada de la app del nutricionista y la del paciente. En el backend se agregaron la exportación de datos, la evaluación del día con el calendario del paciente, la recuperación de contraseña, la sugerencia de plan y la ingesta del día, y se retiraron los ocho endpoints obsoletos. En la app Android se completaron las historias pendientes del paciente, se agregaron los menús laterales y se automatizaron la compilación y la distribución. La app Flutter del nutricionista se creó en este sprint y llegó a la versión 1.3.1.
 
 El trabajo siguió GitFlow como en el Sprint 1: cada bloque se hizo en una rama `feature/*` (o `refactor/*`) y se integró en `develop` con un pull request; los pull requests de `develop` a `main` corresponden a los releases. La columna **Branch** indica la rama en la que se hizo el commit, y las ramas `develop` y `main` solo muestran los merges de pull requests. Cada commit aparece una sola vez.
 
@@ -2594,7 +2594,7 @@ Las capturas corresponden a la app 2.1.0 en un emulador Android, con la sesión 
   <tr>
     <td valign="top"><strong>Inicio.</strong> Medidor con la energía que queda del día, macronutrientes y la semana con los días registrados (US14).</td>
     <td valign="top"><strong>Menú lateral.</strong> Mi plan, Mis consultas, Pendientes, Ajustes y Cerrar sesión; la barra inferior deja el centro al botón de registrar.</td>
-    <td valign="top"><strong>Sugerencia de plan.</strong> Al elegir un alimento y su porción, la app preselecciona «Sí» o «No» con la etiqueta «Sugerencia con IA» y el paciente puede cambiarla (US11).</td>
+    <td valign="top"><strong>Sugerencia de plan.</strong> Al elegir un alimento y su porción, la app preselecciona «Sí» o «No» según las restricciones del plan y la energía que queda del día, sin usar IA, y el paciente puede cambiarla (US11).</td>
     <td valign="top"><strong>Peso.</strong> Promedio móvil de los autopesajes que siguieron el protocolo, con la explicación de los que no entran en la línea (ajuste de las entrevistas).</td>
   </tr>
   <tr>
@@ -2740,7 +2740,7 @@ Respuesta `204 No Content`. La contraseña sigue las reglas del registro y debe 
 
 *4. Pedir la sugerencia de plan: `GET /api/v1/patients/12/plan-fit?referenceFoodId=845&grams=150&date=2026-11-02` (paciente)*
 
-Respuesta `200 OK`. La sugerencia se calcula sin IA: el alimento se revisa contra las restricciones del plan publicado y, si llega la fecha del paciente, su energía se compara con lo que queda del día. `reason` toma los valores `Fits`, `BreaksRestriction` o `ExceedsRemaining`, y la app convierte cada código en su propio texto. Lo que se registra es siempre la respuesta del paciente.
+Respuesta `200 OK`. La sugerencia se calcula sin IA: el alimento se revisa contra las restricciones del plan publicado y, si llega la fecha del paciente, su energía se compara con lo que queda del día. El registro por foto usa las mismas reglas: la IA solo reconoce el plato y estima los gramos, y el backend calcula la sugerencia con esas reglas sobre el nombre del plato y el del alimento del catálogo. `reason` toma los valores `Fits`, `BreaksRestriction` o `ExceedsRemaining`, y la app convierte cada código en su propio texto. Lo que se registra es siempre la respuesta del paciente.
 
 ```json
 {
