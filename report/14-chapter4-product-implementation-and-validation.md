@@ -323,7 +323,7 @@ El diagrama de despliegue muestra los nodos donde se ejecuta cada artefacto. Git
 
 #### 4.2.1.1. Sprint Planning 1
 
-El Sprint 1 es el primer sprint de implementación. Se desarrolló entre el 27/09/2026 y el 09/10/2026 y cubre los tres productos digitales: el **landing page**, los **RESTful Web Services** (backend) y la **aplicación móvil Android**. Las historias incluidas son las ocho historias de usuario del épico EP10 (Landing Page), las diez historias técnicas del épico EP_TS (RESTful API) y las 37 historias de usuario de la aplicación (US01 a US31 y US39 a US44), definidas en la sección 2.4.1, además de tres spike stories (SS01, SS02 y SS04), cuya investigación se aplicó desde el inicio del sprint. Al cierre del sprint, el Product Owner aceptó 48 de los 58 elementos comprometidos (206 de 245 Story Points); las otras diez historias quedaron con escenarios de aceptación pendientes y volvieron al Product Backlog para el Sprint 2 (sección 4.2.1.6).
+El Sprint 1 es el primer sprint de implementación. Se desarrolló entre el 27/09/2026 y el 09/10/2026 y cubre los tres productos digitales: el **landing page**, los **RESTful Web Services** (backend) y la **aplicación móvil Android**. Las historias incluidas son las ocho historias de usuario del épico EP10 (Landing Page), las diez historias técnicas del épico EP_TS (RESTful API) y las 37 historias de usuario de la aplicación (US01 a US31 y US39 a US44), definidas en la sección 2.4.1, además de tres spike stories (SS01, SS02 y SS04), cuya investigación se aplicó desde el inicio del sprint. La investigación de la spike SS03 también se hizo en este sprint, junto con US15, pero su documentación se entregó en el Sprint 3 (sección 4.2.3.1). Al cierre del sprint, el Product Owner aceptó 48 de los 58 elementos comprometidos (206 de 245 Story Points); las otras diez historias quedaron con escenarios de aceptación pendientes y volvieron al Product Backlog para el Sprint 2 (sección 4.2.1.6).
 
 <p class="caption"><strong>Tabla 231</strong><br><em>Datos de la reunión de Sprint Planning 1</em></p>
 
@@ -364,7 +364,7 @@ El Sprint 1 es el primer sprint de implementación. Se desarrolló entre el 27/0
   </tr>
   <tr>
     <td colspan="2">Sprint 1 Velocity</td>
-    <td colspan="2">245 Story Points</td>
+    <td colspan="2">245 Story Points comprometidos; al cierre se aceptaron 206</td>
   </tr>
   <tr>
     <td colspan="2">Sum of Story Points</td>
@@ -1661,15 +1661,15 @@ El Sprint 2 se desarrolló entre el 10/10/2026 y el 04/11/2026. Abarca cuatro pr
   </tr>
   <tr>
     <td colspan="2">Sprint 2 Velocity</td>
-    <td colspan="2">106 Story Points</td>
+    <td colspan="2">106 Story Points comprometidos; al cierre se aceptaron los 106</td>
   </tr>
   <tr>
     <td colspan="2">Sum of Story Points</td>
-    <td colspan="2">106 Story Points (39 de las historias que vuelven del Sprint 1 y 67 de las historias del nutricionista implementadas en Flutter)</td>
+    <td colspan="2">106 Story Points (39 de las historias que vuelven del Sprint 1 y 67 de las 16 historias del nutricionista que ya se habían aceptado en la app Android y ahora se implementan en Flutter)</td>
   </tr>
 </table>
 
-La velocidad baja de 245 a 106 Story Points porque el Sprint 1 comprometió más de lo que el equipo pudo cerrar (206 puntos aceptados) y porque la app Flutter parte de cero. Historias incluidas en el Sprint 2:
+Lo comprometido baja de 245 a 106 Story Points porque el Sprint 1 comprometió más de lo que el equipo pudo cerrar (su velocidad real fue de 206 puntos aceptados) y porque la app Flutter parte de cero. Las 16 historias del nutricionista se cuentan otra vez con sus Story Points completos porque se implementan en una segunda aplicación; en el Product Backlog figuran como «Sprint 2 (Flutter)» (sección 2.4.3). Historias incluidas en el Sprint 2:
 
 <p class="caption"><strong>Tabla 257</strong><br><em>Historias de usuario incluidas en el Sprint 2</em></p>
 
@@ -2951,7 +2951,7 @@ El Sprint 3 se desarrolló entre el 05/11/2026 y el 28/11/2026. Abarca cuatro pr
   </tr>
   <tr>
     <td colspan="2">Sprint 2 Review Summary</td>
-    <td colspan="2">Se publicaron el landing page V10, las versiones 1.1.0 a 1.6.0 del backend, la app Android 2.1.0 y la app Flutter 1.3.1, las dos últimas firmadas y distribuidas por Firebase App Distribution. El Product Owner aceptó las 26 historias del sprint (106 Story Points), entre ellas las diez que habían quedado pendientes del Sprint 1. La evaluación heurística de las entrevistas de validación registró diez problemas; los problemas #8 y #10 quedaron para este sprint.</td>
+    <td colspan="2">Se publicaron el landing page V10, las versiones 1.1.0 a 1.6.0 del backend, la app Android 2.1.0 y la app Flutter 1.3.1, las dos últimas firmadas y distribuidas por Firebase App Distribution. El Product Owner aceptó las 26 historias del sprint (106 Story Points): las diez que habían quedado pendientes del Sprint 1 y las 16 del nutricionista implementadas en Flutter. La evaluación heurística de las entrevistas de validación registró diez problemas; los problemas #8 y #10 quedaron para este sprint.</td>
   </tr>
   <tr>
     <td colspan="2">Sprint 2 Retrospective Summary</td>
@@ -2966,7 +2966,7 @@ El Sprint 3 se desarrolló entre el 05/11/2026 y el 28/11/2026. Abarca cuatro pr
   </tr>
   <tr>
     <td colspan="2">Sprint 3 Velocity</td>
-    <td colspan="2">33 Story Points</td>
+    <td colspan="2">33 Story Points comprometidos; al cierre se aceptaron los 33</td>
   </tr>
   <tr>
     <td colspan="2">Sum of Story Points</td>
@@ -2974,7 +2974,7 @@ El Sprint 3 se desarrolló entre el 05/11/2026 y el 28/11/2026. Abarca cuatro pr
   </tr>
 </table>
 
-La velocidad baja de 106 a 33 Story Points porque el sprint retoma seis historias que el Product Owner ya había aceptado. Cada una suma un escenario de aceptación nuevo en la sección 2.4.1. El sprint también cierra la spike story SS03, cuya regla de escalamiento se aplicó desde el Sprint 1. Historias incluidas en el Sprint 3:
+Lo comprometido baja de 106 a 33 Story Points porque el sprint retoma seis historias que el Product Owner ya había aceptado. Cada una suma un escenario de aceptación nuevo en la sección 2.4.1 y se cuenta con sus Story Points completos, como en el Product Backlog. El sprint también incluye la spike story SS03. Su investigación se hizo en el Sprint 1, junto con US15, y la regla que definió (aviso primero al paciente y escalamiento al nutricionista después de tres semanas en alerta) funciona desde entonces. En este sprint no se investigó ni se cambió nada: solo se documentó lo que ya se había decidido (las variables evaluadas, el tratamiento de los días sin registro, los casos de prueba y la regla recomendada), que es el entregable que el Product Owner aceptó. Historias incluidas en el Sprint 3:
 
 <p class="caption"><strong>Tabla 280</strong><br><em>Historias de usuario incluidas en el Sprint 3</em></p>
 
@@ -2986,7 +2986,7 @@ La velocidad baja de 106 a 33 Story Points porque el sprint retoma seis historia
 | EP05 | US20 | Acceso al expediente unificado del paciente | Pestañas del expediente en pantallas pequeñas | 5 |
 | EP04 | US39 | Agenda de consultas | Recordatorio de consulta por correo | 5 |
 | EP_TS | TS10 | Servicios de agenda y respuesta previa a la consulta | Recordatorio de consulta por correo | 5 |
-| EP_SS | SS03 | Investigación y definición de la lógica de la señal de consistencia | Investigación previa (aplicada desde el Sprint 1) | 3 |
+| EP_SS | SS03 | Investigación y definición de la lógica de la señal de consistencia | Documentación de la investigación hecha en el Sprint 1 | 3 |
 | | | **Total** | | **33** |
 
 #### 4.2.3.2. Aspect Leaders and Collaborators
