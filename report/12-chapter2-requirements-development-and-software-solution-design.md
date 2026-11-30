@@ -2676,31 +2676,31 @@ El Impact Mapping del paciente se orienta a promover un registro continuo de inf
 | 8 | US09 | Confirmación o ajuste de estimación de porción | 3 | Sprint 1 |
 | 9 | US11 | Indicación de adherencia al plan en un registro | 2 | Sprint 2 |
 | 10 | US23 | Visualización de metas nutricionales vigentes | 3 | Sprint 1 |
-| 11 | US26 | Prescripción y publicación del plan nutricional | 8 | Sprint 1 |
-| 12 | US25 | Obtención de propuesta de metas nutricionales calculadas | 5 | Sprint 1 |
+| 11 | US26 | Prescripción y publicación del plan nutricional | 8 | Sprint 1, Sprint 2 (Flutter) |
+| 12 | US25 | Obtención de propuesta de metas nutricionales calculadas | 5 | Sprint 1, Sprint 2 (Flutter) |
 | 13 | TS04 | Servicios de prescripción y gestión del plan nutricional | 8 | Sprint 1 |
 | 14 | US14 | Consulta del cumplimiento nutricional diario | 5 | Sprint 2 |
-| 15 | US16 | Consulta del monitoreo del paciente | 5 | Sprint 1, Sprint 3 |
+| 15 | US16 | Consulta del monitoreo del paciente | 5 | Sprint 1, Sprint 2 (Flutter), Sprint 3 |
 | 16 | TS07 | Servicios de monitoreo y expediente del paciente | 8 | Sprint 2 |
-| 17 | US21 | Registro y finalización de la evaluación nutricional | 5 | Sprint 1 |
-| 18 | US22 | Emisión del diagnóstico nutricional | 5 | Sprint 1 |
+| 17 | US21 | Registro y finalización de la evaluación nutricional | 5 | Sprint 1, Sprint 2 (Flutter) |
+| 18 | US22 | Emisión del diagnóstico nutricional | 5 | Sprint 1, Sprint 2 (Flutter) |
 | 19 | TS03 | Servicios de evaluación y diagnóstico nutricional | 5 | Sprint 1 |
 | 20 | US01 | Vinculación mediante invitación QR | 5 | Sprint 1, Sprint 3 |
-| 21 | US04 | Generación de invitación QR para un nuevo paciente | 5 | Sprint 1, Sprint 3 |
+| 21 | US04 | Generación de invitación QR para un nuevo paciente | 5 | Sprint 1, Sprint 2 (Flutter), Sprint 3 |
 | 22 | US02 | Otorgamiento de consentimiento para compartir información | 3 | Sprint 1 |
 | 23 | TS02 | Servicios de gestión de vínculos de cuidado | 5 | Sprint 1 |
 | 24 | US12 | Registro de autopesaje | 3 | Sprint 1 |
 | 25 | US13 | Visualización de tendencia de peso | 5 | Sprint 1 |
 | 26 | TS06 | Servicios de autopesaje y seguimiento corporal | 5 | Sprint 1 |
-| 27 | US20 | Acceso al expediente unificado del paciente | 5 | Sprint 1, Sprint 3 |
-| 28 | US44 | Alimentos locales del catálogo | 2 | Sprint 1 |
-| 29 | US05 | Consulta de pacientes con vínculo activo | 3 | Sprint 1 |
-| 30 | US39 | Agenda de consultas | 5 | Sprint 1, Sprint 3 |
+| 27 | US20 | Acceso al expediente unificado del paciente | 5 | Sprint 1, Sprint 2 (Flutter), Sprint 3 |
+| 28 | US44 | Alimentos locales del catálogo | 2 | Sprint 1, Sprint 2 (Flutter) |
+| 29 | US05 | Consulta de pacientes con vínculo activo | 3 | Sprint 1, Sprint 2 (Flutter) |
+| 30 | US39 | Agenda de consultas | 5 | Sprint 1, Sprint 2 (Flutter), Sprint 3 |
 | 31 | TS10 | Servicios de agenda y respuesta previa a la consulta | 5 | Sprint 1, Sprint 3 |
-| 32 | US17 | Revisión y resolución de señales de seguimiento | 5 | Sprint 1 |
+| 32 | US17 | Revisión y resolución de señales de seguimiento | 5 | Sprint 1, Sprint 2 (Flutter) |
 | 33 | SS03 | Investigación y definición de la lógica de la señal de consistencia | 3 | Sprint 3 |
 | 34 | US15 | Visualización de señal de consistencia | 8 | Sprint 1 |
-| 35 | US27 | Ajuste del plan nutricional entre consultas | 5 | Sprint 1 |
+| 35 | US27 | Ajuste del plan nutricional entre consultas | 5 | Sprint 1, Sprint 2 (Flutter) |
 | 36 | US41 | Control de las funciones con IA | 5 | Sprint 1 |
 | 37 | US42 | Resumen semanal, ideas de comidas y preguntas sugeridas con IA | 8 | Sprint 1 |
 | 38 | US31 | Registro y sincronización sin conexión | 8 | Sprint 1 |
@@ -2709,13 +2709,13 @@ El Impact Mapping del paciente se orienta a promover un registro continuo de inf
 | 41 | US40 | Preparación y respuesta previa a la consulta | 3 | Sprint 1 |
 | 42 | US24 | Confirmación de recepción de nuevas metas nutricionales | 2 | Sprint 1 |
 | 43 | US19 | Registro de derivación a otro especialista | 2 | Sprint 2 |
-| 44 | US06 | Alta del paciente al finalizar el tratamiento | 2 | Sprint 1 |
+| 44 | US06 | Alta del paciente al finalizar el tratamiento | 2 | Sprint 1, Sprint 2 (Flutter) |
 | 45 | US07 | Cambio de nutricionista | 2 | Sprint 1 |
 | 46 | US03 | Revocación del consentimiento | 2 | Sprint 1 |
-| 47 | US28 | Creación de cuenta | 3 | Sprint 1 |
+| 47 | US28 | Creación de cuenta | 3 | Sprint 1, Sprint 2 (Flutter) |
 | 48 | US29 | Inicio de sesión | 3 | Sprint 2 |
-| 49 | US30 | Cierre de sesión | 1 | Sprint 1 |
-| 50 | US43 | Preferencias de la cuenta: idioma y recordatorios | 3 | Sprint 1 |
+| 49 | US30 | Cierre de sesión | 1 | Sprint 1, Sprint 2 (Flutter) |
+| 50 | US43 | Preferencias de la cuenta: idioma y recordatorios | 3 | Sprint 1, Sprint 2 (Flutter) |
 | 51 | TS01 | Servicios de registro, autenticación y autorización | 5 | Sprint 2 |
 | 52 | US32 | Visualización de la propuesta de valor de Healthify | 2 | Sprint 2 |
 | 53 | US33 | Consulta de las principales funcionalidades de Healthify | 2 | Sprint 1 |
@@ -2726,7 +2726,7 @@ El Impact Mapping del paciente se orienta a promover un registro continuo de inf
 | 58 | US37 | Envío de consulta mediante formulario de contacto | 3 | Sprint 1 |
 | 59 | US34 | Conocimiento de la startup, misión y visión | 1 | Sprint 1 |
 
-La columna Sprint indica el sprint en que el Product Owner aceptó la historia (sección 4.2). Las seis historias que el Sprint 3 retomó para sumarles un escenario muestran los dos sprints.
+La columna Sprint indica en qué sprint aceptó el Product Owner la historia (sección 4.2). Una historia aparece en más de un sprint por dos motivos. Las 16 historias del nutricionista que el Sprint 2 implementó en la app Flutter, después de aceptarse en la app Android en el Sprint 1, se marcan con «Sprint 2 (Flutter)». Las seis historias que el Sprint 3 retomó para sumarles un escenario muestran también el Sprint 3. Cada sprint cuenta los Story Points completos de cada historia que trabajó, así que la suma de lo aceptado en los tres sprints (206 + 106 + 33 = 345) es mayor que el total del backlog (248). La spike SS03 figura en el Sprint 3 porque su documentación se entregó en ese sprint, aunque la investigación se hizo en el Sprint 1 (sección 4.2.3.1).
 
 A continuación, se presenta el Product Backlog elaborado en Trello:
 
