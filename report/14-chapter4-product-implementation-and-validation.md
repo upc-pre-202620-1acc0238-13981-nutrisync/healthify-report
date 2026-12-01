@@ -129,7 +129,7 @@ Flujo de trabajo de una funcionalidad:
 
 1. Se crea `feature/<nombre>` desde `develop`.
 2. Se hacen commits pequeños con Conventional Commits.
-3. Se abre un pull request hacia `develop`, que otro integrante revisa. Al integrarse, la rama se elimina.
+3. Se abre un pull request hacia `develop`, que revisan los demás integrantes antes de integrarlo. En los tres sprints, todos los integrantes participaron en la revisión de pull requests. Al integrarse, la rama se elimina.
 4. Para publicar, se sube el número de versión en `develop` y se integra `develop` en `main` mediante un pull request. En el backend y en las aplicaciones móviles, el flujo de GitHub Actions crea el tag a partir de esa versión; en el landing page el tag se crea a mano.
 
 **Semantic Versioning**
@@ -1589,7 +1589,7 @@ Durante el Sprint 1 se desplegaron el landing page y el backend, y se generó la
 
 #### 4.2.1.9. Team Collaboration Insights during Sprint
 
-Los cinco integrantes participaron en la implementación de los tres productos del sprint. Cada uno lideró un bounded context del backend, un módulo de la app y una parte del landing page (sección 4.2.1.2) y registró sus commits en esas ramas. La integración a `develop` y `main` la hizo Nevatrix.
+Los cinco integrantes participaron en la implementación de los tres productos del sprint. Cada uno lideró un bounded context del backend, un módulo de la app y una parte del landing page (sección 4.2.1.2) y registró sus commits en esas ramas. Todos participaron en la revisión de los pull requests antes de integrarlos. La integración a `develop` y `main` la hizo Nevatrix.
 
 Backend (`healthify-platform`):
 
@@ -2888,7 +2888,7 @@ El `applicationId` es `pe.edu.upc.healthify` y la versión al cierre del sprint 
 
 #### 4.2.2.9. Team Collaboration Insights during Sprint
 
-Los cinco integrantes tienen commits en los cuatro repositorios. En el backend y en la app Android, cada rama de funcionalidad reunió commits de varios integrantes, uno por capa o por pieza, como en el Sprint 1. En la app Flutter, cada integrante escribió solo su módulo en una rama propia el 30/10/2026, y el catálogo, los términos y los ajustes de las entrevistas se repartieron entre los cinco. La integración a `develop` y `main` la hizo Nevatrix en los cuatro repositorios.
+Los cinco integrantes tienen commits en los cuatro repositorios. En el backend y en la app Android, cada rama de funcionalidad reunió commits de varios integrantes, uno por capa o por pieza, como en el Sprint 1. En la app Flutter, cada integrante escribió solo su módulo en una rama propia el 30/10/2026, y el catálogo, los términos y los ajustes de las entrevistas se repartieron entre los cinco. Todos participaron en la revisión de los pull requests de los cuatro repositorios. La integración a `develop` y `main` la hizo Nevatrix en los cuatro repositorios.
 
 Backend (`healthify-platform`):
 
@@ -3052,7 +3052,7 @@ Los aspectos del Sprint 3 siguen la división de los sprints anteriores: en el l
 | Vergaray Calderon, Rose Almendra | rosealmendra | C |
 | Villarreal Bazan, Angel Martin | Nevatrix | L |
 
-Cada aspecto lo escribió su líder en una sola rama. En el landing page, Villarreal Bazan escribió los cambios de la versión 3.0.0; en el backend, Mora Rivera escribió el núcleo y Villarreal Bazan la entrega; en la app Android, Del Aguila Del Aguila escribió el código a mano y Villarreal Bazan el Seguimiento compacto. Nevatrix integró las ramas a `develop` y `main` en los cuatro repositorios.
+Cada aspecto lo escribió su líder en una sola rama, y los demás integrantes participaron en la revisión de su pull request. En el landing page, Villarreal Bazan escribió los cambios de la versión 3.0.0; en el backend, Mora Rivera escribió el núcleo y Villarreal Bazan la entrega; en la app Android, Del Aguila Del Aguila escribió el código a mano y Villarreal Bazan el Seguimiento compacto. Nevatrix integró las ramas a `develop` y `main` en los cuatro repositorios.
 
 #### 4.2.3.3. Sprint Backlog 3
 
@@ -3476,7 +3476,7 @@ Durante el Sprint 3 se desplegaron tres versiones del backend, se republicó el 
 
 #### 4.2.3.9. Team Collaboration Insights during Sprint
 
-En el Sprint 3 cada rama la escribió un solo integrante. Mora Rivera escribió el núcleo de los recordatorios en el backend; Del Aguila Del Aguila, el código escrito a mano en la app Android; Vergaray Calderon, el Seguimiento compacto en Flutter, y Espinoza Cruz, el código compartible en Flutter. Villarreal Bazan escribió la entrega de los recordatorios y el Seguimiento compacto de la app Android, y los cambios del landing page (v3.0.0), y concentró 59 de las 111 horas estimadas. La integración a `develop` y `main` la hizo Nevatrix en los cuatro repositorios.
+En el Sprint 3 cada rama la escribió un solo integrante, y los demás participaron en la revisión de su pull request. Mora Rivera escribió el núcleo de los recordatorios en el backend; Del Aguila Del Aguila, el código escrito a mano en la app Android; Vergaray Calderon, el Seguimiento compacto en Flutter, y Espinoza Cruz, el código compartible en Flutter. Villarreal Bazan escribió la entrega de los recordatorios y el Seguimiento compacto de la app Android, y los cambios del landing page (v3.0.0), y concentró 59 de las 111 horas estimadas. La integración a `develop` y `main` la hizo Nevatrix en los cuatro repositorios.
 
 Backend (`healthify-platform`):
 
