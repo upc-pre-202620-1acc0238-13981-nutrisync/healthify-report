@@ -79,7 +79,7 @@
 | 3.4.0 | 23/11/2026 – 28/11/2026 | Angela Espinoza / Olenka Del Aguila / Angel Villarreal | Conclusiones y recomendaciones finales; acciones y conclusiones TB2 del student outcome; índice con el Sprint 3 |
 | 3.5.0 | 26/11/2026 | Angel Villarreal | Cap. 2: diagramas C4 de la sección 2.5.3 rehechos en un único workspace de Structurizr DSL (`docs/c4-diagrams/structurizr/workspace.dsl`): contexto sin ML Kit, push ni proveedor de identidad y con Gemini y SMTP; contenedores con la aplicación Android, su base de datos local y la aplicación Flutter; componentes separados por aplicación (Android y Flutter) y backend con los módulos Shared y ReadModels; despliegue como entorno `Production`; renumeración de figuras |
 | 3.6.0 | 27/11/2026 | Angela Espinoza / Olenka Del Aguila / Angel Villarreal / Rose Vergaray / Joel Mora | Correcciones del feedback del TB2: diagramas C4, de clases y de base de datos regenerados y legibles; criterios medibles, segmentos y citas APA en los capítulos 1 y 2; validación, evaluación heurística, evaluación del reconocimiento por foto y pruebas del backend actualizadas en el capítulo 4; conclusiones con escala de evidencia; informe completo en un solo archivo con `tools/build_md.py` y `tools/build_pdf.py` |
-| 4.0.0 | 28/11/2026 | Angel Villarreal | TB2 Report |
+| 4.0.2 | 01/12/2026 | Angel Villarreal | TB2 Report |
 
 <div style="page-break-after: always"></div>
 
