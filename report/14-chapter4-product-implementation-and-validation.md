@@ -129,7 +129,7 @@ Flujo de trabajo de una funcionalidad:
 
 1. Se crea `feature/<nombre>` desde `develop`.
 2. Se hacen commits pequeños con Conventional Commits.
-3. Se abre un pull request hacia `develop`, que otro integrante revisa. Al integrarse, la rama se elimina.
+3. Se abre un pull request hacia `develop`, que revisan los demás integrantes antes de integrarlo. En los tres sprints, todos los integrantes participaron en la revisión de pull requests. Al integrarse, la rama se elimina.
 4. Para publicar, se sube el número de versión en `develop` y se integra `develop` en `main` mediante un pull request. En el backend y en las aplicaciones móviles, el flujo de GitHub Actions crea el tag a partir de esa versión; en el landing page el tag se crea a mano.
 
 **Semantic Versioning**
@@ -323,7 +323,7 @@ El diagrama de despliegue muestra los nodos donde se ejecuta cada artefacto. Git
 
 #### 4.2.1.1. Sprint Planning 1
 
-El Sprint 1 es el primer sprint de implementación. Se desarrolló entre el 27/09/2026 y el 09/10/2026 y cubre los tres productos digitales: el **landing page**, los **RESTful Web Services** (backend) y la **aplicación móvil Android**. Las historias incluidas son las ocho historias de usuario del épico EP10 (Landing Page), las diez historias técnicas del épico EP_TS (RESTful API) y las 37 historias de usuario de la aplicación (US01 a US31 y US39 a US44), definidas en la sección 2.4.1, además de tres spike stories (SS01, SS02 y SS04), cuya investigación se aplicó desde el inicio del sprint. Al cierre del sprint, el Product Owner aceptó 48 de los 58 elementos comprometidos (206 de 245 Story Points); las otras diez historias quedaron con escenarios de aceptación pendientes y volvieron al Product Backlog para el Sprint 2 (sección 4.2.1.6).
+El Sprint 1 es el primer sprint de implementación. Se desarrolló entre el 27/09/2026 y el 09/10/2026 y cubre los tres productos digitales: el **landing page**, los **RESTful Web Services** (backend) y la **aplicación móvil Android**. Las historias incluidas son las ocho historias de usuario del épico EP10 (Landing Page), las diez historias técnicas del épico EP_TS (RESTful API) y las 37 historias de usuario de la aplicación (US01 a US31 y US39 a US44), definidas en la sección 2.4.1, además de tres spike stories (SS01, SS02 y SS04), cuya investigación se aplicó desde el inicio del sprint. La investigación de la spike SS03 también se hizo en este sprint, junto con US15, pero su documentación se entregó en el Sprint 3 (sección 4.2.3.1). Al cierre del sprint, el Product Owner aceptó 48 de los 58 elementos comprometidos (206 de 245 Story Points); las otras diez historias quedaron con escenarios de aceptación pendientes y volvieron al Product Backlog para el Sprint 2 (sección 4.2.1.6).
 
 <p class="caption"><strong>Tabla 231</strong><br><em>Datos de la reunión de Sprint Planning 1</em></p>
 
@@ -364,7 +364,7 @@ El Sprint 1 es el primer sprint de implementación. Se desarrolló entre el 27/0
   </tr>
   <tr>
     <td colspan="2">Sprint 1 Velocity</td>
-    <td colspan="2">245 Story Points</td>
+    <td colspan="2">245 Story Points comprometidos; al cierre se aceptaron 206</td>
   </tr>
   <tr>
     <td colspan="2">Sum of Story Points</td>
@@ -1561,7 +1561,7 @@ Durante el Sprint 1 se desplegaron el landing page y el backend, y se generó la
 *Máquina virtual y dominio.* Se desplegó siguiendo el procedimiento de la sección 4.1.4:
 
 1. Clonar el repositorio en la rama `main` en la máquina virtual de Oracle Cloud.
-2. Definir las variables de entorno sin guardarlas en el repositorio: `JWT_SECRET` (obligatoria, de al menos 32 caracteres), las credenciales de MySQL y `USDA_API_KEY`. Las funciones de IA quedan desactivadas por defecto (`Ai__Enabled`).
+2. Definir las variables de entorno sin guardarlas en el repositorio: `JWT_SECRET` (obligatoria, de al menos 32 caracteres), las credenciales de MySQL y `USDA_API_KEY`. La configuración deja las funciones de IA apagadas por defecto (`Ai:Enabled=false`); en el servidor se encienden con `Ai__Enabled=true` (sección 4.1.4).
 3. Ejecutar `docker compose up --build -d`.
 4. Apuntar el dominio `platform.healthify.lat` a la máquina virtual.
 5. Comprobar el servicio en `/swagger` y con la búsqueda anónima de alimentos, como se muestra en la sección 4.2.1.7.
@@ -1589,7 +1589,7 @@ Durante el Sprint 1 se desplegaron el landing page y el backend, y se generó la
 
 #### 4.2.1.9. Team Collaboration Insights during Sprint
 
-Los cinco integrantes participaron en la implementación de los tres productos del sprint. Cada uno lideró un bounded context del backend, un módulo de la app y una parte del landing page (sección 4.2.1.2) y registró sus commits en esas ramas. La integración a `develop` y `main` la hizo Nevatrix.
+Los cinco integrantes participaron en la implementación de los tres productos del sprint. Cada uno lideró un bounded context del backend, un módulo de la app y una parte del landing page (sección 4.2.1.2) y registró sus commits en esas ramas. Todos participaron en la revisión de los pull requests antes de integrarlos. La integración a `develop` y `main` la hizo Nevatrix.
 
 Backend (`healthify-platform`):
 
@@ -1661,15 +1661,15 @@ El Sprint 2 se desarrolló entre el 10/10/2026 y el 04/11/2026. Abarca cuatro pr
   </tr>
   <tr>
     <td colspan="2">Sprint 2 Velocity</td>
-    <td colspan="2">106 Story Points</td>
+    <td colspan="2">106 Story Points comprometidos; al cierre se aceptaron los 106</td>
   </tr>
   <tr>
     <td colspan="2">Sum of Story Points</td>
-    <td colspan="2">106 Story Points (39 de las historias que vuelven del Sprint 1 y 67 de las historias del nutricionista implementadas en Flutter)</td>
+    <td colspan="2">106 Story Points (39 de las historias que vuelven del Sprint 1 y 67 de las 16 historias del nutricionista que ya se habían aceptado en la app Android y ahora se implementan en Flutter)</td>
   </tr>
 </table>
 
-La velocidad baja de 245 a 106 Story Points porque el Sprint 1 comprometió más de lo que el equipo pudo cerrar (206 puntos aceptados) y porque la app Flutter parte de cero. Historias incluidas en el Sprint 2:
+Lo comprometido baja de 245 a 106 Story Points porque el Sprint 1 comprometió más de lo que el equipo pudo cerrar (su velocidad real fue de 206 puntos aceptados) y porque la app Flutter parte de cero. Las 16 historias del nutricionista se cuentan otra vez con sus Story Points completos porque se implementan en una segunda aplicación; en el Product Backlog figuran como «Sprint 2 (Flutter)» (sección 2.4.3). Historias incluidas en el Sprint 2:
 
 <p class="caption"><strong>Tabla 257</strong><br><em>Historias de usuario incluidas en el Sprint 2</em></p>
 
@@ -1927,7 +1927,7 @@ La estimación total es de 519 horas en 124 tareas. Las 124 tareas quedaron en D
 
 #### 4.2.2.4. Development Evidence for Sprint Review
 
-En el Sprint 2 el equipo trabajó sobre cuatro repositorios. En el landing page se rehízo el sitio sobre el diseño V10 de Figma y se agregaron los testimonios, los videos del hero y la descarga separada de la app del nutricionista y la del paciente. En el backend se agregaron la exportación de datos, la evaluación del día con el calendario del paciente, la recuperación de contraseña, la sugerencia de plan y la ingesta del día, y se retiraron los ocho endpoints obsoletos. En la app Android se completaron las historias pendientes del paciente, se agregaron los menús laterales y se automatizaron la compilación y la distribución. La app Flutter del nutricionista se creó en este sprint y llegó a la versión 1.3.0.
+En el Sprint 2 el equipo trabajó sobre cuatro repositorios. En el landing page se rehízo el sitio sobre el diseño V10 de Figma y se agregaron los testimonios, los videos del hero y la descarga separada de la app del nutricionista y la del paciente. En el backend se agregaron la exportación de datos, la evaluación del día con el calendario del paciente, la recuperación de contraseña, la sugerencia de plan y la ingesta del día, y se retiraron los ocho endpoints obsoletos. En la app Android se completaron las historias pendientes del paciente, se agregaron los menús laterales y se automatizaron la compilación y la distribución. La app Flutter del nutricionista se creó en este sprint y llegó a la versión 1.3.1.
 
 El trabajo siguió GitFlow como en el Sprint 1: cada bloque se hizo en una rama `feature/*` (o `refactor/*`) y se integró en `develop` con un pull request; los pull requests de `develop` a `main` corresponden a los releases. La columna **Branch** indica la rama en la que se hizo el commit, y las ramas `develop` y `main` solo muestran los merges de pull requests. Cada commit aparece una sola vez.
 
@@ -2594,7 +2594,7 @@ Las capturas corresponden a la app 2.1.0 en un emulador Android, con la sesión 
   <tr>
     <td valign="top"><strong>Inicio.</strong> Medidor con la energía que queda del día, macronutrientes y la semana con los días registrados (US14).</td>
     <td valign="top"><strong>Menú lateral.</strong> Mi plan, Mis consultas, Pendientes, Ajustes y Cerrar sesión; la barra inferior deja el centro al botón de registrar.</td>
-    <td valign="top"><strong>Sugerencia de plan.</strong> Al elegir un alimento y su porción, la app preselecciona «Sí» o «No» con la etiqueta «Sugerencia con IA» y el paciente puede cambiarla (US11).</td>
+    <td valign="top"><strong>Sugerencia de plan.</strong> Al elegir un alimento y su porción, la app preselecciona «Sí» o «No» según las restricciones del plan y la energía que queda del día, sin usar IA, y el paciente puede cambiarla (US11).</td>
     <td valign="top"><strong>Peso.</strong> Promedio móvil de los autopesajes que siguieron el protocolo, con la explicación de los que no entran en la línea (ajuste de las entrevistas).</td>
   </tr>
   <tr>
@@ -2740,7 +2740,7 @@ Respuesta `204 No Content`. La contraseña sigue las reglas del registro y debe 
 
 *4. Pedir la sugerencia de plan: `GET /api/v1/patients/12/plan-fit?referenceFoodId=845&grams=150&date=2026-11-02` (paciente)*
 
-Respuesta `200 OK`. La sugerencia se calcula sin IA: el alimento se revisa contra las restricciones del plan publicado y, si llega la fecha del paciente, su energía se compara con lo que queda del día. `reason` toma los valores `Fits`, `BreaksRestriction` o `ExceedsRemaining`, y la app convierte cada código en su propio texto. Lo que se registra es siempre la respuesta del paciente.
+Respuesta `200 OK`. La sugerencia se calcula sin IA: el alimento se revisa contra las restricciones del plan publicado y, si llega la fecha del paciente, su energía se compara con lo que queda del día. El registro por foto usa las mismas reglas: la IA solo reconoce el plato y estima los gramos, y el backend calcula la sugerencia con esas reglas sobre el nombre del plato y el del alimento del catálogo. `reason` toma los valores `Fits`, `BreaksRestriction` o `ExceedsRemaining`, y la app convierte cada código en su propio texto. Lo que se registra es siempre la respuesta del paciente.
 
 ```json
 {
@@ -2888,7 +2888,7 @@ El `applicationId` es `pe.edu.upc.healthify` y la versión al cierre del sprint 
 
 #### 4.2.2.9. Team Collaboration Insights during Sprint
 
-Los cinco integrantes tienen commits en los cuatro repositorios. En el backend y en la app Android, cada rama de funcionalidad reunió commits de varios integrantes, uno por capa o por pieza, como en el Sprint 1. En la app Flutter, cada integrante escribió solo su módulo en una rama propia el 30/10/2026, y el catálogo, los términos y los ajustes de las entrevistas se repartieron entre los cinco. La integración a `develop` y `main` la hizo Nevatrix en los cuatro repositorios.
+Los cinco integrantes tienen commits en los cuatro repositorios. En el backend y en la app Android, cada rama de funcionalidad reunió commits de varios integrantes, uno por capa o por pieza, como en el Sprint 1. En la app Flutter, cada integrante escribió solo su módulo en una rama propia el 30/10/2026, y el catálogo, los términos y los ajustes de las entrevistas se repartieron entre los cinco. Todos participaron en la revisión de los pull requests de los cuatro repositorios. La integración a `develop` y `main` la hizo Nevatrix en los cuatro repositorios.
 
 Backend (`healthify-platform`):
 
@@ -2951,7 +2951,7 @@ El Sprint 3 se desarrolló entre el 05/11/2026 y el 28/11/2026. Abarca cuatro pr
   </tr>
   <tr>
     <td colspan="2">Sprint 2 Review Summary</td>
-    <td colspan="2">Se publicaron el landing page V10, las versiones 1.1.0 a 1.6.0 del backend, la app Android 2.1.0 y la app Flutter 1.3.1, las dos últimas firmadas y distribuidas por Firebase App Distribution. El Product Owner aceptó las 26 historias del sprint (106 Story Points), entre ellas las diez que habían quedado pendientes del Sprint 1. La evaluación heurística de las entrevistas de validación registró diez problemas; los problemas #8 y #10 quedaron para este sprint.</td>
+    <td colspan="2">Se publicaron el landing page V10, las versiones 1.1.0 a 1.6.0 del backend, la app Android 2.1.0 y la app Flutter 1.3.1, las dos últimas firmadas y distribuidas por Firebase App Distribution. El Product Owner aceptó las 26 historias del sprint (106 Story Points): las diez que habían quedado pendientes del Sprint 1 y las 16 del nutricionista implementadas en Flutter. La evaluación heurística de las entrevistas de validación registró diez problemas; los problemas #8 y #10 quedaron para este sprint.</td>
   </tr>
   <tr>
     <td colspan="2">Sprint 2 Retrospective Summary</td>
@@ -2966,7 +2966,7 @@ El Sprint 3 se desarrolló entre el 05/11/2026 y el 28/11/2026. Abarca cuatro pr
   </tr>
   <tr>
     <td colspan="2">Sprint 3 Velocity</td>
-    <td colspan="2">33 Story Points</td>
+    <td colspan="2">33 Story Points comprometidos; al cierre se aceptaron los 33</td>
   </tr>
   <tr>
     <td colspan="2">Sum of Story Points</td>
@@ -2974,7 +2974,7 @@ El Sprint 3 se desarrolló entre el 05/11/2026 y el 28/11/2026. Abarca cuatro pr
   </tr>
 </table>
 
-La velocidad baja de 106 a 33 Story Points porque el sprint retoma seis historias que el Product Owner ya había aceptado. Cada una suma un escenario de aceptación nuevo en la sección 2.4.1. El sprint también cierra la spike story SS03, cuya regla de escalamiento se aplicó desde el Sprint 1. Historias incluidas en el Sprint 3:
+Lo comprometido baja de 106 a 33 Story Points porque el sprint retoma seis historias que el Product Owner ya había aceptado. Cada una suma un escenario de aceptación nuevo en la sección 2.4.1 y se cuenta con sus Story Points completos, como en el Product Backlog. El sprint también incluye la spike story SS03. Su investigación se hizo en el Sprint 1, junto con US15, y la regla que definió (aviso primero al paciente y escalamiento al nutricionista después de tres semanas en alerta) funciona desde entonces. En este sprint no se investigó ni se cambió nada: solo se documentó lo que ya se había decidido (las variables evaluadas, el tratamiento de los días sin registro, los casos de prueba y la regla recomendada), que es el entregable que el Product Owner aceptó. Historias incluidas en el Sprint 3:
 
 <p class="caption"><strong>Tabla 280</strong><br><em>Historias de usuario incluidas en el Sprint 3</em></p>
 
@@ -2986,7 +2986,7 @@ La velocidad baja de 106 a 33 Story Points porque el sprint retoma seis historia
 | EP05 | US20 | Acceso al expediente unificado del paciente | Pestañas del expediente en pantallas pequeñas | 5 |
 | EP04 | US39 | Agenda de consultas | Recordatorio de consulta por correo | 5 |
 | EP_TS | TS10 | Servicios de agenda y respuesta previa a la consulta | Recordatorio de consulta por correo | 5 |
-| EP_SS | SS03 | Investigación y definición de la lógica de la señal de consistencia | Investigación previa (aplicada desde el Sprint 1) | 3 |
+| EP_SS | SS03 | Investigación y definición de la lógica de la señal de consistencia | Documentación de la investigación hecha en el Sprint 1 | 3 |
 | | | **Total** | | **33** |
 
 #### 4.2.3.2. Aspect Leaders and Collaborators
@@ -3052,7 +3052,7 @@ Los aspectos del Sprint 3 siguen la división de los sprints anteriores: en el l
 | Vergaray Calderon, Rose Almendra | rosealmendra | C |
 | Villarreal Bazan, Angel Martin | Nevatrix | L |
 
-Cada aspecto lo escribió su líder en una sola rama. En el landing page, Villarreal Bazan escribió los cambios de la versión 3.0.0; en el backend, Mora Rivera escribió el núcleo y Villarreal Bazan la entrega; en la app Android, Del Aguila Del Aguila escribió el código a mano y Villarreal Bazan el Seguimiento compacto. Nevatrix integró las ramas a `develop` y `main` en los cuatro repositorios.
+Cada aspecto lo escribió su líder en una sola rama, y los demás integrantes participaron en la revisión de su pull request. En el landing page, Villarreal Bazan escribió los cambios de la versión 3.0.0; en el backend, Mora Rivera escribió el núcleo y Villarreal Bazan la entrega; en la app Android, Del Aguila Del Aguila escribió el código a mano y Villarreal Bazan el Seguimiento compacto. Nevatrix integró las ramas a `develop` y `main` en los cuatro repositorios.
 
 #### 4.2.3.3. Sprint Backlog 3
 
@@ -3476,7 +3476,7 @@ Durante el Sprint 3 se desplegaron tres versiones del backend, se republicó el 
 
 #### 4.2.3.9. Team Collaboration Insights during Sprint
 
-En el Sprint 3 cada rama la escribió un solo integrante. Mora Rivera escribió el núcleo de los recordatorios en el backend; Del Aguila Del Aguila, el código escrito a mano en la app Android; Vergaray Calderon, el Seguimiento compacto en Flutter, y Espinoza Cruz, el código compartible en Flutter. Villarreal Bazan escribió la entrega de los recordatorios y el Seguimiento compacto de la app Android, y los cambios del landing page (v3.0.0), y concentró 59 de las 111 horas estimadas. La integración a `develop` y `main` la hizo Nevatrix en los cuatro repositorios.
+En el Sprint 3 cada rama la escribió un solo integrante, y los demás participaron en la revisión de su pull request. Mora Rivera escribió el núcleo de los recordatorios en el backend; Del Aguila Del Aguila, el código escrito a mano en la app Android; Vergaray Calderon, el Seguimiento compacto en Flutter, y Espinoza Cruz, el código compartible en Flutter. Villarreal Bazan escribió la entrega de los recordatorios y el Seguimiento compacto de la app Android, y los cambios del landing page (v3.0.0), y concentró 59 de las 111 horas estimadas. La integración a `develop` y `main` la hizo Nevatrix en los cuatro repositorios.
 
 Backend (`healthify-platform`):
 
