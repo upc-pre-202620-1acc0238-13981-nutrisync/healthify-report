@@ -171,6 +171,7 @@ Creemos que el uso recurrente de la información de Healthify como apoyo para el
 - **Sabremos que es cierta si** el nutricionista resuelve el 70 % o más de los ítems de su bandeja en 7 días o menos.
 - **La descartamos si** resuelve menos del 40 %.
 - **Fuente del dato:** evento `ReviewItemResolved` y fecha de creación del ítem.
+- **Alcance en un piloto de 14 días:** los ítems de la bandeja vendrán de las desviaciones sostenidas. La señal de consistencia no alcanza a llegar al nutricionista, porque solo escala después de tres semanas en alerta y siete días después de que el paciente vio el aviso.
 
 **Hypothesis Statement 5**
 
@@ -240,6 +241,8 @@ Nuestro primer segmento objetivo está conformado por profesionales de la nutric
 ### Segmento Objetivo 2: Paciente en tratamiento nutricional para bajar de peso
 
 Nuestro segundo segmento objetivo está conformado por personas adultas que se encuentran en tratamiento nutricional profesional con el objetivo de bajar de peso. Estos pacientes cuentan con un nutricionista, siguen un plan de alimentación y asisten a consultas periódicas, pero durante el periodo entre consultas deben aplicar dicho plan en su vida cotidiana. En este contexto, pueden presentar dificultades para registrar de manera constante y organizada lo que consumen y comunicar posteriormente esta información al profesional encargado de su seguimiento.
+
+El criterio que define al segmento es el objetivo del tratamiento: que el plan indicado por el nutricionista busque reducir el peso corporal, aunque el motivo de la primera consulta haya sido otro, como un análisis con triglicéridos o glucosa elevados o el deseo de mejorar la alimentación. Quedan fuera del enfoque inicial los pacientes cuyo tratamiento no busca bajar de peso, como los de ganancia de masa muscular, nutrición deportiva o embarazo, aunque el problema del registro entre consultas también los afecte.
 
 ***Aspectos demográficos:***
 

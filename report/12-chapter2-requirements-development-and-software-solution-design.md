@@ -610,9 +610,11 @@ Del análisis lingüístico surgieron además cinco expresiones que el equipo de
 |---|---|---|
 | `Weight` | Designa dos realidades con autoridad clínica distinta | `Clinical Measurement` o `Self Weigh In` |
 | `Food` | Confunde el ítem del catálogo con el evento de consumo | `Reference Food` o `Diary Entry` |
-| `Plan` del lado del paciente | El paciente nunca recibe el plan clínico completo | `Active Targets` |
+| `Plan` del lado del paciente | El paciente nunca recibe el plan clínico completo. En la interfaz en español sí se permite la palabra «plan» para nombrar las `Active Targets` (ver nota debajo de la tabla) | `Active Targets` |
 | `Compliance` sin granularidad | El día y el tratamiento son escalas distintas | `Daily Compliance` o `Treatment Adherence` |
 | `Cheat`, `Fail`, `Violation` | Vocabulario de castigo, contrario a las decisiones éticas del producto | `Off Plan Entry` |
+
+**Nota sobre la interfaz.** Las expresiones prohibidas rigen para el modelo, la documentación y el código, donde `Plan` es siempre el plan clínico versionado. En los textos en español de la app se permite la palabra «plan» del lado del paciente («Mi plan», «¿Esta comida estaba en tu plan?»), porque es la que usan los pacientes entrevistados. Esas pantallas muestran solo las `Active Targets` (metas, pautas y restricciones vigentes) y nunca el diagnóstico ni la base de cálculo.
 
 ## 2.4. Requirements Specification
 
@@ -1177,7 +1179,7 @@ Los criterios de aceptación se expresan mediante escenarios Given–When–Then
     <th colspan="8">Acceptance Criteria</th>
   </tr>
   <tr>
-    <td colspan="8"><strong>Escenario 1: Condición de consistencia detectada</strong><br>Dado que el paciente tiene información registrada que cumple la regla de consistencia vigente<br>Cuando el paciente consulta el seguimiento del periodo evaluado<br>Entonces el sistema genera una señal dirigida inicialmente al paciente.<br><br><strong>Escenario 2: Ausencia de información suficiente</strong><br>Dado que el paciente no tiene registros suficientes para evaluar la consistencia<br>Cuando el paciente consulta un periodo con registros insuficientes<br>Entonces el sistema no clasifica la ausencia de registros como una desviación.<br><br><strong>Escenario 3: Señal sin modificación automática</strong><br>Dado que el paciente tiene una señal de consistencia activa<br>Cuando el paciente consulta una señal de consistencia activa<br>Entonces el sistema no modifica automáticamente el plan nutricional del paciente.<br><br><strong>Escenario 4: Escalamiento profesional</strong><br>Dado que el paciente tiene una señal que cumple el criterio vigente de escalamiento<br>Cuando el paciente consulta una señal que cumple el criterio de escalamiento<br>Entonces el sistema genera una situación de revisión para el nutricionista.</td>
+    <td colspan="8"><strong>Escenario 1: Condición de consistencia detectada</strong><br>Dado que la diferencia entre la ingesta registrada por el paciente y su tendencia de peso supera el umbral de consistencia configurado<br>Cuando el sistema recalcula el índice de consistencia del paciente<br>Entonces el sistema genera una señal dirigida primero al paciente y no al nutricionista.<br><br><strong>Escenario 2: Aviso al paciente</strong><br>Dado que el paciente tiene una señal de consistencia activa<br>Cuando el paciente consulta su seguimiento<br>Entonces el sistema le muestra el aviso y le permite confirmar que lo vio.<br><br><strong>Escenario 3: Ausencia de información suficiente</strong><br>Dado que el paciente no tiene registros suficientes para calcular el índice de consistencia<br>Cuando el sistema evalúa la consistencia del periodo<br>Entonces el sistema no genera una señal y no clasifica la ausencia de registros como una desviación.<br><br><strong>Escenario 4: Señal sin modificación automática</strong><br>Dado que el paciente tiene una señal de consistencia activa<br>Cuando el sistema genera la señal o la escala<br>Entonces el sistema no modifica el plan nutricional del paciente.<br><br><strong>Escenario 5: Escalamiento profesional</strong><br>Dado que la señal lleva tres semanas en alerta, el paciente confirmó que vio el aviso hace al menos siete días y el vínculo de cuidado sigue activo<br>Cuando el sistema evalúa el escalamiento de la señal<br>Entonces el sistema crea un ítem de revisión para el nutricionista.</td>
   </tr>
 </table>
 
@@ -1210,7 +1212,7 @@ Los criterios de aceptación se expresan mediante escenarios Given–When–Then
     <th colspan="8">Acceptance Criteria</th>
   </tr>
   <tr>
-    <td colspan="8"><strong>Escenario 1: Información disponible</strong><br>Dado que el nutricionista atiende a un paciente con vínculo activo que ha generado información de seguimiento<br>Cuando el nutricionista consulta el monitoreo del paciente<br>Entonces el sistema proporciona la tendencia de peso, cumplimiento, registros de alimentación y demás datos autorizados disponibles.<br><br><strong>Escenario 2: Procedencia de registros estimados</strong><br>Dado que el nutricionista consulta una ingesta que proviene de una estimación<br>Cuando el nutricionista consulta una ingesta estimada dentro del monitoreo<br>Entonces el sistema conserva su procedencia y nivel de confianza.<br><br><strong>Escenario 3: Ausencia de información</strong><br>Dado que el nutricionista consulta un periodo sin suficientes registros<br>Cuando el nutricionista consulta el seguimiento del periodo<br>Entonces el sistema distingue la ausencia de datos de una desviación del tratamiento.<br><br><strong>Escenario 4: Resumen del periodo con apoyo de IA</strong><br>Dado que el nutricionista consulta el seguimiento de un paciente con registros en el periodo<br>Cuando el nutricionista solicita el resumen del periodo<br>Entonces el sistema presenta los datos del periodo y, si la IA está habilitada y existe consentimiento, un texto que los resume; en caso contrario presenta solo los datos, sin error.<br><br><strong>Escenario 5: Indicadores clave en pantallas pequeñas</strong><br>Dado que el nutricionista consulta el seguimiento de un paciente desde un celular<br>Cuando abre la pestaña de seguimiento<br>Entonces el sistema muestra primero el cumplimiento de la semana, la tendencia de peso, los días con registro y la última medición, y agrupa el resumen con IA y el diario del día en secciones que el nutricionista puede plegar y abrir.</td>
+    <td colspan="8"><strong>Escenario 1: Información disponible</strong><br>Dado que el nutricionista atiende a un paciente con vínculo activo que ha generado información de seguimiento<br>Cuando el nutricionista consulta el monitoreo del paciente<br>Entonces el sistema proporciona la tendencia de peso, cumplimiento, registros de alimentación y demás datos autorizados disponibles.<br><br><strong>Escenario 2: Procedencia de registros estimados</strong><br>Dado que el nutricionista consulta una ingesta que proviene de una estimación<br>Cuando el nutricionista consulta una ingesta estimada dentro del monitoreo<br>Entonces el sistema conserva su procedencia y nivel de confianza.<br><br><strong>Escenario 3: Ausencia de información</strong><br>Dado que el nutricionista consulta un periodo sin suficientes registros<br>Cuando el nutricionista consulta el seguimiento del periodo<br>Entonces el sistema distingue la ausencia de datos de una desviación del tratamiento.<br><br><strong>Escenario 4: Resumen del periodo con apoyo de IA</strong><br>Dado que el nutricionista consulta el seguimiento de un paciente con registros en el periodo<br>Cuando el nutricionista solicita el resumen del periodo<br>Entonces el sistema presenta los datos del periodo y, si la IA está habilitada y existe consentimiento, un texto que los resume; en caso contrario presenta solo los datos, sin error.<br><br><strong>Escenario 5: Indicadores clave primero</strong><br>Dado que el nutricionista consulta el seguimiento de un paciente con registros en la semana<br>Cuando revisa el seguimiento de esa semana<br>Entonces el sistema presenta primero el cumplimiento de la semana, la tendencia de peso, los días con registro y la última medición, y deja el resumen con IA y el diario del día como detalle que el nutricionista consulta solo si lo necesita.</td>
   </tr>
 </table>
 
@@ -1411,7 +1413,7 @@ Los criterios de aceptación se expresan mediante escenarios Given–When–Then
     <th colspan="8">Acceptance Criteria</th>
   </tr>
   <tr>
-    <td colspan="8"><strong>Escenario 1: Acceso autorizado</strong><br>Dado que el nutricionista mantiene un vínculo activo con el paciente y existe consentimiento vigente<br>Cuando el nutricionista solicita consultar el expediente del paciente<br>Entonces el sistema proporciona la información clínica y de seguimiento autorizada.<br><br><strong>Escenario 2: Información histórica</strong><br>Dado que el nutricionista atiende a un paciente con información clínica y de seguimiento registrada<br>Cuando el nutricionista consulta el expediente unificado del paciente<br>Entonces el sistema conserva y proporciona la trazabilidad de la información correspondiente.<br><br><strong>Escenario 3: Acceso no autorizado</strong><br>Dado que el nutricionista no cuenta con un vínculo activo o consentimiento vigente<br>Cuando el nutricionista solicita consultar el expediente del paciente<br>Entonces el sistema rechaza el acceso.<br><br><strong>Escenario 4: Secciones del expediente en pantallas pequeñas</strong><br>Dado que el nutricionista consulta el expediente desde un celular de pantalla pequeña o con el texto ampliado<br>Cuando el sistema muestra las pestañas del expediente<br>Entonces cada pestaña ocupa un espacio acorde a su etiqueta y todas quedan visibles o desplazables, sin que ningún texto se corte.</td>
+    <td colspan="8"><strong>Escenario 1: Acceso autorizado</strong><br>Dado que el nutricionista mantiene un vínculo activo con el paciente y existe consentimiento vigente<br>Cuando el nutricionista solicita consultar el expediente del paciente<br>Entonces el sistema proporciona la información clínica y de seguimiento autorizada.<br><br><strong>Escenario 2: Información histórica</strong><br>Dado que el nutricionista atiende a un paciente con información clínica y de seguimiento registrada<br>Cuando el nutricionista consulta el expediente unificado del paciente<br>Entonces el sistema conserva y proporciona la trazabilidad de la información correspondiente.<br><br><strong>Escenario 3: Acceso no autorizado</strong><br>Dado que el nutricionista no cuenta con un vínculo activo o consentimiento vigente<br>Cuando el nutricionista solicita consultar el expediente del paciente<br>Entonces el sistema rechaza el acceso.<br><br><strong>Escenario 4: Secciones del expediente legibles</strong><br>Dado que el nutricionista consulta el expediente con una pantalla pequeña o con el texto ampliado<br>Cuando el sistema presenta las secciones del expediente<br>Entonces el nutricionista puede leer el nombre completo de cada sección y llegar a todas, sin que ningún nombre se corte.</td>
   </tr>
 </table>
 <br>
@@ -2674,31 +2676,31 @@ El Impact Mapping del paciente se orienta a promover un registro continuo de inf
 | 8 | US09 | Confirmación o ajuste de estimación de porción | 3 | Sprint 1 |
 | 9 | US11 | Indicación de adherencia al plan en un registro | 2 | Sprint 2 |
 | 10 | US23 | Visualización de metas nutricionales vigentes | 3 | Sprint 1 |
-| 11 | US26 | Prescripción y publicación del plan nutricional | 8 | Sprint 1 |
-| 12 | US25 | Obtención de propuesta de metas nutricionales calculadas | 5 | Sprint 1 |
+| 11 | US26 | Prescripción y publicación del plan nutricional | 8 | Sprint 1, Sprint 2 (Flutter) |
+| 12 | US25 | Obtención de propuesta de metas nutricionales calculadas | 5 | Sprint 1, Sprint 2 (Flutter) |
 | 13 | TS04 | Servicios de prescripción y gestión del plan nutricional | 8 | Sprint 1 |
 | 14 | US14 | Consulta del cumplimiento nutricional diario | 5 | Sprint 2 |
-| 15 | US16 | Consulta del monitoreo del paciente | 5 | Sprint 1, Sprint 3 |
+| 15 | US16 | Consulta del monitoreo del paciente | 5 | Sprint 1, Sprint 2 (Flutter), Sprint 3 |
 | 16 | TS07 | Servicios de monitoreo y expediente del paciente | 8 | Sprint 2 |
-| 17 | US21 | Registro y finalización de la evaluación nutricional | 5 | Sprint 1 |
-| 18 | US22 | Emisión del diagnóstico nutricional | 5 | Sprint 1 |
+| 17 | US21 | Registro y finalización de la evaluación nutricional | 5 | Sprint 1, Sprint 2 (Flutter) |
+| 18 | US22 | Emisión del diagnóstico nutricional | 5 | Sprint 1, Sprint 2 (Flutter) |
 | 19 | TS03 | Servicios de evaluación y diagnóstico nutricional | 5 | Sprint 1 |
 | 20 | US01 | Vinculación mediante invitación QR | 5 | Sprint 1, Sprint 3 |
-| 21 | US04 | Generación de invitación QR para un nuevo paciente | 5 | Sprint 1, Sprint 3 |
+| 21 | US04 | Generación de invitación QR para un nuevo paciente | 5 | Sprint 1, Sprint 2 (Flutter), Sprint 3 |
 | 22 | US02 | Otorgamiento de consentimiento para compartir información | 3 | Sprint 1 |
 | 23 | TS02 | Servicios de gestión de vínculos de cuidado | 5 | Sprint 1 |
 | 24 | US12 | Registro de autopesaje | 3 | Sprint 1 |
 | 25 | US13 | Visualización de tendencia de peso | 5 | Sprint 1 |
 | 26 | TS06 | Servicios de autopesaje y seguimiento corporal | 5 | Sprint 1 |
-| 27 | US20 | Acceso al expediente unificado del paciente | 5 | Sprint 1, Sprint 3 |
-| 28 | US44 | Alimentos locales del catálogo | 2 | Sprint 1 |
-| 29 | US05 | Consulta de pacientes con vínculo activo | 3 | Sprint 1 |
-| 30 | US39 | Agenda de consultas | 5 | Sprint 1, Sprint 3 |
+| 27 | US20 | Acceso al expediente unificado del paciente | 5 | Sprint 1, Sprint 2 (Flutter), Sprint 3 |
+| 28 | US44 | Alimentos locales del catálogo | 2 | Sprint 1, Sprint 2 (Flutter) |
+| 29 | US05 | Consulta de pacientes con vínculo activo | 3 | Sprint 1, Sprint 2 (Flutter) |
+| 30 | US39 | Agenda de consultas | 5 | Sprint 1, Sprint 2 (Flutter), Sprint 3 |
 | 31 | TS10 | Servicios de agenda y respuesta previa a la consulta | 5 | Sprint 1, Sprint 3 |
-| 32 | US17 | Revisión y resolución de señales de seguimiento | 5 | Sprint 1 |
+| 32 | US17 | Revisión y resolución de señales de seguimiento | 5 | Sprint 1, Sprint 2 (Flutter) |
 | 33 | SS03 | Investigación y definición de la lógica de la señal de consistencia | 3 | Sprint 3 |
 | 34 | US15 | Visualización de señal de consistencia | 8 | Sprint 1 |
-| 35 | US27 | Ajuste del plan nutricional entre consultas | 5 | Sprint 1 |
+| 35 | US27 | Ajuste del plan nutricional entre consultas | 5 | Sprint 1, Sprint 2 (Flutter) |
 | 36 | US41 | Control de las funciones con IA | 5 | Sprint 1 |
 | 37 | US42 | Resumen semanal, ideas de comidas y preguntas sugeridas con IA | 8 | Sprint 1 |
 | 38 | US31 | Registro y sincronización sin conexión | 8 | Sprint 1 |
@@ -2707,13 +2709,13 @@ El Impact Mapping del paciente se orienta a promover un registro continuo de inf
 | 41 | US40 | Preparación y respuesta previa a la consulta | 3 | Sprint 1 |
 | 42 | US24 | Confirmación de recepción de nuevas metas nutricionales | 2 | Sprint 1 |
 | 43 | US19 | Registro de derivación a otro especialista | 2 | Sprint 2 |
-| 44 | US06 | Alta del paciente al finalizar el tratamiento | 2 | Sprint 1 |
+| 44 | US06 | Alta del paciente al finalizar el tratamiento | 2 | Sprint 1, Sprint 2 (Flutter) |
 | 45 | US07 | Cambio de nutricionista | 2 | Sprint 1 |
 | 46 | US03 | Revocación del consentimiento | 2 | Sprint 1 |
-| 47 | US28 | Creación de cuenta | 3 | Sprint 1 |
+| 47 | US28 | Creación de cuenta | 3 | Sprint 1, Sprint 2 (Flutter) |
 | 48 | US29 | Inicio de sesión | 3 | Sprint 2 |
-| 49 | US30 | Cierre de sesión | 1 | Sprint 1 |
-| 50 | US43 | Preferencias de la cuenta: idioma y recordatorios | 3 | Sprint 1 |
+| 49 | US30 | Cierre de sesión | 1 | Sprint 1, Sprint 2 (Flutter) |
+| 50 | US43 | Preferencias de la cuenta: idioma y recordatorios | 3 | Sprint 1, Sprint 2 (Flutter) |
 | 51 | TS01 | Servicios de registro, autenticación y autorización | 5 | Sprint 2 |
 | 52 | US32 | Visualización de la propuesta de valor de Healthify | 2 | Sprint 2 |
 | 53 | US33 | Consulta de las principales funcionalidades de Healthify | 2 | Sprint 1 |
@@ -2724,7 +2726,7 @@ El Impact Mapping del paciente se orienta a promover un registro continuo de inf
 | 58 | US37 | Envío de consulta mediante formulario de contacto | 3 | Sprint 1 |
 | 59 | US34 | Conocimiento de la startup, misión y visión | 1 | Sprint 1 |
 
-La columna Sprint indica el sprint en que el Product Owner aceptó la historia (sección 4.2). Las seis historias que el Sprint 3 retomó para sumarles un escenario muestran los dos sprints.
+La columna Sprint indica en qué sprint aceptó el Product Owner la historia (sección 4.2). Una historia aparece en más de un sprint por dos motivos. Las 16 historias del nutricionista que el Sprint 2 implementó en la app Flutter, después de aceptarse en la app Android en el Sprint 1, se marcan con «Sprint 2 (Flutter)». Las seis historias que el Sprint 3 retomó para sumarles un escenario muestran también el Sprint 3. Cada sprint cuenta los Story Points completos de cada historia que trabajó, así que la suma de lo aceptado en los tres sprints (206 + 106 + 33 = 345) es mayor que el total del backlog (248). La spike SS03 figura en el Sprint 3 porque su documentación se entregó en ese sprint, aunque la investigación se hizo en el Sprint 1 (sección 4.2.3.1).
 
 A continuación, se presenta el Product Backlog elaborado en Trello:
 
@@ -2740,7 +2742,7 @@ Esta sección documenta el proceso de diseño estratégico (Evans, 2004; Vernon,
 
 ### 2.5.1. EventStorming
 
-Esta sección documenta la segunda sesión de EventStorming (Brandolini, 2021), realizada por el equipo en Miro con una duración aproximada de dos horas, orientada a alcanzar el mayor nivel de detalle posible sobre el dominio ya explorado. Mientras que la sesión de Big Picture se limitó a actores, eventos, políticas y algunos read models, esta sesión incorporó los elementos que permiten pasar del relato del negocio a un modelo accionable. Después de implementar el backend, el equipo actualizó el tablero para alinearlo con la versión 1.6.0 del código: cada comando, agregado, evento y política del tablero corresponde a un elemento del backend, y las reglas de negocio se derivan de los errores de dominio que validan los agregados.
+Esta sección documenta la segunda sesión de EventStorming (Brandolini, 2021), realizada por el equipo en Miro con una duración aproximada de dos horas, orientada a alcanzar el mayor nivel de detalle posible sobre el dominio ya explorado. Mientras que la sesión de Big Picture se limitó a actores, eventos, políticas y algunos read models, esta sesión incorporó los elementos que permiten pasar del relato del negocio a un modelo accionable. Después de implementar el backend, el equipo actualizó el tablero para alinearlo con la versión 1.6.0 del código: cada agregado y cada política del tablero corresponde a un elemento del backend, cada evento publicado por el backend tiene su nota, y las reglas de negocio se derivan de los errores de dominio que validan los agregados. Los únicos eventos sin contraparte en el código son los eventos implícitos que se explican más abajo.
 
 El trabajo consistió en recorrer la línea de tiempo del tablero anterior y, para cada evento de dominio, reconstruir hacia atrás la cadena completa que lo produce. Para cada hecho el equipo se preguntó qué intención humana o automática lo desencadenó, lo que dio origen a los comandos en notas azules; qué pieza del modelo es responsable de aceptarlo o rechazarlo, lo que dio origen a los agregados en notas amarillo intenso; qué regla protege ese agregado, lo que dio origen a las reglas de negocio en notas rosadas; y qué vista necesita alguien para tomar la siguiente decisión, lo que dio origen a los read models en notas verdes. Adicionalmente se marcaron en notas rosa claro los servicios externos, que en el tablero son cinco: el proveedor de autenticación, la API de Gemini, Open Food Facts y USDA Food Data Central como fuentes del catálogo, y el servidor SMTP que envía los códigos de recuperación de contraseña. El proveedor de autenticación se conserva en el tablero como registro de la sesión original, pero no se integró como un servicio de terceros: quedó resuelto dentro de `IAM` mediante hashing con BCrypt y emisión propia de tokens JWT. La estimación de porción tampoco se hace en el dispositivo, como se planteó en la sesión; la foto se envía al servidor, donde Gemini la analiza en memoria sin guardarla, y la cámara se reservó para leer el código QR de invitación. Los servicios externos de la solución son, por tanto, Open Food Facts, USDA Food Data Central, la API de Gemini y el servidor SMTP.
 
@@ -2775,7 +2777,7 @@ El modelo resultante quedó organizado en cuarenta y ocho subflujos distribuidos
 | `Food Catalog` | 1 | 6 | 11 | 7 | 4 |
 | **Total** | **24** | **89** | **188** | **96** | **44** |
 
-La tabla cuenta las notas del tablero, alineado con la versión 1.6.0 del backend. El código de la versión 2.0.2 tiene dos aggregate roots más que el tablero (sección 2.6): `MealPhotoAnalysis`, en `Intake & Body Response`, que el tablero no registra como agregado, y `FollowUpReminderLog`, en `Monitoring & Adherence`, que se agregó en el Sprint 3, después de alinear el tablero.
+La tabla cuenta las notas del tablero, alineado con la versión 1.6.0 del backend. Los 96 eventos del tablero son los 82 eventos de dominio que publica el backend más 14 eventos implícitos con los que el tablero cierra los comandos que cambian el estado de un agregado sin publicar un evento (convención descrita más arriba): 3 en `IAM`, 6 en `Nutritional Care`, 3 en `Intake & Body Response` y 2 en `Monitoring & Adherence`. Por eso el Context Map (sección 2.5.2) y las conclusiones hablan de 82 eventos implementados. El código de la versión 2.0.2 tiene dos aggregate roots más que el tablero (sección 2.6): `MealPhotoAnalysis`, en `Intake & Body Response`, que el tablero no registra como agregado, y `FollowUpReminderLog`, en `Monitoring & Adherence`, que se agregó en el Sprint 3, después de alinear el tablero.
 
 <p class="caption"><strong>Figura 22</strong><br><em>Detalle de un subflujo del Design Level EventStorming</em></p>
 
@@ -2826,7 +2828,7 @@ La sesión también descartó explícitamente siete contextos candidatos, decisi
 |---|---|
 | `Patient Record` | Es un read model compuesto que une tres contextos y se compone en el módulo `ReadModels` de la API; confundir una vista con un contexto es uno de los errores más frecuentes en DDD |
 | `Assessment` como contexto propio | Acoplamiento máximo con diagnóstico e intervención y ninguna ambigüedad lingüística en la frontera |
-| `Portion Estimation / AI` | Es una capacidad técnica, no un lenguaje distinto. En la implementación quedó como un módulo técnico de IA en `Shared`, desactivado por defecto, que los contextos invocan; `Intake & Body Response` lo usa para reconocer el plato |
+| `Portion Estimation / AI` | Es una capacidad técnica, no un lenguaje distinto. En la implementación quedó como un módulo técnico de IA en `Shared`, apagado por defecto en la configuración y encendido en producción, que los contextos invocan; `Intake & Body Response` lo usa para reconocer el plato |
 | `Target Calculation` | Es aritmética determinista con parámetros elegidos por un humano; son reglas del agregado `Nutrition Plan` |
 | `Notifications` | Infraestructura genérica frente a la cual el sistema es conformista |
 | `Scheduling` | Demasiado delgado; se absorbe como el agregado `Scheduled Follow Up` |
@@ -2960,7 +2962,7 @@ El Diagrama de Contexto (Nivel 1 del modelo C4) representa a Healthify como un s
 - **Patient:** Persona que registra sus comidas y peso entre consultas, y sigue el plan prescrito por su nutricionista. Usa la aplicación nativa.
 - **Practitioner:** Persona que realiza el acto clínico (evaluación, diagnóstico, prescripción) y revisa las señales de adherencia de sus pacientes. Puede usar la aplicación nativa o la aplicación Flutter.
 - **External Systems:**
-	- `Google Gemini API:` Modelo de IA generativa al que el servidor envía, a través del pipeline de IA del módulo compartido, la foto de la comida y los datos seudonimizados que necesitan el análisis de la foto, las ideas de comida, las sugerencias de diagnóstico y de plan, y los resúmenes semanales. Está apagado por defecto y depende del consentimiento del paciente; la foto se procesa en memoria y no se conserva.
+	- `Google Gemini API:` Modelo de IA generativa al que el servidor envía, a través del pipeline de IA del módulo compartido, la foto de la comida y los datos seudonimizados que necesitan el análisis de la foto, las ideas de comida, las sugerencias de diagnóstico y de plan, y los resúmenes semanales. La IA está apagada por defecto en la configuración del código (`Ai:Enabled=false`) y encendida en el servidor de producción (`Ai__Enabled=true`); aun encendida, solo procesa los datos de un paciente que dio su consentimiento para la IA. La foto se procesa en memoria y no se conserva.
 	- `Nutritional Data Providers:` Fuentes externas de catálogo nutricional (Open Food Facts, USDA FoodData Central) consultadas a través del Anticorruption Layer de Food Catalog.
 	- `SMTP Mail Server:` Servidor de correo por el que el backend envía los códigos de recuperación de contraseña y los recordatorios de consulta al paciente y al nutricionista.
 
@@ -3073,7 +3075,7 @@ Módulo transversal (`core`) usado por todos los Bounded Contexts. No contiene l
 
 <div class="hoja-horizontal">
 
-- **Monitoring & Adherence:** Gestiona el indicador de cumplimiento diario, el índice de constancia, el resumen semanal, las consultas programadas con su check-in previo y sus avisos, la agenda del nutricionista y las derivaciones.
+- **Monitoring & Adherence:** Gestiona el indicador de cumplimiento diario, el índice de consistencia, el resumen semanal, las consultas programadas con su check-in previo y sus avisos, la agenda del nutricionista y las derivaciones.
 
 <p class="caption"><strong>Figura 44</strong><br><em>Diagrama de componentes del bounded context Monitoring &amp; Adherence en la aplicación Android</em></p>
 
@@ -3414,7 +3416,7 @@ El Deployment Diagram (diagrama suplementario del modelo C4) muestra la distribu
    - **Docker Engine:** Entorno de contenedores orquestado con Docker Compose, con dos contenedores:
       - **healthify-api:** Imagen `mcr.microsoft.com/dotnet/aspnet:10.0` en el puerto 8080, que aloja el `Healthify Platform API` (ASP.NET Core 10) con su API REST `/api/v1` y Swagger.
       - **healthify-mysql:** Imagen `mysql:8.4` con el volumen persistente `healthify-mysql-data`, que aloja la base de datos `healthify`.
-- **Sistemas externos:** Google Gemini API (en Google Cloud; funciones de IA, apagadas por defecto), Open Food Facts y USDA FoodData Central (catálogos de alimentos) y un servidor SMTP (correo de recuperación de contraseña y recordatorios de consulta).
+- **Sistemas externos:** Google Gemini API (en Google Cloud; funciones de IA apagadas por defecto en la configuración, encendidas en producción y sujetas al consentimiento del paciente), Open Food Facts y USDA FoodData Central (catálogos de alimentos) y un servidor SMTP (correo de recuperación de contraseña y recordatorios de consulta).
 
 **Relaciones:**
 
